@@ -17,6 +17,7 @@ episodes/*/STOP
 !assets/musique/*.mp3
 # Images de build des episodes (rendus, gabarits) : regenerables.
 episodes/**/*.png
+!episodes/**/EP*_miniature_*.png
 
 # Sorties regenerables (media/ : cache de textes de Manim, cree la ou on le lance)
 episodes/*/build/
