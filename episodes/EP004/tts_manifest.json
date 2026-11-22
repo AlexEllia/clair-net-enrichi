@@ -1,0 +1,210 @@
+{
+ "voice_id": "O31r762Gb3WFygrEOGh0",
+ "model_id": "eleven_v3",
+ "output_format": "mp3_44100_192",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.35,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "_notes": "EP004, script v3 valide le 08/11/2026 a 19 h 12 (VALIDATION_PHASE4.md). Normalisation : PEA -> P.E.A., ETF -> E.T.F. ; nombres deja en toutes lettres dans vo_fr. Balises : une en ouverture de chaque segment selon le role ([curious] hook, acte 2, ouverture ; [thoughtful] tension, acte 1 ; [serious] acte 3 ; [warm] payoff), aucune pour la mention et le CTA, aucune [excited]. Trois blocs, coupes sur les frontieres midroll_apres S09 et S15 : aucune coupe unique ne tient sous 4 500 caracteres (S01-S09 + S10-S25 = 2 860 + 5 055 ; S01-S15 + S16-S25 = 4 978 + 2 937). Recalage (phase 5 bis) : chaque declencheur est cherche apres la meme normalisation que texte_tts. 11/11/2026 : balise de S10 a S15 passee de [curious] a [thoughtful] (meme registre que l'acte 1), a la demande de l'utilisateur, pour reduire la rupture de voix a la jonction S09/S10 ; bloc B2 regenere (prise 1, coupee en fin de S15, archivee dans audio/blocs/B2_prise1/).",
+ "blocs": [
+  {
+   "id": "B1",
+   "segments": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ],
+   "caracteres": 2860
+  },
+  {
+   "id": "B2",
+   "segments": [
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "caracteres": 2135
+  },
+  {
+   "id": "B3",
+   "segments": [
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25"
+   ],
+   "caracteres": 2937
+  }
+ ],
+ "segments": [
+  {
+   "id": "S01",
+   "texte_tts": "[curious] Vous avez dix mille euros à placer en Bourse. Vous mettez tout d'un coup, ou un peu chaque mois pendant un an ? On a testé les deux sur plus de cent cinquante ans de Bourse américaine. Tout d'un coup gagne sept fois sur dix. Et même si vous gardez vingt ans, on sait qui gagne dès la fin de la première année.",
+   "fichier_sortie": "audio/S01.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S02",
+   "texte_tts": "[thoughtful] Cette question, tout le monde se la pose en recevant une somme. Un héritage, une prime, la vente d'un appartement. Le conseil habituel, c'est d'étaler. L'idée : ne pas tout acheter juste avant une baisse. Un réflexe prudent, en apparence. On le lit partout, sur les forums comme dans les vidéos. Alors on a vérifié. Si étaler coûte de l'argent sept fois sur dix, pourquoi tant de gens le font ? Et pourquoi tout se joue-t-il dès la première année ?",
+   "fichier_sortie": "audio/S02.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S03",
+   "texte_tts": "[thoughtful] Une précision d'abord : on parle d'une somme déjà disponible. Si vous placez une partie de votre salaire chaque mois, vous n'étalez rien. Vous investissez simplement l'argent dès qu'il arrive. Le vrai choix se pose quand toute la somme est déjà sur votre compte.",
+   "fichier_sortie": "audio/S03.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S04",
+   "texte_tts": "[thoughtful] Comparons deux options. Option un : tout est investi dès le premier jour. Option deux : un douzième chaque mois. La moitié au bout de six mois, la totalité au bout d'un an. Pendant ce temps, l'argent pas encore investi attend sur le compte, sans rien rapporter.",
+   "fichier_sortie": "audio/S04.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S05",
+   "texte_tts": "[thoughtful] Résultat du test : sept fois sur dix, tout d'un coup finit devant. L'étalement gagne les trois autres fois. Pour obtenir ce score, on a lancé les deux options chaque mois depuis mille huit cent soixante et onze. Chaque essai dure vingt ans. Près de mille six cents essais. Les données viennent de l'économiste Robert Shiller : la Bourse américaine, en dollars, dividendes réinvestis. Et en euros ?",
+   "fichier_sortie": "audio/S05.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S06",
+   "texte_tts": "[thoughtful] D'autres études confirment. Soixante-treize pour cent de victoires pour tout d'un coup, dans une étude américaine de deux mille vingt-six. Soixante-six pour cent chez Vanguard, sur les actions du monde entier, calculé en euros. Les méthodes varient, le verdict reste : environ deux fois sur trois, ou plus.",
+   "fichier_sortie": "audio/S06.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S07",
+   "texte_tts": "[thoughtful] Pourquoi un tel écart ? Parce qu'en étalant, une partie de l'argent attend sur le côté. En moyenne, chaque euro attend cinq mois et demi avant d'être investi. Or, en moyenne, la Bourse monte. L'argent qui attend rate donc une partie de la hausse. Au final, ça coûte environ quatre pour cent du capital.",
+   "fichier_sortie": "audio/S07.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S08",
+   "texte_tts": "[thoughtful] Étalé sur six mois, le coût moyen tombe à environ deux pour cent. Sur un an, quatre. Sur deux ans, neuf. Sur trois ans, quatorze. Logique : plus on étale longtemps, plus l'argent attend.",
+   "fichier_sortie": "audio/S08.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S09",
+   "texte_tts": "[thoughtful] Étaler ne perd donc pas par malchance. Ça perd parce que l'argent passe moins de temps en Bourse. Mais le plus étonnant arrive maintenant. Cet écart se décide en un an. Ensuite, quoi qu'il arrive à la Bourse, il ne bouge plus en pourcentage. Comment est-ce possible ?",
+   "fichier_sortie": "audio/S09.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S10",
+   "texte_tts": "[thoughtful] Au bout d'un an, cent dollars placés d'un coup valent cent dix. Étalés sur l'année, cent six. À ce moment-là, les deux portefeuilles sont entièrement investis, dans les mêmes actions. Ils montent et baissent donc au même rythme : quand l'un prend dix pour cent, l'autre aussi. Vingt ans plus tard : quatre cent quarante et un contre quatre cent vingt-trois. L'écart en dollars a grossi. Mais en pourcentage, c'est toujours environ quatre pour cent.",
+   "fichier_sortie": "audio/S10.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S11",
+   "texte_tts": "[thoughtful] En moyenne, sur tous nos essais, l'écart vaut quatre virgule deux pour cent après un an. Après dix ans, quatre virgule deux. Après vingt ans, toujours quatre virgule deux. Ce n'est pas un hasard. Regarder vingt ans plus tard n'apprend rien de plus : le gagnant est connu dès la fin de la première année.",
+   "fichier_sortie": "audio/S11.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S12",
+   "texte_tts": "[thoughtful] Rapporté à chaque année, ce coût fait environ zéro virgule deux pour cent de rendement en moins. C'est moins que les frais moyens d'un E.T.F. actions en France : zéro virgule trois. Autrement dit, étaler, c'est comme payer environ quatre pour cent de frais d'entrée, une seule fois, au départ.",
+   "fichier_sortie": "audio/S12.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S13",
+   "texte_tts": "[thoughtful] L'étalement peut aussi gagner gros : vingt-quatre pour cent d'avance, en partant juste avant la crise de mille neuf cent vingt-neuf. La chute est arrivée pendant la première année : l'argent qui attendait a acheté moins cher. En partant en mars deux mille, en pleine bulle internet, il ne gagne presque rien : un virgule sept pour cent. L'essentiel de la chute est arrivé après la première année. Les deux portefeuilles l'ont subie ensemble.",
+   "fichier_sortie": "audio/S13.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S14",
+   "texte_tts": "[thoughtful] Dans un cas sur vingt, l'étalement finit plus de onze pour cent devant. Ce sont les pires scénarios pour tout d'un coup. Dans un cas typique, c'est l'inverse : tout d'un coup finit quatre pour cent devant. Et dans ses meilleurs cas, près de dix-neuf pour cent devant.",
+   "fichier_sortie": "audio/S14.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S15",
+   "texte_tts": "[thoughtful] Alors pourquoi tant de gens étalent ? Parce que l'étalement ne sert pas à gagner plus. Il sert à se protéger d'un scénario précis : tout placer juste avant une grosse baisse. C'est une assurance. Et comme toute assurance, elle a un prix. Contre quoi protège-t-elle vraiment, et combien coûte-t-elle ?",
+   "fichier_sortie": "audio/S15.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S16",
+   "texte_tts": "[serious] Un an après un placement d'un coup, on est en perte dans vingt-deux pour cent des cas. En étalant, ça tombe à dix-huit pour cent. Et quand on perd, on perd moins. C'est une mesure de Vanguard, sur un portefeuille actions et obligations. L'étalement évite donc une partie des mauvaises surprises. Prix moyen de cette protection : environ quatre pour cent.",
+   "fichier_sortie": "audio/S16.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S17",
+   "texte_tts": "[serious] Deuxième protection, contre nous-mêmes. Un virgule deux pour cent par an : c'est ce que les clients des fonds américains ont perdu face à leurs propres fonds. Selon Morningstar, sur dix ans. La raison : le moment où ils achètent et revendent, pas toujours par erreur. Sur les fonds indiciels d'actions américaines, l'écart tombe à zéro virgule un. Si étaler vous aide à rester investi, c'est là que ça compte.",
+   "fichier_sortie": "audio/S17.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S18",
+   "texte_tts": "[serious] L'étalement coûte quatre virgule deux pour cent quand l'argent qui attend ne rapporte rien. Mais si on le place en attendant ? À deux virgule cinq pour cent, sans risque, le coût tombe à trois virgule huit. Ce placement rembourse une petite partie de l'assurance, pas toute. Tout d'un coup gagne encore sept fois sur dix.",
+   "fichier_sortie": "audio/S18.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S19",
+   "texte_tts": "[serious] Bourse très chère : tout d'un coup gagne encore plus de six fois sur dix. Très chère, c'est-à-dire un prix élevé par rapport aux bénéfices des entreprises. Bourse bon marché : trois fois sur quatre. Une Bourse chère réduit l'avantage, sans le renverser. Prudence : ces périodes sont rares, le chiffre est fragile.",
+   "fichier_sortie": "audio/S19.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S20",
+   "texte_tts": "[serious] Si vous étalez malgré tout, deux bonnes nouvelles en France. Sur un P.E.A. déjà ouvert, étaler ne retarde pas l'avantage fiscal. Le compteur des cinq ans démarre au premier versement, pas au dernier. Et en assurance-vie, certains contrats font l'étalement pour vous : l'argent part du fonds euros et passe en Bourse petit à petit. Alors, tout d'un coup ou étaler ? Faisons le bilan.",
+   "fichier_sortie": "audio/S20.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S21",
+   "texte_tts": "[warm] Revenons à vos dix mille euros. Tout d'un coup gagne sept fois sur dix, l'étalement trois fois sur dix. Parce que l'argent passe plus de temps en Bourse. Et le gagnant est connu dès la fin de la première année. Ensuite, les deux portefeuilles montent et baissent ensemble.",
+   "fichier_sortie": "audio/S21.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S22",
+   "texte_tts": "[warm] Étaler n'est donc pas une erreur. C'est une assurance contre le regret de tout placer au mauvais moment. Son prix moyen : environ zéro virgule deux pour cent de rendement par an. À chacun de voir ce que vaut cette tranquillité.",
+   "fichier_sortie": "audio/S22.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S23",
+   "texte_tts": "Ce contenu est informatif et pédagogique. Il ne constitue ni un conseil en investissement ni une recommandation personnalisée.",
+   "fichier_sortie": "audio/S23.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S24",
+   "texte_tts": "[curious] Une fois l'argent placé, une autre décision pèse bien plus lourd : l'enveloppe. Sur les gains, les prélèvements sont de dix-huit virgule six pour cent sur un P.E.A. de plus de cinq ans. Et trente et un virgule quatre sur un compte-titres. À performance égale, le capital final change.",
+   "fichier_sortie": "audio/S24.wav",
+   "silence_apres_s": 0
+  },
+  {
+   "id": "S25",
+   "texte_tts": "Enveloppes, fiscalité, frais : c'est ce qu'on décortique ici, chiffres sourcés à l'appui. C'est tout le rôle de Clair net enrichi. Pour ne rien manquer, abonnez-vous.",
+   "fichier_sortie": "audio/S25.wav",
+   "silence_apres_s": 0
+  }
+ ]
+}

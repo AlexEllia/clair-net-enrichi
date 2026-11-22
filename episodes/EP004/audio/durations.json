@@ -1,0 +1,127 @@
+{
+ "S01": {
+  "duree_audio_s": 18.023,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 18.023
+ },
+ "S02": {
+  "duree_audio_s": 28.369,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 28.369
+ },
+ "S03": {
+  "duree_audio_s": 16.45,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 16.45
+ },
+ "S04": {
+  "duree_audio_s": 18.031,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 18.031
+ },
+ "S05": {
+  "duree_audio_s": 25.569,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 25.569
+ },
+ "S06": {
+  "duree_audio_s": 19.189,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 19.189
+ },
+ "S07": {
+  "duree_audio_s": 21.531,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 21.531
+ },
+ "S08": {
+  "duree_audio_s": 15.135,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 15.135
+ },
+ "S09": {
+  "duree_audio_s": 17.302,
+  "silence_apres_s": 1.339,
+  "duree_totale_s": 18.641
+ },
+ "S10": {
+  "duree_audio_s": 28.739,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 28.739
+ },
+ "S11": {
+  "duree_audio_s": 19.138,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 19.138
+ },
+ "S12": {
+  "duree_audio_s": 17.179,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 17.179
+ },
+ "S13": {
+  "duree_audio_s": 25.98,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 25.98
+ },
+ "S14": {
+  "duree_audio_s": 16.73,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 16.73
+ },
+ "S15": {
+  "duree_audio_s": 19.674,
+  "silence_apres_s": 1.286,
+  "duree_totale_s": 20.96
+ },
+ "S16": {
+  "duree_audio_s": 22.604,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 22.604
+ },
+ "S17": {
+  "duree_audio_s": 26.079,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 26.079
+ },
+ "S18": {
+  "duree_audio_s": 20.32,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 20.32
+ },
+ "S19": {
+  "duree_audio_s": 21.778,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 21.778
+ },
+ "S20": {
+  "duree_audio_s": 25.42,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 25.42
+ },
+ "S21": {
+  "duree_audio_s": 16.396,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 16.396
+ },
+ "S22": {
+  "duree_audio_s": 13.427,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 13.427
+ },
+ "S23": {
+  "duree_audio_s": 9.339,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 9.339
+ },
+ "S24": {
+  "duree_audio_s": 18.074,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 18.074
+ },
+ "S25": {
+  "duree_audio_s": 11.684,
+  "silence_apres_s": 0.0,
+  "duree_totale_s": 11.684
+ }
+}

@@ -1,0 +1,4119 @@
+{
+ "meta": {
+  "id_episode": "EP004",
+  "catalogue_md5": "fcd8166ed48a4f861c91eac3461fc335",
+  "catalogue_lu": "video/CATALOGUE.md du dossier du projet, md5 fcd8166e, lu le 16/11/2026 (axe logarithmique de LineChart ; deux plans dans un segment : `plans` ; accent commun ; Comparaison à ligne de référence).",
+  "titre_principal": "DCA ou tout d'un coup ? Sur 20 ans, tout se joue la première année",
+  "titres_alternatifs": [
+   "10 000 € à placer : tout d'un coup ou un peu chaque mois ?",
+   "Étaler son placement : ce que ça coûte vraiment",
+   "DCA vs lump sum : ce que disent vraiment les chiffres sur 20 ans"
+  ],
+  "texte_miniature": "Tout se joue la 1re année",
+  "description_youtube": "Vous avez 10 000 € à placer en Bourse : tout d'un coup, ou un peu chaque mois pendant un an ? Sur plus de 150 ans de Bourse américaine, placer tout d'un coup gagne sept fois sur dix. Et même sur vingt ans, on sait qui gagne dès la fin de la première année.\n\nAu programme : près de 1 600 périodes de vingt ans rejouées sur les données de Robert Shiller (S&P 500, dividendes réinvestis, depuis 1871), deux études qui recoupent le résultat (dont une en euros), pourquoi étaler coûte environ 4 % du capital final, pourquoi cet écart ne bouge plus après un an, et ce que l'étalement achète vraiment : une assurance contre le regret, avec son prix. Contre-arguments traités : argent en attente rémunéré, Bourse chère, comportement des investisseurs.\n\nPour investisseurs initiés. Calculs recalculables, hypothèses affichées à l'écran.\n\nChapitres\n00:00 10 000 € à placer : d'un coup ou chaque mois ?\n00:20 Le conseil habituel\n00:51 Sept fois sur dix, et pourquoi\n03:08 Tout se joue la première année\n05:22 Une assurance, et son prix\n07:24 Le verdict\n07:58 Et maintenant, quelle enveloppe ?\n\nLes performances passées ne sont pas un indicateur fiable des performances futures.\nCe contenu est informatif et pédagogique. Il ne constitue ni un conseil en investissement ni une recommandation personnalisée.\n\nClair net enrichi",
+  "tags": [
+   "DCA",
+   "lump sum",
+   "investir d'un coup",
+   "investissement progressif",
+   "étaler un placement",
+   "placer une somme",
+   "héritage",
+   "Vanguard",
+   "Shiller",
+   "ETF",
+   "PEA",
+   "finances personnelles",
+   "Clair net enrichi"
+  ],
+  "niveau": "expert",
+  "consigne_redaction": "Public initié, vocabulaire accessible ; spectateur arrivé par l'algorithme : situation concrète dès la première phrase (retour utilisateur du 08/11/2026).",
+  "voix": "Victoria - Content Creator",
+  "syllabes_par_seconde": 3.61,
+  "calibre_sur": "EP001c",
+  "mode_calibrage": "bloc",
+  "references_culture_populaire": [],
+  "mots_total": 1290,
+  "duree_estimee_s": 521.9,
+  "longueur_phrase_moyenne": 10.2,
+  "longueur_phrase_max": 22,
+  "midrolls_timecodes_estimes": [
+   "03:08",
+   "05:22",
+   "07:24"
+  ],
+  "chapitres_estimes": "00:00 10 000 € à placer : d'un coup ou chaque mois ?\n00:20 Le conseil habituel\n00:51 Sept fois sur dix, et pourquoi\n03:08 Tout se joue la première année\n05:22 Une assurance, et son prix\n07:24 Le verdict\n07:58 Et maintenant, quelle enveloppe ?",
+  "duree_audio_totale_s": 494.79,
+  "midrolls_timecodes_reels": [
+   "03:00",
+   "05:09",
+   "07:05"
+  ],
+  "chapitres_reels": "00:00 10 000 € à placer : d'un coup ou chaque mois ?\n00:18 Le conseil habituel\n00:46 Sept fois sur dix, et pourquoi\n03:00 Tout se joue la première année\n05:09 Une assurance, et son prix\n07:05 Le verdict\n07:35 Et maintenant, quelle enveloppe ?"
+ },
+ "segments": [
+  {
+   "id": "S01",
+   "role": "hook",
+   "vo_fr": "Vous avez dix mille euros à placer en Bourse. Vous mettez tout d'un coup, ou un peu chaque mois pendant un an ? On a testé les deux sur plus de cent cinquante ans de Bourse américaine. Tout d'un coup gagne sept fois sur dix. Et même si vous gardez vingt ans, on sait qui gagne dès la fin de la première année.",
+   "mots": 62,
+   "duree_estimee_s": 20.8,
+   "intention_visuelle": "HOOK, situation concrète dès la première phrase (8 mots) : une somme, deux façons de la placer. Flux : la somme (10 000 €, exemple) et la Bourse ; deux flèches, l'une dense (tout d'un coup), l'autre fine (chaque mois). Verdict (7 sur 10), puis promesse : le gagnant est connu dès la fin de la première année. Boucle refermée en S21. Aucune tournure négative. Plan v4 : les deux liens sont des versements, neutres et en bleu (R10) ; l'épaisseur seule distingue « tout d'un coup ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "banknote",
+      "position": [
+       -4.8,
+       -0.2
+      ]
+     },
+     {
+      "icone": "trending-up",
+      "position": [
+       4.6,
+       -0.2
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 3,
+      "courbure": 0.6,
+      "nature": "neutre"
+     },
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "courbure": -0.6,
+      "nature": "neutre"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      1
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.52,
+      "declencheur": "dix mille euros",
+      "t_rel_s_estime": 0.83
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 1.26,
+      "declencheur": "placer en Bourse",
+      "t_rel_s_estime": 2.22
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 2.76,
+      "declencheur": "mettez tout d'un coup",
+      "t_rel_s_estime": 3.6
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 4.53,
+      "declencheur": "chaque mois pendant un an",
+      "t_rel_s_estime": 5.82
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 11.16,
+      "declencheur": "gagne sept fois sur dix",
+      "t_rel_s_estime": 13.85
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Deux façons de placer 10 000 €",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.52,
+     "texte_fr": "10 000 € à placer",
+     "declencheur": "dix mille euros",
+     "t_rel_s_estime": 0.83
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 1.26,
+     "texte_fr": "Bourse",
+     "declencheur": "placer en Bourse",
+     "t_rel_s_estime": 2.22
+    },
+    {
+     "ancre": "lien_1",
+     "t_rel_s": 2.76,
+     "texte_fr": "Tout d'un coup",
+     "declencheur": "mettez tout d'un coup",
+     "t_rel_s_estime": 3.6
+    },
+    {
+     "ancre": "lien_2",
+     "t_rel_s": 4.53,
+     "texte_fr": "Chaque mois, pendant 1 an",
+     "declencheur": "chaque mois pendant un an",
+     "t_rel_s_estime": 5.82
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 6.45,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "On a testé",
+     "t_rel_s_estime": 7.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.05,
+     "texte_fr": "Période : 1871-2023",
+     "t_rel_s_estime": 8.05,
+     "declencheur": "cent cinquante ans"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.16,
+     "texte_fr": "70,3 % des 1 590 essais",
+     "t_rel_s_estime": 11.16,
+     "declencheur": "gagne sept fois sur dix"
+    }
+   ],
+   "sources": [
+    "B1 — 1 118 victoires sur 1 590 essais (70,31 %), données 1871-2023 (recherche §9)",
+    "B4 — le signe de l'écart est fixé au 12e mois",
+    "Montant de 10 000 € : exemple, les résultats sont en pourcentage"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.023
+  },
+  {
+   "id": "S02",
+   "role": "tension",
+   "vo_fr": "Cette question, tout le monde se la pose en recevant une somme. Un héritage, une prime, la vente d'un appartement. Le conseil habituel, c'est d'étaler. L'idée : ne pas tout acheter juste avant une baisse. Un réflexe prudent, en apparence. On le lit partout, sur les forums comme dans les vidéos. Alors on a vérifié. Si étaler coûte de l'argent sept fois sur dix, pourquoi tant de gens le font ? Et pourquoi tout se joue-t-il dès la première année ?",
+   "mots": 78,
+   "duree_estimee_s": 30.7,
+   "intention_visuelle": "TENSION en Flux : héritage, prime, vente d'un appartement alimentent « votre somme » ; le conseil habituel la fait passer par « Étaler » avant la Bourse (lien mis en avant sur « réflexe prudent »). Les questions passent en encarts latéraux (trois au plus). L'argent circule dès le premier lien : l'écran ne fige pas.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "hand-coins",
+      "position": [
+       -4.9,
+       1.3
+      ]
+     },
+     {
+      "icone": "banknote",
+      "position": [
+       -4.9,
+       -0.2
+      ]
+     },
+     {
+      "icone": "house",
+      "position": [
+       -4.9,
+       -1.7
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       -2.0,
+       -0.2
+      ]
+     },
+     {
+      "icone": "calendar",
+      "position": [
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "icone": "trending-up",
+      "position": [
+       1.0,
+       -1.6
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 4,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 2,
+      "vers": 4,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 4,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 4,
+      "vers": 5,
+      "couleur": "CONTRIB",
+      "intensite": 2,
+      "nature": "neutre"
+     },
+     {
+      "de": 5,
+      "vers": 6,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      4
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_4",
+      "t_rel_s": 2.5,
+      "declencheur": "recevant une somme",
+      "t_rel_s_estime": 2.5
+     },
+     {
+      "element": "node_1",
+      "t_rel_s": 3.79,
+      "declencheur": "héritage",
+      "t_rel_s_estime": 3.79
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 3.79,
+      "declencheur": "héritage",
+      "t_rel_s_estime": 3.79
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 4.66,
+      "declencheur": "une prime",
+      "t_rel_s_estime": 4.66
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 4.66,
+      "declencheur": "une prime",
+      "t_rel_s_estime": 4.66
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 6.02,
+      "declencheur": "appartement",
+      "t_rel_s_estime": 6.02
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 6.02,
+      "declencheur": "appartement",
+      "t_rel_s_estime": 6.02
+     },
+     {
+      "element": "node_5",
+      "t_rel_s": 8.86,
+      "declencheur": "d'étaler",
+      "t_rel_s_estime": 8.86
+     },
+     {
+      "element": "link_4",
+      "t_rel_s": 8.86,
+      "declencheur": "d'étaler",
+      "t_rel_s_estime": 8.86
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 13.23,
+      "declencheur": "réflexe prudent",
+      "t_rel_s_estime": 13.23
+     },
+     {
+      "element": "node_6",
+      "t_rel_s": 20.72,
+      "declencheur": "étaler coûte",
+      "t_rel_s_estime": 20.72
+     },
+     {
+      "element": "link_5",
+      "t_rel_s": 20.72,
+      "declencheur": "étaler coûte",
+      "t_rel_s_estime": 20.72
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Une somme à placer, un réflexe : étaler",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_4",
+     "t_rel_s": 2.5,
+     "texte_fr": "Votre somme",
+     "t_rel_s_estime": 2.5,
+     "declencheur": "recevant une somme"
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 3.79,
+     "texte_fr": "Héritage",
+     "t_rel_s_estime": 3.79,
+     "declencheur": "héritage"
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 4.66,
+     "texte_fr": "Prime",
+     "t_rel_s_estime": 4.66,
+     "declencheur": "une prime"
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 6.02,
+     "texte_fr": "Vente d'un appartement",
+     "t_rel_s_estime": 6.02,
+     "declencheur": "appartement"
+    },
+    {
+     "ancre": "noeud_5",
+     "t_rel_s": 8.86,
+     "texte_fr": "Étaler",
+     "t_rel_s_estime": 8.86,
+     "declencheur": "d'étaler"
+    },
+    {
+     "ancre": "lien_4",
+     "t_rel_s": 15.94,
+     "texte_fr": "Conseil répandu",
+     "t_rel_s_estime": 15.94,
+     "declencheur": "partout"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.75,
+     "texte_fr": "Testé : 1 590 essais de 20 ans",
+     "t_rel_s_estime": 18.75,
+     "declencheur": "Alors on a vérifié"
+    },
+    {
+     "ancre": "noeud_6",
+     "t_rel_s": 20.72,
+     "texte_fr": "Bourse",
+     "t_rel_s_estime": 20.72,
+     "declencheur": "étaler coûte"
+    },
+    {
+     "ancre": "lien_5",
+     "t_rel_s": 22.01,
+     "texte_fr": "Un coût 7 fois sur 10 ?",
+     "t_rel_s_estime": 22.01,
+     "declencheur": "sept fois sur dix"
+    }
+   ],
+   "sources": [],
+   "midroll_apres": false,
+   "duree_audio_s": 28.369
+  },
+  {
+   "id": "S03",
+   "role": "acte1",
+   "vo_fr": "Une précision d'abord : on parle d'une somme déjà disponible. Si vous placez une partie de votre salaire chaque mois, vous n'étalez rien. Vous investissez simplement l'argent dès qu'il arrive. Le vrai choix se pose quand toute la somme est déjà sur votre compte.",
+   "mots": 43,
+   "duree_estimee_s": 17.7,
+   "intention_visuelle": "Précision (définition) en typographie : somme disponible contre salaire investi au fil de l'eau. Un texte nouveau toutes les 3 s au plus, trois à l'écran, le quatrième remplace le plus ancien.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.6,
+     "texte_fr": "Somme disponible ou salaire ?",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.71,
+     "texte_fr": "Une somme déjà disponible",
+     "t_rel_s_estime": 2.71,
+     "declencheur": "somme déjà disponible"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.67,
+     "texte_fr": "Pas votre salaire",
+     "t_rel_s_estime": 4.67,
+     "declencheur": "Si vous placez"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.4,
+     "texte_fr": "Rien à étaler",
+     "t_rel_s_estime": 7.4,
+     "declencheur": "vous n'étalez rien"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.39,
+     "texte_fr": "Investi dès qu'il arrive",
+     "t_rel_s_estime": 10.39,
+     "declencheur": "dès qu'il arrive"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.22,
+     "texte_fr": "Le vrai choix",
+     "t_rel_s_estime": 12.22,
+     "declencheur": "Le vrai choix"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.9,
+     "texte_fr": "Toute la somme, déjà là",
+     "t_rel_s_estime": 13.9,
+     "declencheur": "toute la somme"
+    }
+   ],
+   "sources": [
+    "C13 — Vanguard 2023 ; Dunham & Friesen 2011 : somme disponible contre versements périodiques"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.45
+  },
+  {
+   "id": "S04",
+   "role": "acte1",
+   "vo_fr": "Comparons deux options. Option un : tout est investi dès le premier jour. Option deux : un douzième chaque mois. La moitié au bout de six mois, la totalité au bout d'un an. Pendant ce temps, l'argent pas encore investi attend sur le compte, sans rien rapporter.",
+   "mots": 45,
+   "duree_estimee_s": 18.6,
+   "intention_visuelle": "Le protocole : 100 % d'emblée contre un escalier d'un douzième par mois. L'espace entre les deux courbes, c'est l'argent qui attend (repris en S07).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "LineChart",
+    "donnees": [
+     [
+      1,
+      100,
+      8.3
+     ],
+     [
+      2,
+      100,
+      16.7
+     ],
+     [
+      3,
+      100,
+      25.0
+     ],
+     [
+      4,
+      100,
+      33.3
+     ],
+     [
+      5,
+      100,
+      41.7
+     ],
+     [
+      6,
+      100,
+      50.0
+     ],
+     [
+      7,
+      100,
+      58.3
+     ],
+     [
+      8,
+      100,
+      66.7
+     ],
+     [
+      9,
+      100,
+      75.0
+     ],
+     [
+      10,
+      100,
+      83.3
+     ],
+     [
+      11,
+      100,
+      91.7
+     ],
+     [
+      12,
+      100,
+      100.0
+     ]
+    ],
+    "axes": {
+     "unite_x": "months",
+     "unite_y": "percent"
+    },
+    "interpolation": "escalier",
+    "couleurs": [
+     "INTEREST",
+     "CONTRIB"
+    ],
+    "revelations": [
+     {
+      "element": "series_1_point_1",
+      "t_rel_s": 3.33,
+      "declencheur": "tout est investi",
+      "t_rel_s_estime": 2.49
+     },
+     {
+      "element": "series_2_point_1",
+      "t_rel_s": 6.86,
+      "declencheur": "un douzième",
+      "t_rel_s_estime": 6.09
+     },
+     {
+      "element": "series_2_point_6",
+      "t_rel_s": 8.54,
+      "declencheur": "La moitié",
+      "t_rel_s_estime": 7.76
+     },
+     {
+      "element": "series_2_point_12",
+      "t_rel_s": 10.49,
+      "declencheur": "la totalité",
+      "t_rel_s_estime": 9.97
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 12.01,
+      "declencheur": "Pendant ce temps",
+      "t_rel_s_estime": 12.01
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 15.21,
+      "declencheur": "attend sur le compte",
+      "t_rel_s_estime": 15.21
+     }
+    ],
+    "ecart": {
+     "x": 6,
+     "valeur": 50,
+     "format": "pct"
+    },
+    "accents": [
+     {
+      "element": "series_2"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.48,
+     "texte_fr": "Protocole du calcul : 12 versements égaux, en début de mois",
+     "declencheur": "Comparons",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Part de la somme investie",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.58,
+     "texte_fr": "Mois",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.58,
+     "texte_fr": "Part investie",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "legende",
+     "t_rel_s": 4.16,
+     "texte_fr": "Tout d'un coup",
+     "declencheur": "dès le premier jour",
+     "t_rel_s_estime": 3.88
+    },
+    {
+     "ancre": "legende",
+     "t_rel_s": 5.76,
+     "texte_fr": "Étalé sur 12 mois",
+     "declencheur": "Option deux",
+     "t_rel_s_estime": 5.26
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.86,
+     "texte_fr": "1/12 = 8,33 % par mois",
+     "t_rel_s_estime": 6.86,
+     "declencheur": "un douzième"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.48,
+     "texte_fr": "Rémunération de l'attente : 0 %",
+     "t_rel_s_estime": 16.48,
+     "declencheur": "sans rien rapporter"
+    }
+   ],
+   "sources": [
+    "B — protocole du backtest ; 1/12 = 8,33 % (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.031
+  },
+  {
+   "id": "S05",
+   "role": "acte1",
+   "vo_fr": "Résultat du test : sept fois sur dix, tout d'un coup finit devant. L'étalement gagne les trois autres fois. Pour obtenir ce score, on a lancé les deux options chaque mois depuis mille huit cent soixante et onze. Chaque essai dure vingt ans. Près de mille six cents essais. Les données viennent de l'économiste Robert Shiller : la Bourse américaine, en dollars, dividendes réinvestis. Et en euros ?",
+   "mots": 65,
+   "duree_estimee_s": 27.7,
+   "intention_visuelle": "Deux temps, deux plans. Plan a : le verdict en Grille (7 sur 10). Plan b, sur « Pour obtenir ce score » : la méthode, l'indice de la Bourse américaine dividendes réinvestis depuis 1871 (données Shiller, 1 $ de janvier 1871), point de départ sur « mille huit cent soixante et onze », le premier essai de 20 ans (1 $ devenu 3,34 $ en 1891) sur « Chaque essai dure », puis la courbe jusqu'en janvier 2023 (574 534 $) sur « dividendes réinvestis ». Axe vertical logarithmique, en dollars (1 $ à 1 000 000 $), signalé par un encart.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "plans": [
+     {
+      "composant": "Grille",
+      "taille": 10,
+      "icone": "calendar",
+      "groupes": [
+       {
+        "cases": 7,
+        "valeur": 70.3,
+        "format": "pct",
+        "nature": "gain"
+       },
+       {
+        "cases": 3,
+        "valeur": 29.7,
+        "format": "pct",
+        "nature": "neutre"
+       }
+      ],
+      "revelations": [
+       {
+        "element": "groupe_1",
+        "t_rel_s": 1.89,
+        "declencheur": "sept fois sur dix",
+        "t_rel_s_estime": 1.89
+       },
+       {
+        "element": "groupe_2",
+        "t_rel_s": 6.05,
+        "declencheur": "trois autres fois",
+        "t_rel_s_estime": 6.05
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 0.5,
+        "texte_fr": "Le verdict de 1 590 essais de 20 ans",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 0.5,
+        "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "groupe_1",
+        "t_rel_s": 3.09,
+        "texte_fr": "Tout d'un coup finit devant",
+        "t_rel_s_estime": 3.09,
+        "declencheur": "tout d'un coup finit"
+       },
+       {
+        "ancre": "groupe_2",
+        "t_rel_s": 4.69,
+        "texte_fr": "L'étalement fait mieux",
+        "t_rel_s_estime": 4.69,
+        "declencheur": "L'étalement gagne"
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 6.05,
+        "texte_fr": "Victoires : 1 118 contre 472",
+        "t_rel_s_estime": 6.05,
+        "declencheur": "trois autres fois"
+       }
+      ]
+     },
+     {
+      "composant": "LineChart",
+      "declencheur": "Pour obtenir ce score",
+      "t_rel_s": 7.04,
+      "donnees": [
+       [
+        1871,
+        1.0
+       ],
+       [
+        1872,
+        1.16
+       ],
+       [
+        1873,
+        1.29
+       ],
+       [
+        1874,
+        1.25
+       ],
+       [
+        1875,
+        1.31
+       ],
+       [
+        1876,
+        1.38
+       ],
+       [
+        1877,
+        1.19
+       ],
+       [
+        1878,
+        1.17
+       ],
+       [
+        1879,
+        1.37
+       ],
+       [
+        1880,
+        2.04
+       ],
+       [
+        1881,
+        2.58
+       ],
+       [
+        1882,
+        2.59
+       ],
+       [
+        1883,
+        2.68
+       ],
+       [
+        1884,
+        2.53
+       ],
+       [
+        1885,
+        2.22
+       ],
+       [
+        1886,
+        2.89
+       ],
+       [
+        1887,
+        3.23
+       ],
+       [
+        1888,
+        3.21
+       ],
+       [
+        1889,
+        3.32
+       ],
+       [
+        1890,
+        3.56
+       ],
+       [
+        1891,
+        3.34
+       ],
+       [
+        1892,
+        3.97
+       ],
+       [
+        1893,
+        4.21
+       ],
+       [
+        1894,
+        3.42
+       ],
+       [
+        1895,
+        3.54
+       ],
+       [
+        1896,
+        3.72
+       ],
+       [
+        1897,
+        3.84
+       ],
+       [
+        1898,
+        4.62
+       ],
+       [
+        1899,
+        5.97
+       ],
+       [
+        1900,
+        6.19
+       ],
+       [
+        1901,
+        7.48
+       ],
+       [
+        1902,
+        8.94
+       ],
+       [
+        1903,
+        9.68
+       ],
+       [
+        1904,
+        8.02
+       ],
+       [
+        1905,
+        10.6
+       ],
+       [
+        1906,
+        12.86
+       ],
+       [
+        1907,
+        12.94
+       ],
+       [
+        1908,
+        9.81
+       ],
+       [
+        1909,
+        13.68
+       ],
+       [
+        1910,
+        15.89
+       ],
+       [
+        1911,
+        15.35
+       ],
+       [
+        1912,
+        15.89
+       ],
+       [
+        1913,
+        17.03
+       ],
+       [
+        1914,
+        16.22
+       ],
+       [
+        1915,
+        15.34
+       ],
+       [
+        1916,
+        20.13
+       ],
+       [
+        1917,
+        21.76
+       ],
+       [
+        1918,
+        17.71
+       ],
+       [
+        1919,
+        20.93
+       ],
+       [
+        1920,
+        25.05
+       ],
+       [
+        1921,
+        21.55
+       ],
+       [
+        1922,
+        23.74
+       ],
+       [
+        1923,
+        30.64
+       ],
+       [
+        1924,
+        32.3
+       ],
+       [
+        1925,
+        41.06
+       ],
+       [
+        1926,
+        51.66
+       ],
+       [
+        1927,
+        57.6
+       ],
+       [
+        1928,
+        78.97
+       ],
+       [
+        1929,
+        117
+       ],
+       [
+        1930,
+        106
+       ],
+       [
+        1931,
+        81.53
+       ],
+       [
+        1932,
+        45.5
+       ],
+       [
+        1933,
+        42.85
+       ],
+       [
+        1934,
+        67.17
+       ],
+       [
+        1935,
+        61.79
+       ],
+       [
+        1936,
+        95.73
+       ],
+       [
+        1937,
+        127
+       ],
+       [
+        1938,
+        86.15
+       ],
+       [
+        1939,
+        101
+       ],
+       [
+        1940,
+        104
+       ],
+       [
+        1941,
+        94.95
+       ],
+       [
+        1942,
+        86.31
+       ],
+       [
+        1943,
+        105
+       ],
+       [
+        1944,
+        130
+       ],
+       [
+        1945,
+        155
+       ],
+       [
+        1946,
+        217
+       ],
+       [
+        1947,
+        190
+       ],
+       [
+        1948,
+        195
+       ],
+       [
+        1949,
+        214
+       ],
+       [
+        1950,
+        251
+       ],
+       [
+        1951,
+        338
+       ],
+       [
+        1952,
+        412
+       ],
+       [
+        1953,
+        472
+       ],
+       [
+        1954,
+        486
+       ],
+       [
+        1955,
+        714
+       ],
+       [
+        1956,
+        920
+       ],
+       [
+        1957,
+        984
+       ],
+       [
+        1958,
+        927
+       ],
+       [
+        1959,
+        1301
+       ],
+       [
+        1960,
+        1400
+       ],
+       [
+        1961,
+        1491
+       ],
+       [
+        1962,
+        1776
+       ],
+       [
+        1963,
+        1730
+       ],
+       [
+        1964,
+        2097
+       ],
+       [
+        1965,
+        2432
+       ],
+       [
+        1966,
+        2714
+       ],
+       [
+        1967,
+        2540
+       ],
+       [
+        1968,
+        2949
+       ],
+       [
+        1969,
+        3262
+       ],
+       [
+        1970,
+        2983
+       ],
+       [
+        1971,
+        3208
+       ],
+       [
+        1972,
+        3658
+       ],
+       [
+        1973,
+        4311
+       ],
+       [
+        1974,
+        3609
+       ],
+       [
+        1975,
+        2848
+       ],
+       [
+        1976,
+        3964
+       ],
+       [
+        1977,
+        4409
+       ],
+       [
+        1978,
+        4010
+       ],
+       [
+        1979,
+        4661
+       ],
+       [
+        1980,
+        5459
+       ],
+       [
+        1981,
+        6880
+       ],
+       [
+        1982,
+        6383
+       ],
+       [
+        1983,
+        8305
+       ],
+       [
+        1984,
+        9997
+       ],
+       [
+        1985,
+        10788
+       ],
+       [
+        1986,
+        13635
+       ],
+       [
+        1987,
+        17915
+       ],
+       [
+        1988,
+        17487
+       ],
+       [
+        1989,
+        20621
+       ],
+       [
+        1990,
+        25358
+       ],
+       [
+        1991,
+        25142
+       ],
+       [
+        1992,
+        33175
+       ],
+       [
+        1993,
+        35742
+       ],
+       [
+        1994,
+        39926
+       ],
+       [
+        1995,
+        40386
+       ],
+       [
+        1996,
+        54649
+       ],
+       [
+        1997,
+        69603
+       ],
+       [
+        1998,
+        89029
+       ],
+       [
+        1999,
+        117080
+       ],
+       [
+        2000,
+        135316
+       ],
+       [
+        2001,
+        128265
+       ],
+       [
+        2002,
+        110986
+       ],
+       [
+        2003,
+        88647
+       ],
+       [
+        2004,
+        113973
+       ],
+       [
+        2005,
+        120861
+       ],
+       [
+        2006,
+        133093
+       ],
+       [
+        2007,
+        150896
+       ],
+       [
+        2008,
+        148724
+       ],
+       [
+        2009,
+        95735
+       ],
+       [
+        2010,
+        127638
+       ],
+       [
+        2011,
+        148548
+       ],
+       [
+        2012,
+        153572
+       ],
+       [
+        2013,
+        178439
+       ],
+       [
+        2014,
+        224092
+       ],
+       [
+        2015,
+        254248
+       ],
+       [
+        2016,
+        245461
+       ],
+       [
+        2017,
+        297258
+       ],
+       [
+        2018,
+        371513
+       ],
+       [
+        2019,
+        353822
+       ],
+       [
+        2020,
+        453365
+       ],
+       [
+        2021,
+        534364
+       ],
+       [
+        2022,
+        653036
+       ],
+       [
+        2023,
+        574534
+       ]
+      ],
+      "axes": {
+       "unite_x": "years",
+       "unite_y": "USD"
+      },
+      "interpolation": "lineaire",
+      "couleurs": [
+       "INTEREST"
+      ],
+      "revelations": [
+       {
+        "element": "series_1_point_1",
+        "t_rel_s": 11.45,
+        "declencheur": "mille huit cent soixante et onze",
+        "t_rel_s_estime": 11.45
+       },
+       {
+        "element": "series_1_point_21",
+        "t_rel_s": 13.51,
+        "declencheur": "Chaque essai dure",
+        "t_rel_s_estime": 13.51
+       },
+       {
+        "element": "series_1_point_153",
+        "t_rel_s": 22.41,
+        "declencheur": "dividendes réinvestis",
+        "t_rel_s_estime": 22.41
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 7.14,
+        "texte_fr": "Un essai lancé chaque mois, 20 ans chacun",
+        "t_rel_s_estime": 7.14
+       },
+       {
+        "ancre": "axe_x",
+        "t_rel_s": 7.14,
+        "texte_fr": "Années",
+        "t_rel_s_estime": 7.14
+       },
+       {
+        "ancre": "axe_y",
+        "t_rel_s": 7.14,
+        "texte_fr": "Valeur de 1 $ placé en janvier 1871",
+        "t_rel_s_estime": 7.14
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 7.14,
+        "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 7.14
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 7.14,
+        "texte_fr": "Échelle logarithmique",
+        "t_rel_s_estime": 7.14
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 10.54,
+        "texte_fr": "Départs : janv. 1871 à juin 2003",
+        "t_rel_s_estime": 10.54,
+        "declencheur": "chaque mois depuis"
+       }
+      ],
+      "echelle_y": "log"
+     }
+    ]
+   },
+   "sources": [
+    "B1 — 1 118 / 472 sur 1 590 essais, 70,31 % (recherche §9)",
+    "D1 — Shiller, données mensuelles (recherche §1)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 25.569
+  },
+  {
+   "id": "S06",
+   "role": "acte1",
+   "vo_fr": "D'autres études confirment. Soixante-treize pour cent de victoires pour tout d'un coup, dans une étude américaine de deux mille vingt-six. Soixante-six pour cent chez Vanguard, sur les actions du monde entier, calculé en euros. Les méthodes varient, le verdict reste : environ deux fois sur trois, ou plus.",
+   "mots": 47,
+   "duree_estimee_s": 21.3,
+   "intention_visuelle": "Deux fréquences publiées en Grille de 100 : 73 cases (AAII, 2026) puis 66 (Vanguard, en euros), dites à l'unité et affichées telles quelles. Protocoles en pied d'écran.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Grille",
+    "taille": 100,
+    "groupes": [
+     {
+      "cases": 73,
+      "valeur": 73,
+      "format": "pct",
+      "nature": "gain"
+     },
+     {
+      "cases": 66,
+      "valeur": 66,
+      "format": "pct",
+      "nature": "gain"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "groupe_1",
+      "t_rel_s": 2.1,
+      "declencheur": "Soixante-treize",
+      "t_rel_s_estime": 2.1
+     },
+     {
+      "element": "groupe_2",
+      "t_rel_s": 7.62,
+      "declencheur": "Soixante-six",
+      "t_rel_s_estime": 7.62
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 16.96,
+      "declencheur": "deux fois sur trois",
+      "t_rel_s_estime": 16.96
+     }
+    ],
+    "accents": [
+     {
+      "element": "groupe_2"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Deux autres études, même verdict",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "groupe_1",
+     "t_rel_s": 5.51,
+     "texte_fr": "AAII Journal, 2026",
+     "t_rel_s_estime": 5.51,
+     "declencheur": "étude américaine"
+    },
+    {
+     "ancre": "groupe_2",
+     "t_rel_s": 9.05,
+     "texte_fr": "Vanguard, 2023",
+     "t_rel_s_estime": 9.05,
+     "declencheur": "chez Vanguard"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 13.03,
+     "texte_fr": "Méthodes : Fisher, AAII Journal, mars 2026 (12 mois, 20 ans) ; Vanguard, Finlay & Zorn, 2023 (3 mois, 1 an) · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 13.03,
+     "declencheur": "Les méthodes varient"
+    }
+   ],
+   "sources": [
+    "F14 — Fisher, AAII Journal, mars 2026 : 73 % (696/958 fenêtres de 20 ans)",
+    "F8 — Vanguard 2023, annexe : 66,4 % (MSCI World EUR 1998-2022, 3 mois, 1 an)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 19.189
+  },
+  {
+   "id": "S07",
+   "role": "acte1",
+   "vo_fr": "Pourquoi un tel écart ? Parce qu'en étalant, une partie de l'argent attend sur le côté. En moyenne, chaque euro attend cinq mois et demi avant d'être investi. Or, en moyenne, la Bourse monte. L'argent qui attend rate donc une partie de la hausse. Au final, ça coûte environ quatre pour cent du capital.",
+   "mots": 53,
+   "duree_estimee_s": 21.3,
+   "intention_visuelle": "Deux temps, deux plans. Plan a : l'argent qui attend pendant que la Bourse monte, en LineChart sur 12 mois (modèle au rendement moyen 1871-2023 : Areas n'a pas de mode « aires » disponible). Plan b, sur « L'argent qui attend » (5,6 s avant « quatre pour cent ») : la Comparaison à ligne de référence, jauge MANQUE hachurée « 4 % ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "plans": [
+     {
+      "composant": "LineChart",
+      "donnees": [
+       [
+        1,
+        100.73,
+        100.06
+       ],
+       [
+        2,
+        101.47,
+        100.18
+       ],
+       [
+        3,
+        102.22,
+        100.37
+       ],
+       [
+        4,
+        102.97,
+        100.62
+       ],
+       [
+        5,
+        103.72,
+        100.93
+       ],
+       [
+        6,
+        104.48,
+        101.3
+       ],
+       [
+        7,
+        105.25,
+        101.74
+       ],
+       [
+        8,
+        106.02,
+        102.24
+       ],
+       [
+        9,
+        106.8,
+        102.8
+       ],
+       [
+        10,
+        107.58,
+        103.44
+       ],
+       [
+        11,
+        108.37,
+        104.13
+       ],
+       [
+        12,
+        109.16,
+        104.9
+       ]
+      ],
+      "axes": {
+       "unite_x": "months",
+       "unite_y": "index"
+      },
+      "interpolation": "lineaire",
+      "origine": [
+       0,
+       100
+      ],
+      "couleurs": [
+       "INTEREST",
+       "CONTRIB"
+      ],
+      "revelations": [
+       {
+        "element": "series_2",
+        "t_rel_s": 4.59,
+        "declencheur": "attend sur le côté",
+        "t_rel_s_estime": 4.59
+       },
+       {
+        "element": "series_1_point_12",
+        "t_rel_s": 12.43,
+        "declencheur": "la Bourse monte",
+        "t_rel_s_estime": 12.43
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 0.5,
+        "texte_fr": "Pendant l'attente, la Bourse monte",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "axe_x",
+        "t_rel_s": 0.5,
+        "texte_fr": "Mois",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "axe_y",
+        "t_rel_s": 0.5,
+        "texte_fr": "Valeur de 100 € placés",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 0.5,
+        "texte_fr": "Modèle Clair net enrichi : rendement géométrique moyen des données Shiller (Yale), 1871-2023, 12 versements égaux en début de mois, attente à 0 %",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 1.88,
+        "texte_fr": "Modèle : Bourse à +9,16 % par an",
+        "t_rel_s_estime": 1.88,
+        "declencheur": "Parce qu'en étalant"
+       },
+       {
+        "ancre": "legende",
+        "t_rel_s": 4.59,
+        "texte_fr": "Étalé sur 12 mois",
+        "t_rel_s_estime": 4.59,
+        "declencheur": "attend sur le côté"
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 8.58,
+        "texte_fr": "Attente moyenne : (0 + 1 + … + 11) / 12 = 5,5 mois",
+        "t_rel_s_estime": 8.58,
+        "declencheur": "cinq mois et demi"
+       },
+       {
+        "ancre": "legende",
+        "t_rel_s": 11.18,
+        "texte_fr": "Tout investi",
+        "t_rel_s_estime": 11.18,
+        "declencheur": "Or, en moyenne"
+       }
+      ]
+     },
+     {
+      "composant": "Comparaison",
+      "unite": "percent",
+      "reference": {
+       "option": 1
+      },
+      "donnees": [
+       [
+        2,
+        4
+       ]
+      ],
+      "natures": [
+       "neutre",
+       "manque_a_gagner"
+      ],
+      "revelations": [
+       {
+        "element": "value_1",
+        "t_rel_s": 19.46,
+        "declencheur": "quatre pour cent",
+        "t_rel_s_estime": 19.46
+       }
+      ],
+      "declencheur": "L'argent qui attend",
+      "t_rel_s": 13.9,
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 13.9,
+        "texte_fr": "Ce que coûte l'attente",
+        "t_rel_s_estime": 13.9
+       },
+       {
+        "ancre": "option_1",
+        "t_rel_s": 13.9,
+        "texte_fr": "Tout d'un coup",
+        "t_rel_s_estime": 13.9
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 13.9,
+        "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 13.9
+       },
+       {
+        "ancre": "option_2",
+        "t_rel_s": 14.5,
+        "texte_fr": "Étalé sur 1 an",
+        "t_rel_s_estime": 14.5
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 20.24,
+        "texte_fr": "Capital final, 20 ans après",
+        "t_rel_s_estime": 20.24,
+        "declencheur": "du capital"
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    "B6 — attente moyenne 5,5 mois ; coût estimé 4,10 % ; écart mesuré 4,24 % (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 21.531
+  },
+  {
+   "id": "S08",
+   "role": "acte1",
+   "vo_fr": "Étalé sur six mois, le coût moyen tombe à environ deux pour cent. Sur un an, quatre. Sur deux ans, neuf. Sur trois ans, quatorze. Logique : plus on étale longtemps, plus l'argent attend.",
+   "mots": 33,
+   "duree_estimee_s": 12.2,
+   "intention_visuelle": "Coûts en barres négatives, en MANQUE hachuré avec leur signe moins (manque à gagner : le capital grossit moins vite, il ne baisse pas) : −2, −4, −9, −14 % du capital à 20 ans selon la durée d'étalement (arrondis à l'unité, dits tels quels).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      6,
+      -2
+     ],
+     [
+      12,
+      -4
+     ],
+     [
+      24,
+      -9
+     ],
+     [
+      36,
+      -14
+     ]
+    ],
+    "axes": {
+     "unite_x": "months",
+     "unite_y": "percent"
+    },
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 2.98,
+      "declencheur": "environ deux",
+      "t_rel_s_estime": 2.98
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 4.98,
+      "declencheur": "un an, quatre",
+      "t_rel_s_estime": 4.98
+     },
+     {
+      "element": "bar_3",
+      "t_rel_s": 6.73,
+      "declencheur": "deux ans, neuf",
+      "t_rel_s_estime": 6.73
+     },
+     {
+      "element": "bar_4",
+      "t_rel_s": 9.59,
+      "declencheur": "quatorze",
+      "t_rel_s_estime": 9.59
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 12.26,
+      "declencheur": "étale longtemps",
+      "t_rel_s_estime": 12.26
+     }
+    ],
+    "natures": [
+     "manque_a_gagner",
+     "manque_a_gagner",
+     "manque_a_gagner",
+     "manque_a_gagner"
+    ],
+    "mise_en_avant": {
+     "barre": 4
+    }
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Coût moyen selon la durée d'étalement",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.6,
+     "texte_fr": "Durée d'étalement (mois)",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.6,
+     "texte_fr": "Capital à 20 ans",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 10.51,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 10.51,
+     "declencheur": "Logique"
+    }
+   ],
+   "sources": [
+    "B10 — 1,88 / 4,24 / 9,06 / 13,91 % (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 15.135
+  },
+  {
+   "id": "S09",
+   "role": "acte1",
+   "vo_fr": "Étaler ne perd donc pas par malchance. Ça perd parce que l'argent passe moins de temps en Bourse. Mais le plus étonnant arrive maintenant. Cet écart se décide en un an. Ensuite, quoi qu'il arrive à la Bourse, il ne bouge plus en pourcentage. Comment est-ce possible ?",
+   "mots": 47,
+   "duree_estimee_s": 18.0,
+   "intention_visuelle": "Transition et amorce de mid-roll en typographie : un texte toutes les 3 s au plus.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.43,
+     "texte_fr": "Pas de la malchance",
+     "t_rel_s_estime": 1.43,
+     "declencheur": "malchance"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.07,
+     "texte_fr": "Moins de temps en Bourse",
+     "t_rel_s_estime": 4.07,
+     "declencheur": "moins de temps"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.22,
+     "texte_fr": "Le plus étonnant",
+     "t_rel_s_estime": 6.22,
+     "declencheur": "le plus étonnant"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.88,
+     "texte_fr": "Décidé en un an",
+     "t_rel_s_estime": 8.88,
+     "declencheur": "se décide en un an"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.58,
+     "texte_fr": "Quoi qu'il arrive à la Bourse",
+     "t_rel_s_estime": 11.58,
+     "declencheur": "quoi qu'il arrive"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.92,
+     "texte_fr": "Figé en pourcentage",
+     "t_rel_s_estime": 13.92,
+     "declencheur": "en pourcentage"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.0,
+     "texte_fr": "Comment ?",
+     "t_rel_s_estime": 16.0,
+     "declencheur": "possible"
+    }
+   ],
+   "sources": [],
+   "midroll_apres": true,
+   "duree_audio_s": 17.302
+  },
+  {
+   "id": "S10",
+   "role": "acte2",
+   "vo_fr": "Au bout d'un an, cent dollars placés d'un coup valent cent dix. Étalés sur l'année, cent six. À ce moment-là, les deux portefeuilles sont entièrement investis, dans les mêmes actions. Ils montent et baissent donc au même rythme : quand l'un prend dix pour cent, l'autre aussi. Vingt ans plus tard : quatre cent quarante et un contre quatre cent vingt-trois. L'écart en dollars a grossi. Mais en pourcentage, c'est toujours environ quatre pour cent.",
+   "mots": 73,
+   "duree_estimee_s": 28.5,
+   "intention_visuelle": "Démonstration sur un cas réel (période médiane) : après un an, les deux portefeuilles sont entièrement investis dans les mêmes actions, donc ils évoluent au même rythme ; l'écart en dollars grossit, l'écart en pourcentage reste d'environ 4 %. Cadence (11/11/2026) : cas réel annoncé en pied d'écran, trois encarts au plus, titre « Vingt ans plus tard » sur ces mots ; entre 13,9 s et 19,9 s, la courbe se trace jusqu'au point des vingt ans.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "LineChart",
+    "donnees": [
+     [
+      1,
+      110
+     ],
+     [
+      1,
+      106
+     ],
+     [
+      2,
+      99.14
+     ],
+     [
+      2,
+      95.01
+     ],
+     [
+      3,
+      126.15
+     ],
+     [
+      3,
+      120.9
+     ],
+     [
+      4,
+      137.55
+     ],
+     [
+      4,
+      131.82
+     ],
+     [
+      5,
+      132.34
+     ],
+     [
+      5,
+      126.83
+     ],
+     [
+      6,
+      120.04
+     ],
+     [
+      6,
+      115.04
+     ],
+     [
+      7,
+      149.3
+     ],
+     [
+      7,
+      143.08
+     ],
+     [
+      8,
+      169.22
+     ],
+     [
+      8,
+      162.17
+     ],
+     [
+      9,
+      168.11
+     ],
+     [
+      9,
+      161.11
+     ],
+     [
+      10,
+      112.69
+     ],
+     [
+      10,
+      107.99
+     ],
+     [
+      11,
+      146.56
+     ],
+     [
+      11,
+      140.46
+     ],
+     [
+      12,
+      189.66
+     ],
+     [
+      12,
+      181.76
+     ],
+     [
+      13,
+      180.32
+     ],
+     [
+      13,
+      172.81
+     ],
+     [
+      14,
+      204.67
+     ],
+     [
+      14,
+      196.15
+     ],
+     [
+      15,
+      225.22
+     ],
+     [
+      15,
+      215.83
+     ],
+     [
+      16,
+      276.25
+     ],
+     [
+      16,
+      264.74
+     ],
+     [
+      17,
+      271.01
+     ],
+     [
+      17,
+      259.72
+     ],
+     [
+      18,
+      297.05
+     ],
+     [
+      18,
+      284.68
+     ],
+     [
+      19,
+      424.56
+     ],
+     [
+      19,
+      406.88
+     ],
+     [
+      20,
+      441
+     ],
+     [
+      20,
+      423
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "index"
+    },
+    "interpolation": "lineaire",
+    "origine": [
+     0,
+     100
+    ],
+    "couleurs": [
+     "INTEREST",
+     "CONTRIB"
+    ],
+    "ecart": {
+     "x": 20
+    },
+    "revelations": [
+     {
+      "element": "series_1_point_1",
+      "t_rel_s": 3.25,
+      "declencheur": "cent dix",
+      "t_rel_s_estime": 3.25
+     },
+     {
+      "element": "series_2_point_1",
+      "t_rel_s": 6.22,
+      "declencheur": "cent six",
+      "t_rel_s_estime": 6.22
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 9.9,
+      "declencheur": "entièrement investis",
+      "t_rel_s_estime": 9.9
+     },
+     {
+      "element": "accent_2",
+      "t_rel_s": 11.33,
+      "declencheur": "mêmes actions",
+      "t_rel_s_estime": 11.33
+     },
+     {
+      "element": "series_1_point_20",
+      "t_rel_s": 19.86,
+      "declencheur": "quatre cent quarante et un",
+      "t_rel_s_estime": 19.86
+     },
+     {
+      "element": "series_2_point_20",
+      "t_rel_s": 21.38,
+      "declencheur": "quatre cent vingt-trois",
+      "t_rel_s_estime": 21.38
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 23.96,
+      "declencheur": "a grossi",
+      "t_rel_s_estime": 23.96
+     }
+    ],
+    "accents": [
+     {
+      "element": "series_2"
+     },
+     {
+      "element": "series_1"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Cas typique : l'écart se fige en un an",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.6,
+     "texte_fr": "Années",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.6,
+     "texte_fr": "Valeur de 100 $ placés",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "legende",
+     "t_rel_s": 3.25,
+     "texte_fr": "Tout d'un coup",
+     "t_rel_s_estime": 3.25,
+     "declencheur": "cent dix"
+    },
+    {
+     "ancre": "legende",
+     "t_rel_s": 6.22,
+     "texte_fr": "Étalé sur 12 mois",
+     "t_rel_s_estime": 6.22,
+     "declencheur": "cent six"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 7.95,
+     "texte_fr": "Cas réel : départ en septembre 1964 · Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 7.95,
+     "declencheur": "ce moment-là"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 22.72,
+     "texte_fr": "Écart à 20 ans : 18 $",
+     "t_rel_s_estime": 22.72,
+     "declencheur": "L'écart en dollars"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 25.17,
+     "texte_fr": "En % : 4,35 %",
+     "t_rel_s_estime": 25.17,
+     "declencheur": "en pourcentage"
+    }
+   ],
+   "sources": [
+    "B5 — période 09/1964 : 110,35 / 105,76 à 1 an ; 441,04 / 422,66 à 20 ans ; écart 4,35 % (recherche §9)",
+    "B4 — propriété : même rendement après le 12e mois, rapport constant",
+    "B5 — écart en dollars à 20 ans : 441,04 − 422,66 = 18,38 $, affiché 18 $ (= 441 − 423, valeurs arrondies prononcées) (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 28.739
+  },
+  {
+   "id": "S11",
+   "role": "acte2",
+   "vo_fr": "En moyenne, sur tous nos essais, l'écart vaut quatre virgule deux pour cent après un an. Après dix ans, quatre virgule deux. Après vingt ans, toujours quatre virgule deux. Ce n'est pas un hasard. Regarder vingt ans plus tard n'apprend rien de plus : le gagnant est connu dès la fin de la première année.",
+   "mots": 54,
+   "duree_estimee_s": 19.4,
+   "intention_visuelle": "Trois barres identiques : l'écart moyen est le même à 1, 10 et 20 ans (identité exacte), donc le gagnant est connu au bout d'un an. Plan v4 : l'avance d'une option sur l'autre est neutre, en vert d'eau.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      1,
+      4.2
+     ],
+     [
+      10,
+      4.2
+     ],
+     [
+      20,
+      4.2
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "percent"
+    },
+    "couleurs": [
+     "TEAL"
+    ],
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 2.5,
+      "declencheur": "quatre virgule deux pour cent",
+      "t_rel_s_estime": 2.77
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 4.45,
+      "declencheur": "Après dix ans",
+      "t_rel_s_estime": 5.54
+     },
+     {
+      "element": "bar_3",
+      "t_rel_s": 8.77,
+      "declencheur": "toujours quatre virgule deux",
+      "t_rel_s_estime": 8.86
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 12.29,
+      "declencheur": "Regarder vingt ans",
+      "t_rel_s_estime": 12.29
+     },
+     {
+      "element": "reference",
+      "t_rel_s": 14.31,
+      "declencheur": "n'apprend rien",
+      "t_rel_s_estime": 14.31
+     },
+     {
+      "element": "accent_2",
+      "t_rel_s": 17.57,
+      "declencheur": "première année",
+      "t_rel_s_estime": 17.57
+     }
+    ],
+    "repere": {
+     "valeur": 4.2
+    },
+    "accents": [
+     {
+      "element": "bar_3"
+     },
+     {
+      "element": "bar_1"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Écart moyen selon la durée de placement, 1 590 essais",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.59,
+     "texte_fr": "Années après le placement",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.59,
+     "texte_fr": "Avance de « tout d'un coup »",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 7.33,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "Après vingt ans",
+     "t_rel_s_estime": 7.76
+    }
+   ],
+   "sources": [
+    "B4 — écart moyen 4,24 % à 12, 120 et 240 mois (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 19.138
+  },
+  {
+   "id": "S12",
+   "role": "acte2",
+   "vo_fr": "Rapporté à chaque année, ce coût fait environ zéro virgule deux pour cent de rendement en moins. C'est moins que les frais moyens d'un ETF actions en France : zéro virgule trois. Autrement dit, étaler, c'est comme payer environ quatre pour cent de frais d'entrée, une seule fois, au départ.",
+   "mots": 49,
+   "duree_estimee_s": 18.8,
+   "intention_visuelle": "Deux ordres de grandeur face à face, sans base 100 : l'étalement rapporte 0,2 % de moins par an (manque à gagner, jauge MANQUE hachurée) contre 0,3 % de frais d'un ETF actions (perte réelle, NEG). Écart sur « Autrement dit », puis l'équivalent en frais d'entrée en encart.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "donnees": [
+     [
+      1,
+      0.2
+     ],
+     [
+      2,
+      0.3
+     ]
+    ],
+    "natures": [
+     "manque_a_gagner",
+     "perte"
+    ],
+    "ecart": {
+     "entre": [
+      1,
+      2
+     ]
+    },
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 2.65,
+      "declencheur": "zéro virgule deux",
+      "t_rel_s_estime": 2.65
+     },
+     {
+      "element": "value_2",
+      "t_rel_s": 8.7,
+      "declencheur": "zéro virgule trois",
+      "t_rel_s_estime": 8.7
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 10.16,
+      "declencheur": "Autrement dit",
+      "t_rel_s_estime": 10.16
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 11.36,
+      "declencheur": "étaler, c'est comme",
+      "t_rel_s_estime": 11.36
+     }
+    ],
+    "mise_en_avant": {
+     "option": 1
+    }
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Étalement contre frais d'ETF, par an",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "option_1",
+     "t_rel_s": 1.5,
+     "texte_fr": "Coût annuel de l'étalement",
+     "t_rel_s_estime": 1.5,
+     "declencheur": "ce coût fait"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 3.87,
+     "texte_fr": "Sources : calcul Clair net enrichi, données Shiller ; AMF, Lettre de l'Observatoire de l'épargne n° 65, 2026 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 3.87,
+     "declencheur": "de rendement en moins"
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 6.32,
+     "texte_fr": "Frais moyens d'un ETF actions",
+     "t_rel_s_estime": 6.32,
+     "declencheur": "frais moyens"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.7,
+     "texte_fr": "ETF actions : 0,33 % (AMF, 2025)",
+     "t_rel_s_estime": 8.7,
+     "declencheur": "zéro virgule trois"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.27,
+     "texte_fr": "Équivalent : 4,07 % du capital initial",
+     "t_rel_s_estime": 14.27,
+     "declencheur": "frais d'entrée"
+    }
+   ],
+   "sources": [
+    "B1 — 0,208 point/an ; B11 — frais d'entrée équivalents 4,07 % (recherche §9)",
+    "E1 — AMF LOE n° 65 : frais ETF actions 0,33 % (2025)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 17.179
+  },
+  {
+   "id": "S13",
+   "role": "acte2",
+   "vo_fr": "L'étalement peut aussi gagner gros : vingt-quatre pour cent d'avance, en partant juste avant la crise de mille neuf cent vingt-neuf. La chute est arrivée pendant la première année : l'argent qui attendait a acheté moins cher. En partant en mars deux mille, en pleine bulle internet, il ne gagne presque rien : un virgule sept pour cent. L'essentiel de la chute est arrivé après la première année. Les deux portefeuilles l'ont subie ensemble.",
+   "mots": 71,
+   "duree_estimee_s": 29.1,
+   "intention_visuelle": "Deux départs face à face : l'avance de l'étalement (l'autre option, en vert d'eau) à 20 ans, 24 % pour 1929, 1,7 % pour 2000 ; accolade sur « L'essentiel de la chute », mise en avant de 2000 sur « subie ensemble ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "donnees": [
+     [
+      1,
+      24
+     ],
+     [
+      2,
+      1.7
+     ]
+    ],
+    "couleurs": [
+     "TEAL",
+     "TEAL"
+    ],
+    "ecart": {
+     "entre": [
+      1,
+      2
+     ]
+    },
+    "mise_en_avant": {
+     "option": 2
+    },
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 2.6,
+      "declencheur": "vingt-quatre",
+      "t_rel_s_estime": 2.6
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 11.48,
+      "declencheur": "acheté moins cher",
+      "t_rel_s_estime": 11.48
+     },
+     {
+      "element": "value_2",
+      "t_rel_s": 18.03,
+      "declencheur": "un virgule sept",
+      "t_rel_s_estime": 18.03
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 20.16,
+      "declencheur": "L'essentiel de la chute",
+      "t_rel_s_estime": 20.16
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 24.54,
+      "declencheur": "subie ensemble",
+      "t_rel_s_estime": 24.54
+     }
+    ],
+    "accents": [
+     {
+      "element": "value_1"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Avance de l'étalement à 20 ans",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "option_1",
+     "t_rel_s": 4.68,
+     "texte_fr": "Départ sept. 1929",
+     "t_rel_s_estime": 4.68,
+     "declencheur": "juste avant la crise"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 8.51,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 8.51,
+     "declencheur": "pendant la première année"
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 14.86,
+     "texte_fr": "Départ mars 2000",
+     "t_rel_s_estime": 14.86,
+     "declencheur": "pleine bulle"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 21.75,
+     "texte_fr": "Après le 12e mois : 57,6 % de la baisse",
+     "t_rel_s_estime": 21.75,
+     "declencheur": "après la première année"
+    }
+   ],
+   "sources": [
+    "B7 — 24,40 % (09/1929), 1,71 % (03/2000) ; 57,6 % de la baisse 2000-2002 après le 12e mois (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 25.98
+  },
+  {
+   "id": "S14",
+   "role": "acte2",
+   "vo_fr": "Dans un cas sur vingt, l'étalement finit plus de onze pour cent devant. Ce sont les pires scénarios pour tout d'un coup. Dans un cas typique, c'est l'inverse : tout d'un coup finit quatre pour cent devant. Et dans ses meilleurs cas, près de dix-neuf pour cent devant.",
+   "mots": 47,
+   "duree_estimee_s": 17.5,
+   "intention_visuelle": "Dispersion des 1 590 écarts en Distribution : écart entre deux options, donc neutre sous zéro (zone_negative false, 29,7 % où étaler fait mieux) ; médiane 4 % (dite « quatre pour cent ») ; le 5e et le 95e centile en encarts (−11,4 % et 19 %).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Distribution",
+    "format": "pct",
+    "classes": {
+     "debut": -45,
+     "pas": 5,
+     "effectifs": [
+      1,
+      1,
+      3,
+      7,
+      8,
+      23,
+      62,
+      142,
+      225,
+      377,
+      322,
+      221,
+      145,
+      39,
+      6,
+      3,
+      0,
+      1,
+      3,
+      1
+     ]
+    },
+    "total": 1590,
+    "par_point": 4,
+    "unite": "périodes",
+    "seuil": 0,
+    "part_negative": {
+     "valeur": 29.7,
+     "format": "pct"
+    },
+    "mediane": {
+     "valeur": 4
+    },
+    "revelations": [
+     {
+      "element": "points",
+      "t_rel_s": 0.88,
+      "declencheur": "cas sur vingt",
+      "t_rel_s_estime": 0.88
+     },
+     {
+      "element": "zone",
+      "t_rel_s": 4.77,
+      "declencheur": "Ce sont les pires",
+      "t_rel_s_estime": 4.77
+     },
+     {
+      "element": "mediane",
+      "t_rel_s": 11.1,
+      "declencheur": "quatre pour cent",
+      "t_rel_s_estime": 11.1
+     },
+     {
+      "element": "cas",
+      "t_rel_s": 14.54,
+      "declencheur": "dix-neuf",
+      "t_rel_s_estime": 14.54
+     }
+    ],
+    "sous_seuil": "neutre",
+    "cas": {
+     "valeur": 19
+    }
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "1 590 essais : écart à 20 ans",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.6,
+     "texte_fr": "Avance de « tout d'un coup » à 20 ans",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "total",
+     "t_rel_s": 0.88,
+     "texte_fr": "périodes testées",
+     "t_rel_s_estime": 0.88,
+     "declencheur": "cas sur vingt"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.86,
+     "texte_fr": "1 sur 20 : étaler devant de 11,4 % ou plus",
+     "t_rel_s_estime": 2.86,
+     "declencheur": "plus de onze"
+    },
+    {
+     "ancre": "zone",
+     "t_rel_s": 4.77,
+     "texte_fr": "étaler fait mieux",
+     "t_rel_s_estime": 4.77,
+     "declencheur": "Ce sont les pires"
+    },
+    {
+     "ancre": "mediane",
+     "t_rel_s": 8.14,
+     "texte_fr": "cas typique",
+     "t_rel_s_estime": 8.14,
+     "declencheur": "cas typique"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.14,
+     "texte_fr": "Médiane exacte : 4,35 %",
+     "t_rel_s_estime": 8.14,
+     "declencheur": "cas typique"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 8.92,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 8.92,
+     "declencheur": "c'est l'inverse"
+    },
+    {
+     "ancre": "cas",
+     "t_rel_s": 14.54,
+     "texte_fr": "meilleurs cas",
+     "t_rel_s_estime": 14.54,
+     "declencheur": "dix-neuf"
+    }
+   ],
+   "sources": [
+    "B3 — 5e centile −11,36 % ; médiane 4,35 % ; 95e centile 18,79 % (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.73
+  },
+  {
+   "id": "S15",
+   "role": "acte2",
+   "vo_fr": "Alors pourquoi tant de gens étalent ? Parce que l'étalement ne sert pas à gagner plus. Il sert à se protéger d'un scénario précis : tout placer juste avant une grosse baisse. C'est une assurance. Et comme toute assurance, elle a un prix. Contre quoi protège-t-elle vraiment, et combien coûte-t-elle ?",
+   "mots": 48,
+   "duree_estimee_s": 20.5,
+   "intention_visuelle": "Transition et amorce de mid-roll en typographie : une question, la réponse (une assurance), puis les deux questions de l'acte 3.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.61,
+     "texte_fr": "Pourquoi tant de gens étalent ?",
+     "t_rel_s_estime": 1.61,
+     "declencheur": "étalent"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.99,
+     "texte_fr": "Pas pour gagner plus",
+     "t_rel_s_estime": 3.99,
+     "declencheur": "ne sert pas"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.55,
+     "texte_fr": "Pour se protéger",
+     "t_rel_s_estime": 6.55,
+     "declencheur": "se protéger"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.73,
+     "texte_fr": "Tout placer juste avant une baisse",
+     "t_rel_s_estime": 9.73,
+     "declencheur": "juste avant une grosse baisse"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.33,
+     "texte_fr": "Une assurance",
+     "t_rel_s_estime": 11.33,
+     "declencheur": "C'est une assurance"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.65,
+     "texte_fr": "Comme toute assurance…",
+     "t_rel_s_estime": 13.65,
+     "declencheur": "comme toute assurance"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.93,
+     "texte_fr": "Elle a un prix",
+     "t_rel_s_estime": 14.93,
+     "declencheur": "elle a un prix"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.88,
+     "texte_fr": "Contre quoi, vraiment ?",
+     "t_rel_s_estime": 16.88,
+     "declencheur": "protège-t-elle vraiment"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.62,
+     "texte_fr": "Et combien ?",
+     "t_rel_s_estime": 18.62,
+     "declencheur": "combien coûte-t-elle"
+    }
+   ],
+   "sources": [],
+   "midroll_apres": true,
+   "duree_audio_s": 19.674
+  },
+  {
+   "id": "S16",
+   "role": "acte3",
+   "vo_fr": "Un an après un placement d'un coup, on est en perte dans vingt-deux pour cent des cas. En étalant, ça tombe à dix-huit pour cent. Et quand on perd, on perd moins. C'est une mesure de Vanguard, sur un portefeuille actions et obligations. L'étalement évite donc une partie des mauvaises surprises. Prix moyen de cette protection : environ quatre pour cent.",
+   "mots": 60,
+   "duree_estimee_s": 24.4,
+   "intention_visuelle": "Deux temps, deux plans. Plan a : fréquence d'une perte du spectateur en Grille de 100, en NEG : 22 cases (tout d'un coup) puis 18 (étalé). Plan b, sur « Et quand on perd » : la perte moyenne des périodes perdantes, en Comparaison, deux jauges en perte (NEG, signe moins), en pourcentage de la somme placée : 8,4 % (tout d'un coup) contre 5,7 % (étalé), soit 84 001 $ et 56 947 $ pour 1 000 000 $ placés (Vanguard 2012, p. 6 ; calcul au bloc Q) ; accent sur la jauge de l'étalement sur « L'étalement évite ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "plans": [
+     {
+      "composant": "Grille",
+      "taille": 100,
+      "groupes": [
+       {
+        "cases": 22,
+        "valeur": 22,
+        "format": "pct",
+        "nature": "perte"
+       },
+       {
+        "cases": 18,
+        "valeur": 18,
+        "format": "pct",
+        "nature": "perte"
+       }
+      ],
+      "revelations": [
+       {
+        "element": "groupe_1",
+        "t_rel_s": 3.36,
+        "declencheur": "vingt-deux",
+        "t_rel_s_estime": 3.36
+       },
+       {
+        "element": "groupe_2",
+        "t_rel_s": 6.56,
+        "declencheur": "dix-huit",
+        "t_rel_s_estime": 6.56
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 0.5,
+        "texte_fr": "En perte un an après le placement",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 0.5,
+        "texte_fr": "Source : Vanguard, Shtekhman, Tasopoulos et Wimmer, 2012 · portefeuille 60/40, États-Unis · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "groupe_1",
+        "t_rel_s": 1.01,
+        "texte_fr": "Tout d'un coup",
+        "t_rel_s_estime": 1.01,
+        "declencheur": "placement d'un coup"
+       },
+       {
+        "ancre": "groupe_2",
+        "t_rel_s": 5.01,
+        "texte_fr": "Étalé",
+        "t_rel_s_estime": 5.01,
+        "declencheur": "En étalant"
+       }
+      ]
+     },
+     {
+      "composant": "Comparaison",
+      "declencheur": "Et quand on perd",
+      "t_rel_s": 7.89,
+      "unite": "percent",
+      "donnees": [
+       [
+        1,
+        8.4
+       ],
+       [
+        2,
+        5.7
+       ]
+      ],
+      "natures": [
+       "perte",
+       "perte"
+      ],
+      "accents": [
+       {
+        "element": "value_2"
+       }
+      ],
+      "revelations": [
+       {
+        "element": "value_1",
+        "t_rel_s": 8.03,
+        "declencheur": "quand on perd",
+        "t_rel_s_estime": 8.03
+       },
+       {
+        "element": "value_2",
+        "t_rel_s": 8.99,
+        "declencheur": "on perd moins",
+        "t_rel_s_estime": 8.99
+       },
+       {
+        "element": "accent_1",
+        "t_rel_s": 14.24,
+        "declencheur": "L'étalement évite",
+        "t_rel_s_estime": 14.24
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 7.89,
+        "texte_fr": "Perte moyenne quand on perd, à 1 an",
+        "t_rel_s_estime": 7.89
+       },
+       {
+        "ancre": "option_1",
+        "t_rel_s": 7.89,
+        "texte_fr": "Tout d'un coup",
+        "t_rel_s_estime": 7.89
+       },
+       {
+        "ancre": "option_2",
+        "t_rel_s": 7.89,
+        "texte_fr": "Étalé sur 1 an",
+        "t_rel_s_estime": 7.89
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 11.88,
+        "texte_fr": "Portefeuille 60/40, États-Unis",
+        "t_rel_s_estime": 11.88,
+        "declencheur": "sur un portefeuille"
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 17.57,
+        "texte_fr": "Coût : 4,24 % du capital à 20 ans",
+        "t_rel_s_estime": 17.57,
+        "declencheur": "Prix moyen"
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 20.61,
+        "texte_fr": "Source : Vanguard, Shtekhman, Tasopoulos et Wimmer, 2012 · portefeuille 60/40, États-Unis · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 20.61,
+        "declencheur": "quatre pour cent"
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    "F6 — Vanguard 2012, p. 6 : 22,4 % contre 17,6 % de périodes de 12 mois en perte (229 et 180 sur 1 021 ; 60/40, États-Unis) ; perte moyenne 84 001 $ contre 56 947 $, pour 1 000 000 $ placés, soit 8,4 % et 5,7 % (bloc Q)",
+    "B1 — 4,24 %"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 22.604
+  },
+  {
+   "id": "S17",
+   "role": "acte3",
+   "vo_fr": "Deuxième protection, contre nous-mêmes. Un virgule deux pour cent par an : c'est ce que les clients des fonds américains ont perdu face à leurs propres fonds. Selon Morningstar, sur dix ans. La raison : le moment où ils achètent et revendent, pas toujours par erreur. Sur les fonds indiciels d'actions américaines, l'écart tombe à zéro virgule un. Si étaler vous aide à rester investi, c'est là que ça compte.",
+   "mots": 68,
+   "duree_estimee_s": 29.1,
+   "intention_visuelle": "Perte de comportement en Flux, liens de nature perte (R10) : la flèche NEG part des clients (qui perdent) vers l'écart avec leurs fonds, « −1,2 % » ; « −0,1 % » pour les clients d'indiciels ; le lien des 1,2 % s'affirme sur « rester investi ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "user",
+      "position": [
+       -4.6,
+       1.0
+      ]
+     },
+     {
+      "icone": "calendar",
+      "position": [
+       0.8,
+       -0.2
+      ]
+     },
+     {
+      "icone": "user",
+      "position": [
+       -4.6,
+       -1.4
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "nature": "perte",
+      "intensite": 2,
+      "montant": 1.2,
+      "format": "pct"
+     },
+     {
+      "de": 3,
+      "vers": 2,
+      "nature": "perte",
+      "intensite": 1,
+      "montant": 0.1,
+      "format": "pct"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      1
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 1.36,
+      "declencheur": "nous-mêmes",
+      "t_rel_s_estime": 1.36
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 2.18,
+      "declencheur": "Un virgule deux",
+      "t_rel_s_estime": 2.18
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 2.18,
+      "declencheur": "Un virgule deux",
+      "t_rel_s_estime": 2.18
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 17.29,
+      "declencheur": "fonds indiciels",
+      "t_rel_s_estime": 17.29
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 20.36,
+      "declencheur": "zéro virgule un",
+      "t_rel_s_estime": 20.36
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 23.23,
+      "declencheur": "rester investi",
+      "t_rel_s_estime": 23.23
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "L'écart entre les clients et leurs fonds",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 1.36,
+     "texte_fr": "Clients des fonds US",
+     "t_rel_s_estime": 1.36,
+     "declencheur": "nous-mêmes"
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 2.18,
+     "texte_fr": "Écart avec leurs fonds",
+     "t_rel_s_estime": 2.18,
+     "declencheur": "Un virgule deux"
+    },
+    {
+     "ancre": "lien_1",
+     "t_rel_s": 3.62,
+     "texte_fr": "par an, sur 10 ans",
+     "t_rel_s_estime": 3.62,
+     "declencheur": "par an"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 9.04,
+     "texte_fr": "Source : Morningstar, Mind the Gap 2026, 10 ans à fin 2025",
+     "t_rel_s_estime": 9.04,
+     "declencheur": "Selon Morningstar"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.14,
+     "texte_fr": "Écart = rendement du fonds − rendement des clients",
+     "t_rel_s_estime": 11.14,
+     "declencheur": "La raison"
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 17.29,
+     "texte_fr": "Clients d'indiciels US",
+     "t_rel_s_estime": 17.29,
+     "declencheur": "fonds indiciels"
+    }
+   ],
+   "sources": [
+    "C10 — Morningstar, Mind the Gap 2026 : écart 1,2 point/an ; indiciels actions US 0,1"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 26.079
+  },
+  {
+   "id": "S18",
+   "role": "acte3",
+   "vo_fr": "L'étalement coûte quatre virgule deux pour cent quand l'argent qui attend ne rapporte rien. Mais si on le place en attendant ? À deux virgule cinq pour cent, sans risque, le coût tombe à trois virgule huit. Ce placement rembourse une petite partie de l'assurance, pas toute. Tout d'un coup gagne encore sept fois sur dix.",
+   "mots": 55,
+   "duree_estimee_s": 20.8,
+   "intention_visuelle": "Deux coûts en barres négatives MANQUE hachurées (manque à gagner) : −4,2 % (attente à 0 %) et −3,8 % (attente à 2,5 %) ; le remboursement (0,4 point) et le taux de victoire exact (68,9 %, la voix dit « sept fois sur dix ») en encarts.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      0,
+      -4.2
+     ],
+     [
+      2.5,
+      -3.8
+     ]
+    ],
+    "axes": {
+     "unite_x": "percent",
+     "unite_y": "percent"
+    },
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 1.52,
+      "declencheur": "quatre virgule deux",
+      "t_rel_s_estime": 1.52
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 11.37,
+      "declencheur": "trois virgule huit",
+      "t_rel_s_estime": 11.37
+     },
+     {
+      "element": "reference",
+      "t_rel_s": 14.34,
+      "declencheur": "petite partie",
+      "t_rel_s_estime": 14.34
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 16.09,
+      "declencheur": "pas toute",
+      "t_rel_s_estime": 16.09
+     }
+    ],
+    "natures": [
+     "manque_a_gagner",
+     "manque_a_gagner"
+    ],
+    "repere": {
+     "valeur": -4.2
+    },
+    "accents": [
+     {
+      "element": "bar_2"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Coût de l'étalement selon le rendement de l'attente",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.6,
+     "texte_fr": "Rendement de l'argent qui attend",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.6,
+     "texte_fr": "Capital à 20 ans",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 7.53,
+     "texte_fr": "Hypothèse de calcul : 2,5 % par an sans risque, constant · données Shiller · repère : €STR 2,44 % au 26/10/2026 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 7.53,
+     "declencheur": "À deux virgule cinq"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.34,
+     "texte_fr": "Remboursé : 0,4 point",
+     "t_rel_s_estime": 14.34,
+     "declencheur": "petite partie"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.67,
+     "texte_fr": "Fréquence exacte : 68,9 % des essais",
+     "t_rel_s_estime": 18.67,
+     "declencheur": "sept fois sur dix"
+    }
+   ],
+   "sources": [
+    "B8 — attente à 2,5 % : 68,93 % de victoires, écart moyen 3,84 % (recherche §9)",
+    "R13 — BCE, €STR 2,441 % au 26/10/2026"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 20.32
+  },
+  {
+   "id": "S19",
+   "role": "acte3",
+   "vo_fr": "Bourse très chère : tout d'un coup gagne encore plus de six fois sur dix. Très chère, c'est-à-dire un prix élevé par rapport aux bénéfices des entreprises. Bourse bon marché : trois fois sur quatre. Une Bourse chère réduit l'avantage, sans le renverser. Prudence : ces périodes sont rares, le chiffre est fragile.",
+   "mots": 50,
+   "duree_estimee_s": 20.2,
+   "intention_visuelle": "Deux fréquences de succès en Grille de 20 (dénominateur commun à « six sur dix » et « trois sur quatre ») : 12 cases (61,5 %) puis 15 (75,0 %) ; valeurs exactes au dixième, la voix arrondissant en fraction.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Grille",
+    "taille": 20,
+    "icone": "calendar",
+    "groupes": [
+     {
+      "cases": 12,
+      "valeur": 61.5,
+      "format": "pct",
+      "nature": "gain"
+     },
+     {
+      "cases": 15,
+      "valeur": 75.0,
+      "format": "pct",
+      "nature": "gain"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "groupe_1",
+      "t_rel_s": 3.05,
+      "declencheur": "plus de six fois sur dix",
+      "t_rel_s_estime": 3.05
+     },
+     {
+      "element": "groupe_2",
+      "t_rel_s": 11.77,
+      "declencheur": "trois fois sur quatre",
+      "t_rel_s_estime": 11.77
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 15.85,
+      "declencheur": "sans le renverser",
+      "t_rel_s_estime": 15.85
+     },
+     {
+      "element": "valeur_1",
+      "t_rel_s": 19.86,
+      "declencheur": "le chiffre est fragile",
+      "t_rel_s_estime": 19.86
+     }
+    ],
+    "accents": [
+     {
+      "element": "groupe_1"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Taux de victoire selon le prix de la Bourse",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "groupe_1",
+     "t_rel_s": 0.51,
+     "texte_fr": "Bourse très chère",
+     "t_rel_s_estime": 0.51,
+     "declencheur": "Bourse très chère"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 6.33,
+     "texte_fr": "Très chère : CAPE de Shiller ≥ 25 ; bon marché : < 15 · Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 6.33,
+     "declencheur": "c'est-à-dire"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.33,
+     "texte_fr": "Très chère : CAPE ≥ 25 (prix / bénéfices moyens sur 10 ans)",
+     "t_rel_s_estime": 6.33,
+     "declencheur": "c'est-à-dire"
+    },
+    {
+     "ancre": "groupe_2",
+     "t_rel_s": 9.89,
+     "texte_fr": "Bourse bon marché",
+     "t_rel_s_estime": 9.89,
+     "declencheur": "Bourse bon marché"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 19.37,
+     "texte_fr": "Très chère : 91 essais sur 1 470 (données depuis 1881)",
+     "t_rel_s_estime": 19.37,
+     "declencheur": "rares"
+    }
+   ],
+   "sources": [
+    "B9 — CAPE ≥ 25 : 61,54 % (91 essais) ; CAPE < 15 : 74,96 % (687) (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 21.778
+  },
+  {
+   "id": "S20",
+   "role": "acte3",
+   "vo_fr": "Si vous étalez malgré tout, deux bonnes nouvelles en France. Sur un PEA déjà ouvert, étaler ne retarde pas l'avantage fiscal. Le compteur des cinq ans démarre au premier versement, pas au dernier. Et en assurance-vie, certains contrats font l'étalement pour vous : l'argent part du fonds euros et passe en Bourse petit à petit. Alors, tout d'un coup ou étaler ? Faisons le bilan.",
+   "mots": 63,
+   "duree_estimee_s": 28.0,
+   "intention_visuelle": "Lien explicite : « si vous étalez malgré tout ». Compteur du PEA dès le premier versement ; option d'étalement automatique en assurance-vie. Aucun produit ni assureur nommé. Fin d'acte 3, amorce de mid-roll vers le bilan. Plan v4 : le passage du fonds euros vers la Bourse est un transfert, neutre et en bleu (R10).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "hand-coins",
+      "position": [
+       -5.0,
+       -0.2
+      ]
+     },
+     {
+      "icone": "landmark",
+      "position": [
+       -1.2,
+       1.2
+      ]
+     },
+     {
+      "icone": "hourglass",
+      "position": [
+       3.8,
+       1.2
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       -1.2,
+       -1.6
+      ]
+     },
+     {
+      "icone": "trending-up",
+      "position": [
+       3.8,
+       -1.6
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 2,
+      "vers": 3,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 1,
+      "vers": 4,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 4,
+      "vers": 5,
+      "couleur": "CONTRIB",
+      "intensite": 2,
+      "nature": "neutre"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.56,
+      "declencheur": "étalez malgré tout",
+      "t_rel_s_estime": 0.55
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 4.23,
+      "declencheur": "PEA déjà ouvert",
+      "t_rel_s_estime": 4.99
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 4.23,
+      "declencheur": "PEA déjà ouvert",
+      "t_rel_s_estime": 4.99
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 8.95,
+      "declencheur": "compteur des cinq ans",
+      "t_rel_s_estime": 9.97
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 10.39,
+      "declencheur": "premier versement",
+      "t_rel_s_estime": 12.19
+     },
+     {
+      "element": "node_4",
+      "t_rel_s": 18.08,
+      "declencheur": "fonds euros",
+      "t_rel_s_estime": 20.78
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 18.08,
+      "declencheur": "fonds euros",
+      "t_rel_s_estime": 20.78
+     },
+     {
+      "element": "node_5",
+      "t_rel_s": 19.76,
+      "declencheur": "petit à petit",
+      "t_rel_s_estime": 22.71
+     },
+     {
+      "element": "link_4",
+      "t_rel_s": 19.76,
+      "declencheur": "petit à petit",
+      "t_rel_s_estime": 22.71
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Étaler en France : PEA et assurance-vie",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.56,
+     "texte_fr": "Votre somme",
+     "declencheur": "étalez malgré tout",
+     "t_rel_s_estime": 0.55
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 4.23,
+     "texte_fr": "PEA déjà ouvert",
+     "declencheur": "PEA déjà ouvert",
+     "t_rel_s_estime": 4.99
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 8.95,
+     "texte_fr": "Compteur des 5 ans",
+     "declencheur": "compteur des cinq ans",
+     "t_rel_s_estime": 9.97
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.95,
+     "texte_fr": "5 ans : gains exonérés d'impôt sur le revenu",
+     "t_rel_s_estime": 8.95,
+     "declencheur": "compteur des cinq ans"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 12.83,
+     "texte_fr": "Sources : BOFiP BOI-RPPM-RCM-40-50-10, § 100 ; service-public.fr F2385 ; documentation contractuelle d'assureurs",
+     "declencheur": "Et en assurance-vie",
+     "t_rel_s_estime": 14.68
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.47,
+     "texte_fr": "Option des contrats : « investissement progressif »",
+     "t_rel_s_estime": 14.47,
+     "declencheur": "certains contrats"
+    },
+    {
+     "ancre": "noeud_4",
+     "t_rel_s": 18.08,
+     "texte_fr": "Fonds euros",
+     "declencheur": "fonds euros",
+     "t_rel_s_estime": 20.78
+    },
+    {
+     "ancre": "noeud_5",
+     "t_rel_s": 19.76,
+     "texte_fr": "Bourse",
+     "declencheur": "petit à petit",
+     "t_rel_s_estime": 22.71
+    },
+    {
+     "ancre": "lien_4",
+     "t_rel_s": 19.76,
+     "texte_fr": "Étalement automatique",
+     "declencheur": "petit à petit",
+     "t_rel_s_estime": 22.71
+    }
+   ],
+   "sources": [
+    "R2 — BOFiP § 100 ; F2385 : date d'ouverture = premier versement",
+    "R7, R8 — documentation contractuelle « investissement progressif »"
+   ],
+   "midroll_apres": true,
+   "duree_audio_s": 25.42
+  },
+  {
+   "id": "S21",
+   "role": "payoff",
+   "vo_fr": "Revenons à vos dix mille euros. Tout d'un coup gagne sept fois sur dix, l'étalement trois fois sur dix. Parce que l'argent passe plus de temps en Bourse. Et le gagnant est connu dès la fin de la première année. Ensuite, les deux portefeuilles montent et baissent ensemble.",
+   "mots": 48,
+   "duree_estimee_s": 18.0,
+   "intention_visuelle": "PAYOFF, deux temps, deux plans. Plan a : retour aux 10 000 € et au verdict de S05 (Grille). Plan b, sur « Et le gagnant » : les deux portefeuilles de S10 (départ en septembre 1964), mêmes données et mêmes couleurs : continuité voulue avec S10, les courbes se séparent la première année puis montent et baissent ensemble.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "plans": [
+     {
+      "composant": "Grille",
+      "taille": 10,
+      "icone": "banknote",
+      "groupes": [
+       {
+        "cases": 7,
+        "valeur": 70.3,
+        "format": "pct",
+        "nature": "gain"
+       },
+       {
+        "cases": 3,
+        "valeur": 29.7,
+        "format": "pct",
+        "nature": "neutre"
+       }
+      ],
+      "revelations": [
+       {
+        "element": "groupe_1",
+        "t_rel_s": 3.14,
+        "declencheur": "sept fois sur dix",
+        "t_rel_s_estime": 3.14
+       },
+       {
+        "element": "groupe_2",
+        "t_rel_s": 4.97,
+        "declencheur": "trois fois sur dix",
+        "t_rel_s_estime": 4.97
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 0.5,
+        "texte_fr": "Vos 10 000 € : le verdict de 1 590 essais",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 0.5,
+        "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "groupe_1",
+        "t_rel_s": 1.73,
+        "texte_fr": "Tout d'un coup",
+        "t_rel_s_estime": 1.73,
+        "declencheur": "Tout d'un coup gagne"
+       },
+       {
+        "ancre": "groupe_2",
+        "t_rel_s": 4.49,
+        "texte_fr": "L'étalement",
+        "t_rel_s_estime": 4.49,
+        "declencheur": "l'étalement trois"
+       }
+      ]
+     },
+     {
+      "composant": "LineChart",
+      "declencheur": "Et le gagnant",
+      "t_rel_s": 9.44,
+      "donnees": [
+       [
+        1,
+        110
+       ],
+       [
+        1,
+        106
+       ],
+       [
+        2,
+        99.14
+       ],
+       [
+        2,
+        95.01
+       ],
+       [
+        3,
+        126.15
+       ],
+       [
+        3,
+        120.9
+       ],
+       [
+        4,
+        137.55
+       ],
+       [
+        4,
+        131.82
+       ],
+       [
+        5,
+        132.34
+       ],
+       [
+        5,
+        126.83
+       ],
+       [
+        6,
+        120.04
+       ],
+       [
+        6,
+        115.04
+       ],
+       [
+        7,
+        149.3
+       ],
+       [
+        7,
+        143.08
+       ],
+       [
+        8,
+        169.22
+       ],
+       [
+        8,
+        162.17
+       ],
+       [
+        9,
+        168.11
+       ],
+       [
+        9,
+        161.11
+       ],
+       [
+        10,
+        112.69
+       ],
+       [
+        10,
+        107.99
+       ],
+       [
+        11,
+        146.56
+       ],
+       [
+        11,
+        140.46
+       ],
+       [
+        12,
+        189.66
+       ],
+       [
+        12,
+        181.76
+       ],
+       [
+        13,
+        180.32
+       ],
+       [
+        13,
+        172.81
+       ],
+       [
+        14,
+        204.67
+       ],
+       [
+        14,
+        196.15
+       ],
+       [
+        15,
+        225.22
+       ],
+       [
+        15,
+        215.83
+       ],
+       [
+        16,
+        276.25
+       ],
+       [
+        16,
+        264.74
+       ],
+       [
+        17,
+        271.01
+       ],
+       [
+        17,
+        259.72
+       ],
+       [
+        18,
+        297.05
+       ],
+       [
+        18,
+        284.68
+       ],
+       [
+        19,
+        424.56
+       ],
+       [
+        19,
+        406.88
+       ],
+       [
+        20,
+        441
+       ],
+       [
+        20,
+        423
+       ]
+      ],
+      "axes": {
+       "unite_x": "years",
+       "unite_y": "index"
+      },
+      "interpolation": "lineaire",
+      "origine": [
+       0,
+       100
+      ],
+      "couleurs": [
+       "INTEREST",
+       "CONTRIB"
+      ],
+      "revelations": [
+       {
+        "element": "series_1_point_1",
+        "t_rel_s": 9.52,
+        "declencheur": "le gagnant est connu",
+        "t_rel_s_estime": 9.52
+       },
+       {
+        "element": "series_2_point_1",
+        "t_rel_s": 11.21,
+        "declencheur": "première année",
+        "t_rel_s_estime": 11.21
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "legende",
+        "t_rel_s": 9.52,
+        "texte_fr": "Tout d'un coup",
+        "t_rel_s_estime": 9.52,
+        "declencheur": "le gagnant est connu"
+       },
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 9.54,
+        "texte_fr": "Après un an, les deux courbes vont ensemble",
+        "t_rel_s_estime": 9.54
+       },
+       {
+        "ancre": "axe_x",
+        "t_rel_s": 9.54,
+        "texte_fr": "Années",
+        "t_rel_s_estime": 9.54
+       },
+       {
+        "ancre": "axe_y",
+        "t_rel_s": 9.54,
+        "texte_fr": "Valeur de 100 $ placés",
+        "t_rel_s_estime": 9.54
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 9.54,
+        "texte_fr": "Cas réel : départ en septembre 1964 · Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+        "t_rel_s_estime": 9.54
+       },
+       {
+        "ancre": "legende",
+        "t_rel_s": 11.21,
+        "texte_fr": "Étalé sur 12 mois",
+        "t_rel_s_estime": 11.21,
+        "declencheur": "première année"
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 12.66,
+        "texte_fr": "Même cas que plus haut : départ sept. 1964",
+        "t_rel_s_estime": 12.66,
+        "declencheur": "Ensuite"
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    "B1, B4 (recherche §9)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.396
+  },
+  {
+   "id": "S22",
+   "role": "payoff",
+   "vo_fr": "Étaler n'est donc pas une erreur. C'est une assurance contre le regret de tout placer au mauvais moment. Son prix moyen : environ zéro virgule deux pour cent de rendement par an. À chacun de voir ce que vaut cette tranquillité.",
+   "mots": 40,
+   "duree_estimee_s": 16.3,
+   "intention_visuelle": "PAYOFF : les deux options côte à côte. « Tout d'un coup », référence (0, neutre) ; « Étaler », jauge MANQUE hachurée de 0,2 % sur « zéro virgule deux », sans signe (la voix dit « son prix », pas « moins »). Un manque à gagner, pas une perte : ni rouge, ni flèche.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "reference": {
+     "option": 1
+    },
+    "donnees": [
+     [
+      2,
+      0.2
+     ]
+    ],
+    "natures": [
+     "neutre",
+     "manque_a_gagner"
+    ],
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 8.25,
+      "declencheur": "zéro virgule deux",
+      "t_rel_s_estime": 8.25
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 11.92,
+      "declencheur": "ce que vaut",
+      "t_rel_s_estime": 11.92
+     }
+    ],
+    "accents": [
+     {
+      "element": "value_1"
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Le prix de l'assurance anti-regret",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 0.51,
+     "texte_fr": "Étaler",
+     "t_rel_s_estime": 0.51
+    },
+    {
+     "ancre": "option_1",
+     "t_rel_s": 4.26,
+     "texte_fr": "Tout d'un coup",
+     "t_rel_s_estime": 4.26
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.87,
+     "texte_fr": "Moyenne de 1 590 essais de 20 ans",
+     "t_rel_s_estime": 5.87,
+     "declencheur": "Son prix moyen"
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 6.58,
+     "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), S&P 500 dividendes réinvestis, 1871-2023 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "t_rel_s_estime": 6.58,
+     "declencheur": "prix moyen"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.25,
+     "texte_fr": "Valeur exacte : 0,21 point par an",
+     "t_rel_s_estime": 8.25,
+     "declencheur": "zéro virgule deux"
+    }
+   ],
+   "sources": [
+    "B1 — 0,208 point/an"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 13.427
+  },
+  {
+   "id": "S23",
+   "role": "mention",
+   "vo_fr": "Ce contenu est informatif et pédagogique. Il ne constitue ni un conseil en investissement ni une recommandation personnalisée.",
+   "mots": 18,
+   "duree_estimee_s": 11.4,
+   "intention_visuelle": "MENTION : la mention légale seule, mot pour mot, ton neutre.",
+   "type_visuel": "mention",
+   "manim_brief": null,
+   "overlay_texte": [],
+   "sources": [
+    "AMF / ESMA, fiche finfluenceurs ; AMF, Position DOC-2008-23"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 9.339
+  },
+  {
+   "id": "S24",
+   "role": "ouverture",
+   "vo_fr": "Une fois l'argent placé, une autre décision pèse bien plus lourd : l'enveloppe. Sur les gains, les prélèvements sont de dix-huit virgule six pour cent sur un PEA de plus de cinq ans. Et trente et un virgule quatre sur un compte-titres. À performance égale, le capital final change.",
+   "mots": 48,
+   "duree_estimee_s": 19.1,
+   "intention_visuelle": "OUVERTURE : les prélèvements sont une perte réelle (natures perte) : barres NEG, −18,6 % (PEA, après 5 ans) et −31,4 % (compte-titres, dès la première année), signe moins U+2212 écrit par le moteur. Enveloppes nommées sous chaque barre.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      5,
+      -18.6
+     ],
+     [
+      0,
+      -31.4
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "percent"
+    },
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 7.61,
+      "declencheur": "dix-huit virgule six",
+      "t_rel_s_estime": 7.61
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 12.05,
+      "declencheur": "trente et un virgule quatre",
+      "t_rel_s_estime": 12.05
+     }
+    ],
+    "natures": [
+     "perte",
+     "perte"
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Prélèvements sur les gains, en 2026",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.6,
+     "texte_fr": "Années de détention",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.6,
+     "texte_fr": "Part des gains prélevée",
+     "t_rel_s_estime": 0.6
+    },
+    {
+     "ancre": "source_1",
+     "t_rel_s": 7.61,
+     "texte_fr": "PEA de plus de 5 ans · service-public F2385",
+     "t_rel_s_estime": 7.61,
+     "declencheur": "dix-huit virgule six"
+    },
+    {
+     "ancre": "source_2",
+     "t_rel_s": 12.05,
+     "texte_fr": "Compte-titres · impots.gouv.fr, PFU 2026",
+     "t_rel_s_estime": 12.05,
+     "declencheur": "trente et un virgule quatre"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.56,
+     "texte_fr": "PFU : 12,8 % d'impôt + 18,6 % sociaux",
+     "t_rel_s_estime": 13.56,
+     "declencheur": "compte-titres"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.43,
+     "texte_fr": "Ex. 10 000 € devenus 20 000 € : PEA 18 140 €, compte-titres 16 860 €",
+     "t_rel_s_estime": 16.43,
+     "declencheur": "le capital final"
+    }
+   ],
+   "sources": [
+    "R3, R4 — PEA après 5 ans : prélèvements sociaux 18,6 % (2026)",
+    "R5 — PFU 31,4 % (impots.gouv.fr, 20/03/2026)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.074
+  },
+  {
+   "id": "S25",
+   "role": "cta",
+   "vo_fr": "Enveloppes, fiscalité, frais : c'est ce qu'on décortique ici, chiffres sourcés à l'appui. C'est tout le rôle de Clair net enrichi. Pour ne rien manquer, abonnez-vous.",
+   "mots": 25,
+   "duree_estimee_s": 12.5,
+   "intention_visuelle": "CTA : découle de l'ouverture ; nom de la chaîne ; abonnement en dernière phrase.",
+   "type_visuel": "ecran_fin",
+   "manim_brief": null,
+   "overlay_texte": [],
+   "sources": [],
+   "midroll_apres": false,
+   "duree_audio_s": 11.684
+  }
+ ]
+}
