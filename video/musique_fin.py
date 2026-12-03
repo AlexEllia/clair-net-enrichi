@@ -161,8 +161,13 @@ def piste(voix, sr, fin_voix_s, fin_video_s, ref_voix_s, c=None, racine=ROOT,
 def mesurer_fin(voix_f, musique, a, gain, sr, phases):
     """Sonie de la voix et de la musique, chacune seule, apres la courbe de
     gain `gain` (scalaire ou par echantillon) : l'ecart est celui du mix."""
-    g = np.broadcast_to(gain, voix_f.shape) if np.ndim(gain) == 0 else gain
-    m = np.zeros(len(g))
+    # La voix peut finir quelques millisecondes avant la derniere image, ou
+    # la musique s'arrete : on la prolonge de silence, comme piste().
+    n = max(len(voix_f), a + len(musique), np.size(gain))
+    voix_f = np.pad(voix_f, (0, n - len(voix_f)))
+    g = (np.full(n, float(gain)) if np.ndim(gain) == 0
+         else np.pad(gain, (0, n - len(gain)), mode="edge"))
+    m = np.zeros(n)
     m[a:a + len(musique)] = musique
     v0, v1 = phases["voix"]
     b0, b1 = phases["sous_voix"]
