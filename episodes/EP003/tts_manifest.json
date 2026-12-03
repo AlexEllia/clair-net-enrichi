@@ -1,0 +1,252 @@
+{
+  "voice_id": "O31r762Gb3WFygrEOGh0",
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_192",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "_notes": "EP003 v4, script valide le 03/12/2026 a 22 h 16 (VALIDATION_PHASE4.md). Normalisation : ETF -> E.T.F., PEA -> P.E.A., MSCI -> M.S.C.I., UCITS -> U.C.I.T.S., EUR/USD -> E.U.R./U.S.D., BNP -> B.N.P., « S&P cinq cents » -> « S and P cinq cents » ; nombres deja en toutes lettres dans vo_fr. Balises : une en ouverture de chaque segment selon le role ([curious] hook et ouverture ; [thoughtful] tension, acte 1 et acte 2, lecon de l'EP004 ; [serious] acte 3 ; [warm] payoff), aucune pour la mention et le CTA, aucune [excited]. Trois blocs, coupes sur les frontieres midroll_apres S10 et S20 : aucune coupe unique ne tient sous 4 500 caracteres (S01-S10 + S11-S31 = 2 678 + 5 852 ; S01-S20 + S21-S31 = 5 699 + 2 831). Recalage (phase 5 bis) : chaque declencheur est cherche apres la meme normalisation que texte_tts.",
+  "blocs": [
+    {
+      "id": "B1",
+      "segments": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "caracteres": 2676
+    },
+    {
+      "id": "B2",
+      "segments": [
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "caracteres": 3018
+    },
+    {
+      "id": "B3",
+      "segments": [
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31"
+      ],
+      "caracteres": 2830
+    }
+  ],
+  "segments": [
+    {
+      "id": "S01",
+      "texte_tts": "[curious] Vos cent euros, placés dans plus de mille entreprises. Des géants de vingt-trois pays riches, achetés en un seul clic. C'est exactement ce que fait un E.T.F. En huit minutes, vous saurez ce que c'est, et comment on s'en sert, étape par étape.",
+      "fichier_sortie": "audio/S01.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S02",
+      "texte_tts": "[thoughtful] Et vous ne seriez pas seul. En deux mille vingt, deux cent vingt-trois mille Français en achetaient ou en vendaient. En deux mille vingt-cinq, plus d'un million cent mille. Près de cinq fois plus.",
+      "fichier_sortie": "audio/S02.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S03",
+      "texte_tts": "[thoughtful] Mais pour quelqu'un qui n'a jamais investi, ces trois lettres restent floues. D'abord, ce que c'est. Ensuite, comment on s'en sert. Et enfin, ce qui peut mal tourner.",
+      "fichier_sortie": "audio/S03.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S04",
+      "texte_tts": "[thoughtful] Commençons par une action. C'est un tout petit morceau d'une entreprise, comme une part de pizza. Si l'entreprise marche bien, votre part prend de la valeur. Si elle va mal, elle en perd. Avec une seule action, vous misez tout sur une seule entreprise.",
+      "fichier_sortie": "audio/S04.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S05",
+      "texte_tts": "[thoughtful] Maintenant, imaginez un classement, comme un hit-parade. Sauf qu'au lieu des chansons, on y trouve mille deux cent quarante-neuf grandes entreprises de vingt-trois pays riches. Plus une entreprise est grosse, plus elle prend de place dans le classement. Dix fois plus grosse, dix fois plus de place.",
+      "fichier_sortie": "audio/S05.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S06",
+      "texte_tts": "[thoughtful] Des milliers de gens mettent leur argent en commun, comme une cagnotte entre amis. Seuls, ils ne pourraient pas acheter tout le classement. Ensemble, si. Cette cagnotte s'appelle un fonds. Et un E.T.F., c'est un fonds qui achète tout le classement, en respectant la place de chacun. Il ne choisit rien : il photocopie.",
+      "fichier_sortie": "audio/S06.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S07",
+      "texte_tts": "[thoughtful] Sur vos cent euros, Nvidia, la plus grosse entreprise du classement, en reçoit six. Apple, cinq. Microsoft, quatre. Si la plus grosse s'écroulait toute seule, vous perdriez six euros sur cent.",
+      "fichier_sortie": "audio/S07.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S08",
+      "texte_tts": "[thoughtful] Les trois lettres viennent de l'anglais : un fonds qu'on échange en Bourse. Ça s'achète en quelques clics, comme une action. Et ça suit le classement comme son ombre : s'il prend dix pour cent, votre part aussi, à quelques frais près. On l'appelle aussi tracker : le suiveur.",
+      "fichier_sortie": "audio/S08.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S09",
+      "texte_tts": "[thoughtful] Suivons vos cent euros. Vous n'achetez pas des actions : vous achetez une part de la cagnotte. C'est la cagnotte qui possède les actions. Et elles sont rangées dans un coffre à part, chez une banque qui ne gère pas l'E.T.F.",
+      "fichier_sortie": "audio/S09.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S10",
+      "texte_tts": "[thoughtful] Pourquoi un coffre à part ? Imaginez que la société qui gère l'E.T.F. fasse faillite. Ceux à qui elle doit de l'argent ne peuvent pas ouvrir le coffre : l'argent de la cagnotte n'est pas le sien. La cagnotte change de gérant, ou elle ferme et vous rend votre part. Vous êtes protégé de sa faillite. Pas des baisses de la Bourse. Mais concrètement, comment on achète un E.T.F. ?",
+      "fichier_sortie": "audio/S10.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S11",
+      "texte_tts": "[thoughtful] Première étape : choisir la boîte. Comme un vêtement va dans une armoire, un E.T.F. va dans un compte, qu'on appelle une enveloppe. Les deux plus courantes : le compte-titres ordinaire, le compte de Bourse classique. Et le P.E.A., le plan d'épargne en actions, un compte où l'on paie moins d'impôts.",
+      "fichier_sortie": "audio/S11.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S12",
+      "texte_tts": "[thoughtful] Sur un compte-titres, l'État prend trente et un virgule quatre pour cent de vos gains, en deux mille vingt-six. Sur un P.E.A. de plus de cinq ans : dix-huit virgule six. Là, seule la Sécurité sociale prend sa part.",
+      "fichier_sortie": "audio/S12.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S13",
+      "texte_tts": "[thoughtful] Le P.E.A. a ses règles : être majeur, un seul par personne, cent cinquante mille euros de versements au maximum. Et un retrait avant cinq ans le ferme en général. Et beaucoup d'E.T.F. sur le monde y sont acceptés.",
+      "fichier_sortie": "audio/S13.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S14",
+      "texte_tts": "[thoughtful] Deuxième étape : choisir son E.T.F. Son nom se lit comme une étiquette, en cinq morceaux. D'abord, l'émetteur : la société qui fabrique l'E.T.F., comme Amundi, B.N.P. Paribas ou iShares. Ensuite, l'indice : le classement photocopié. M.S.C.I. World : celui de cette vidéo. S and P cinq cents : cinq cents grandes entreprises américaines. Nasdaq cent : cent grandes entreprises cotées au Nasdaq, surtout dans la technologie.",
+      "fichier_sortie": "audio/S14.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S15",
+      "texte_tts": "[thoughtful] Puis vient « U.C.I.T.S. » : un label européen, avec des règles qui protègent l'épargnant. Après, la devise, E.U.R. ou U.S.D. : en général, la monnaie dans laquelle la part s'échange. Elle ne vous protège pas du dollar : on y revient. Enfin, « Acc » ou « Dist ». Acc : les dividendes, la part des bénéfices versée aux actionnaires, sont réinvestis tout seuls. Dist : ils vous sont versés.",
+      "fichier_sortie": "audio/S15.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S16",
+      "texte_tts": "[thoughtful] Troisième étape, les frais. Un virgule quatre pour cent par an : c'est ce que coûte en moyenne un fonds géré par des professionnels. Un E.T.F. d'actions : zéro virgule trois. Plus de quatre fois moins cher. Et ces frais sont prélevés en silence, directement sur votre argent.",
+      "fichier_sortie": "audio/S16.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S17",
+      "texte_tts": "[thoughtful] Ça paraît minuscule, mais c'est un robinet qui goutte. Sur dix mille euros, à un virgule quatre pour cent, vingt ans de fuite coûtent deux mille quatre cent cinquante-sept euros. Avec un E.T.F., les mêmes dix mille euros, à zéro virgule trois pour cent, ne perdent que cinq cent quatre-vingt-trois euros.",
+      "fichier_sortie": "audio/S17.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S18",
+      "texte_tts": "[thoughtful] Et ça se voit. En dix ans, quatre-vingt-seize fonds d'actions sur cent, gérés par des professionnels, ont fait moins bien que les E.T.F. Ou ont fermé boutique.",
+      "fichier_sortie": "audio/S18.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S19",
+      "texte_tts": "[thoughtful] Quatrième étape, l'achat. Une banque traditionnelle prend en moyenne cinq euros soixante pour cent euros d'E.T.F. sur un compte-titres. Un courtier en ligne, deux euros soixante. Une application de Bourse récente, un euro trente.",
+      "fichier_sortie": "audio/S19.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S20",
+      "texte_tts": "[thoughtful] L'ordre se passe sur le site de votre banque ou de votre courtier. Le plus sûr, selon le gendarme de la Bourse : l'ordre à cours limité. Vous fixez le prix maximum que vous acceptez de payer. La Bourse de Paris est ouverte en semaine, de neuf heures à dix-sept heures trente. Votre E.T.F. est acheté. Mais ensuite, que se passe-t-il quand la Bourse monte, ou quand elle chute ?",
+      "fichier_sortie": "audio/S20.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S21",
+      "texte_tts": "[serious] Quand la Bourse monte, votre E.T.F. monte avec elle. Cent dollars placés sur le classement mondial en deux mille seize en valaient trois cent trente-quatre dix ans plus tard. Mais le passé n'est pas une promesse.",
+      "fichier_sortie": "audio/S21.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S22",
+      "texte_tts": "[serious] Et quand elle chute, il chute aussi. Fin octobre deux mille sept, mille dollars placés sur ce classement. Moins d'un an et demi plus tard, il a perdu cinquante-sept virgule huit pour cent. Il en reste quatre cent vingt-deux : plus de la moitié s'est envolée. Un E.T.F. qui le photocopiait a fait pareil.",
+      "fichier_sortie": "audio/S22.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S23",
+      "texte_tts": "[serious] Au Japon, le grand classement de la Bourse a perdu quatre-vingt-deux pour cent en près de vingt ans. Son record datait de fin mille neuf cent quatre-vingt-neuf. Il ne l'a retrouvé qu'en février deux mille vingt-quatre. Trente-quatre ans plus tard : un bébé né au sommet était devenu adulte.",
+      "fichier_sortie": "audio/S23.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S24",
+      "texte_tts": "[serious] Si vous aviez dû vendre au pire moment, la perte devenait définitive. C'est pour ça que le gendarme de la Bourse conseille de placer en actions pour au moins dix ans. Et même dix ans ne garantissent rien. Il conseille aussi de garder d'abord une réserve pour les coups durs. La Bourse, c'est pour l'argent dont vous n'aurez pas besoin avant longtemps.",
+      "fichier_sortie": "audio/S24.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S25",
+      "texte_tts": "[serious] Autre surprise : le classement « monde » est américain à soixante-treize pour cent. Tous les autres pays réunis : vingt-sept. Acheter le monde, c'est surtout acheter les États-Unis.",
+      "fichier_sortie": "audio/S25.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S26",
+      "texte_tts": "[serious] Et ces entreprises comptent en dollars : même achetée en euros, votre part bouge aussi avec le dollar. Enfin, tous les E.T.F. ne sont pas des photocopies sages. Certains multiplient chaque jour les hausses et les baisses, comme une loupe. Le gendarme de la Bourse les juge très spéculatifs. Alors, au bout du compte, un E.T.F., c'est quoi, et à quoi ça sert ?",
+      "fichier_sortie": "audio/S26.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S27",
+      "texte_tts": "[warm] Revenons à vos cent euros. Vous les rangez dans une enveloppe, un P.E.A. ou un compte-titres. Vous choisissez un E.T.F. qui photocopie un grand classement, avec des frais bas. Vous passez l'ordre, à un prix limite. Et vos cent euros se retrouvent répartis dans plus de mille entreprises.",
+      "fichier_sortie": "audio/S27.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S28",
+      "texte_tts": "[warm] Un E.T.F., c'est donc une part d'une cagnotte qui photocopie un classement d'entreprises. Fidèlement, et pour pas cher. Dans les hausses comme dans les chutes. Un outil simple, pas une promesse.",
+      "fichier_sortie": "audio/S28.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S29",
+      "texte_tts": "Ce contenu est informatif et pédagogique. Il ne constitue ni un conseil en investissement ni une recommandation personnalisée.",
+      "fichier_sortie": "audio/S29.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S30",
+      "texte_tts": "[curious] Reste une question. Rien qu'en Europe, il existe plus de quatre mille E.T.F. Ils ne photocopient pas tous le même classement, et ne coûtent pas tous le même prix. Comment les distinguer, et quel chiffre regarder en premier sur leur fiche ?",
+      "fichier_sortie": "audio/S30.wav",
+      "silence_apres_s": 0
+    },
+    {
+      "id": "S31",
+      "texte_tts": "Lire une fiche d'E.T.F., comparer les frais, choisir son enveloppe : c'est ce qu'on décortique ici, chiffres sourcés. C'est tout le rôle de Clair net enrichi. Pour ne rien manquer, abonnez-vous.",
+      "fichier_sortie": "audio/S31.wav",
+      "silence_apres_s": 0
+    }
+  ]
+}

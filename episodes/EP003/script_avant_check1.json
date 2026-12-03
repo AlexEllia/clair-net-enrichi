@@ -1,0 +1,3259 @@
+{
+ "meta": {
+  "id_episode": "EP003",
+  "version": "v4 — 03/12/2026 : nouvelle thèse (définition et application), demandée par l'utilisateur ; images filées conservées",
+  "catalogue_md5": "bb65d17e60adb35af6880e80c2f2ff98",
+  "catalogue_lu": "video/CATALOGUE.md du dossier du projet, md5 bb65d17e, lu le 03/12/2026 (familles disponibles : LineChart, Bars, Areas en bandes, Comparaison, Flux, Erosion, Cascade, Grille, Distribution ; natures R10 ; accents ; deux plans).",
+  "titre_principal": "C'est quoi un ETF ? Définition et mode d'emploi, en partant de zéro",
+  "titres_alternatifs": [
+   "100 € dans 1 249 entreprises : l'ETF expliqué simplement",
+   "ETF : ce que c'est, et comment en acheter un, étape par étape",
+   "Jamais investi ? L'ETF expliqué depuis le début"
+  ],
+  "texte_miniature": "100 € dans 1 249 entreprises",
+  "niveau": "debutant",
+  "consigne_redaction": "Public initié mais pas de cours magistral, vocabulaire accessible ; spectateur arrivé par l'algorithme : situation concrète dès la première phrase. Niveau débutant : mécanisme de base, une idée centrale, sans détour par les nuances.",
+  "voix": "Victoria - Content Creator",
+  "syllabes_par_seconde": 3.828,
+  "calibre_sur": "EP004",
+  "mode_calibrage": "bloc",
+  "references_culture_populaire": [],
+  "mots_total": 1355,
+  "duree_estimee_s": 515.8,
+  "longueur_phrase_moyenne": 10.2,
+  "longueur_phrase_max": 21,
+  "midrolls_timecodes_estimes": [
+   "02:37",
+   "05:38",
+   "07:26"
+  ],
+  "chapitres_estimes": "00:00 100 € dans 1 249 entreprises\n00:16 Trois lettres, trois temps\n00:37 Ce qu'est un ETF : la cagnotte qui photocopie\n02:37 Le mode d'emploi, en quatre étapes\n05:38 Après l'achat : quand la Bourse monte, et quand elle chute\n07:26 Retour à vos 100 €\n07:58 Plus de 4 000 ETF : comment les distinguer ?",
+  "tags": [
+   "ETF",
+   "c'est quoi un ETF",
+   "tracker",
+   "investir débutant",
+   "fonds indiciel",
+   "MSCI World",
+   "PEA",
+   "compte-titres",
+   "frais",
+   "finances personnelles",
+   "Clair net enrichi"
+  ]
+ },
+ "segments": [
+  {
+   "id": "S01",
+   "role": "hook",
+   "vo_fr": "Vos cent euros, placés dans plus de mille entreprises. Des géants de vingt-trois pays riches, achetés en un seul clic. C'est exactement ce que fait un ETF. En huit minutes, vous saurez ce que c'est, et comment on s'en sert, étape par étape.",
+   "mots": 43,
+   "duree_estimee_s": 15.9,
+   "intention_visuelle": "HOOK : la situation concrète (100 € répartis dans plus de mille entreprises, 1 249 à l'écran) et la promesse : la définition, puis le mode d'emploi. Flux neutre : vos 100 € → l'ETF → trois nœuds d'entreprises (le nombre exact à l'écran, la voix arrondit avec « plus de »).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "wallet",
+      "position": [
+       -5.0,
+       -0.2
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       -1.2,
+       -0.2
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       3.6,
+       1.5
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       4.4,
+       -0.2
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       3.6,
+       -1.9
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre",
+      "montant": 100,
+      "format": "euro"
+     },
+     {
+      "de": 2,
+      "vers": 3,
+      "couleur": "TEAL",
+      "intensite": 2,
+      "nature": "neutre"
+     },
+     {
+      "de": 2,
+      "vers": 4,
+      "couleur": "TEAL",
+      "intensite": 2,
+      "nature": "neutre"
+     },
+     {
+      "de": 2,
+      "vers": 5,
+      "couleur": "TEAL",
+      "intensite": 2,
+      "nature": "neutre"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      2,
+      3,
+      4
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.15,
+      "declencheur": "Vos cent",
+      "t_rel_s_estime": 0.0
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 1.09,
+      "declencheur": "placés dans",
+      "t_rel_s_estime": 1.04
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 1.09,
+      "declencheur": "placés dans",
+      "t_rel_s_estime": 1.04
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 1.47,
+      "declencheur": "plus de mille",
+      "t_rel_s_estime": 1.83
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 1.47,
+      "declencheur": "plus de mille",
+      "t_rel_s_estime": 1.83
+     },
+     {
+      "element": "node_4",
+      "t_rel_s": 3.84,
+      "declencheur": "vingt-trois pays",
+      "t_rel_s_estime": 4.44
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 3.84,
+      "declencheur": "vingt-trois pays",
+      "t_rel_s_estime": 4.44
+     },
+     {
+      "element": "node_5",
+      "t_rel_s": 5.57,
+      "declencheur": "un seul clic",
+      "t_rel_s_estime": 6.79
+     },
+     {
+      "element": "link_4",
+      "t_rel_s": 5.57,
+      "declencheur": "un seul clic",
+      "t_rel_s_estime": 6.79
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 7.43,
+      "declencheur": "exactement ce que fait",
+      "t_rel_s_estime": 7.84
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.15,
+     "texte_fr": "Vous",
+     "declencheur": "Vos cent",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.45,
+     "texte_fr": "100 € dans 1 249 entreprises",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 1.09,
+     "texte_fr": "Un ETF",
+     "declencheur": "placés dans",
+     "t_rel_s_estime": 1.04
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 1.47,
+     "texte_fr": "Source : MSCI, fiche MSCI World au 30/09/2026",
+     "declencheur": "plus de mille",
+     "t_rel_s_estime": 1.83
+    },
+    {
+     "ancre": "noeud_4",
+     "t_rel_s": 3.84,
+     "texte_fr": "Les entreprises",
+     "declencheur": "vingt-trois pays",
+     "t_rel_s_estime": 4.44
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.44,
+     "texte_fr": "Pays développés, grandes entreprises",
+     "declencheur": "En huit minutes",
+     "t_rel_s_estime": 10.19
+    }
+   ],
+   "sources": [
+    "M1 — MSCI, factsheet 30/09/2026 : 1 249 constituants, 23 pays développés"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 14.433
+  },
+  {
+   "id": "S02",
+   "role": "tension",
+   "vo_fr": "Et vous ne seriez pas seul. En deux mille vingt, deux cent vingt-trois mille Français en achetaient ou en vendaient. En deux mille vingt-cinq, plus d'un million cent mille. Près de cinq fois plus.",
+   "mots": 34,
+   "duree_estimee_s": 11.0,
+   "intention_visuelle": "TENSION, enjeu : beaucoup de gens comme le spectateur s'y mettent. Bars, deux valeurs ; « plus d'un million cent mille » : écran exact 1 109 milliers. Accent sur 2025.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      2020,
+      223
+     ],
+     [
+      2025,
+      1109
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "thousands"
+    },
+    "natures": [
+     "neutre",
+     "neutre"
+    ],
+    "couleurs": [
+     "CONTRIB"
+    ],
+    "accents": [
+     {
+      "element": "bar_2"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 3.2,
+      "declencheur": "deux cent vingt-trois mille",
+      "t_rel_s_estime": 2.87
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 7.89,
+      "declencheur": "plus d'un million",
+      "t_rel_s_estime": 8.1
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 9.7,
+      "declencheur": "Près de cinq fois",
+      "t_rel_s_estime": 9.67
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.48,
+     "texte_fr": "Source : AMF, tableau de bord des investisseurs particuliers n° 21, mars 2026",
+     "declencheur": "vous ne seriez pas seul",
+     "t_rel_s_estime": 0.26
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.55,
+     "texte_fr": "Particuliers qui ont acheté ou vendu un ETF",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.55,
+     "texte_fr": "Année",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.55,
+     "texte_fr": "Milliers de personnes",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.7,
+     "texte_fr": "×4,97 · âge moyen : 38 ans",
+     "declencheur": "Près de cinq fois",
+     "t_rel_s_estime": 9.67
+    }
+   ],
+   "sources": [
+    "P1 — AMF, communiqué du 25/03/2026 et tableau de bord n° 21 : 223 000 (2020), 1 109 000 (2025)",
+    "V10 (recherche §13) : rapport 4,97"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 11.999
+  },
+  {
+   "id": "S03",
+   "role": "tension",
+   "vo_fr": "Mais pour quelqu'un qui n'a jamais investi, ces trois lettres restent floues. D'abord, ce que c'est. Ensuite, comment on s'en sert. Et enfin, ce qui peut mal tourner.",
+   "mots": 28,
+   "duree_estimee_s": 10.4,
+   "intention_visuelle": "TENSION : le plan de l'épisode en trois temps, la promesse du hook rendue explicite.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Trois temps",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.34,
+     "texte_fr": "E · T · F ?",
+     "declencheur": "ces trois lettres",
+     "t_rel_s_estime": 3.13
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.98,
+     "texte_fr": "1. Ce que c'est",
+     "declencheur": "D'abord",
+     "t_rel_s_estime": 4.96
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.47,
+     "texte_fr": "2. Mode d'emploi",
+     "declencheur": "Ensuite",
+     "t_rel_s_estime": 6.27
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.63,
+     "texte_fr": "3. Les risques",
+     "declencheur": "Et enfin",
+     "t_rel_s_estime": 8.1
+    }
+   ],
+   "sources": [],
+   "midroll_apres": false,
+   "duree_audio_s": 10.489
+  },
+  {
+   "id": "S04",
+   "role": "acte1",
+   "vo_fr": "Commençons par une action. C'est un tout petit morceau d'une entreprise, comme une part de pizza. Si l'entreprise marche bien, votre part prend de la valeur. Si elle va mal, elle en perd. Avec une seule action, vous misez tout sur une seule entreprise.",
+   "mots": 44,
+   "duree_estimee_s": 15.7,
+   "intention_visuelle": "ACTE 1, définition de l'action par une image du quotidien (une part de pizza). Typographie.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.51,
+     "texte_fr": "Une action",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.35,
+     "texte_fr": "Un morceau d'entreprise",
+     "declencheur": "un tout petit morceau",
+     "t_rel_s_estime": 2.09
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.32,
+     "texte_fr": "Une part de pizza",
+     "declencheur": "part de pizza",
+     "t_rel_s_estime": 5.22
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.57,
+     "texte_fr": "Ça marche : +",
+     "declencheur": "marche bien",
+     "t_rel_s_estime": 7.31
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.17,
+     "texte_fr": "Ça va mal : −",
+     "declencheur": "Si elle va mal",
+     "t_rel_s_estime": 9.67
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.41,
+     "texte_fr": "Une seule entreprise",
+     "declencheur": "Avec une seule action",
+     "t_rel_s_estime": 11.49
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.44,
+     "texte_fr": "Tout sur elle",
+     "declencheur": "vous misez tout",
+     "t_rel_s_estime": 13.06
+    }
+   ],
+   "sources": [
+    "D3 — Définitions reformulées (AMF, espace épargnants)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.116
+  },
+  {
+   "id": "S05",
+   "role": "acte1",
+   "vo_fr": "Maintenant, imaginez un classement, comme un hit-parade. Sauf qu'au lieu des chansons, on y trouve mille deux cent quarante-neuf grandes entreprises de vingt-trois pays riches. Plus une entreprise est grosse, plus elle prend de place dans le classement. Dix fois plus grosse, dix fois plus de place.",
+   "mots": 47,
+   "duree_estimee_s": 18.5,
+   "intention_visuelle": "ACTE 1, l'indice comme hit-parade d'entreprises (nom technique et nom de l'indice à l'écran). Typographie : aucune famille disponible ne montre une composition sans écrire de noms dans la scène (une famille « composition » montrerait les poids).",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.47,
+     "texte_fr": "Un classement d'entreprises",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.46,
+     "texte_fr": "Un hit-parade…",
+     "declencheur": "comme un hit-parade",
+     "t_rel_s_estime": 2.87
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.22,
+     "texte_fr": "… d'entreprises",
+     "declencheur": "au lieu des chansons",
+     "t_rel_s_estime": 4.7
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.06,
+     "texte_fr": "1 249 entreprises",
+     "declencheur": "mille deux cent quarante-neuf",
+     "t_rel_s_estime": 6.79
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 6.06,
+     "texte_fr": "Source : MSCI, fiche au 30/09/2026",
+     "declencheur": "mille deux cent quarante-neuf",
+     "t_rel_s_estime": 6.79
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.19,
+     "texte_fr": "Grandes entreprises",
+     "declencheur": "grandes entreprises",
+     "t_rel_s_estime": 8.62
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.5,
+     "texte_fr": "23 pays développés",
+     "declencheur": "vingt-trois pays",
+     "t_rel_s_estime": 10.45
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.86,
+     "texte_fr": "Nom : MSCI World",
+     "declencheur": "Plus une entreprise",
+     "t_rel_s_estime": 11.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.37,
+     "texte_fr": "Nom technique : un indice",
+     "declencheur": "plus elle prend",
+     "t_rel_s_estime": 13.58
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.54,
+     "texte_fr": "×10 = ×10",
+     "declencheur": "Dix fois plus grosse",
+     "t_rel_s_estime": 16.2
+    }
+   ],
+   "sources": [
+    "M1 — MSCI, factsheet 30/09/2026 : 1 249 constituants, 23 pays développés, pondération par la capitalisation flottante"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 17.521
+  },
+  {
+   "id": "S06",
+   "role": "acte1",
+   "vo_fr": "Des milliers de gens mettent leur argent en commun, comme une cagnotte entre amis. Seuls, ils ne pourraient pas acheter tout le classement. Ensemble, si. Cette cagnotte s'appelle un fonds. Et un ETF, c'est un fonds qui achète tout le classement, en respectant la place de chacun. Il ne choisit rien : il photocopie.",
+   "mots": 53,
+   "duree_estimee_s": 20.1,
+   "intention_visuelle": "ACTE 1, le fonds comme cagnotte, l'ETF comme photocopie. Flux neutre sans montant ; le lien vers la plus grosse entreprise est le plus dense. Mise en avant sur « il photocopie ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "user",
+      "position": [
+       -5.0,
+       1.2
+      ]
+     },
+     {
+      "icone": "user",
+      "position": [
+       -5.0,
+       -1.6
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       -1.2,
+       -0.2
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       3.8,
+       1.4
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       4.4,
+       -0.2
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       3.8,
+       -1.8
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 3,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 2,
+      "vers": 3,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 4,
+      "couleur": "TEAL",
+      "intensite": 3,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 5,
+      "couleur": "TEAL",
+      "intensite": 2,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 6,
+      "couleur": "TEAL",
+      "intensite": 1,
+      "nature": "neutre"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      3,
+      4,
+      5
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.55,
+      "declencheur": "Des milliers",
+      "t_rel_s_estime": 0.0
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 1.08,
+      "declencheur": "de gens",
+      "t_rel_s_estime": 0.78
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 2.12,
+      "declencheur": "en commun",
+      "t_rel_s_estime": 2.61
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 2.12,
+      "declencheur": "en commun",
+      "t_rel_s_estime": 2.61
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 2.12,
+      "declencheur": "en commun",
+      "t_rel_s_estime": 2.61
+     },
+     {
+      "element": "node_4",
+      "t_rel_s": 14.48,
+      "declencheur": "tout le classement,",
+      "t_rel_s_estime": 13.85
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 14.48,
+      "declencheur": "tout le classement,",
+      "t_rel_s_estime": 13.85
+     },
+     {
+      "element": "node_5",
+      "t_rel_s": 15.51,
+      "declencheur": "en respectant",
+      "t_rel_s_estime": 15.15
+     },
+     {
+      "element": "link_4",
+      "t_rel_s": 15.51,
+      "declencheur": "en respectant",
+      "t_rel_s_estime": 15.15
+     },
+     {
+      "element": "node_6",
+      "t_rel_s": 16.07,
+      "declencheur": "la place de chacun",
+      "t_rel_s_estime": 16.2
+     },
+     {
+      "element": "link_5",
+      "t_rel_s": 16.07,
+      "declencheur": "la place de chacun",
+      "t_rel_s_estime": 16.2
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 19.0,
+      "declencheur": "il photocopie",
+      "t_rel_s_estime": 18.81
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.51,
+     "texte_fr": "Un ETF, c'est une cagnotte",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.55,
+     "texte_fr": "Épargnants",
+     "declencheur": "Des milliers",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 2.12,
+     "texte_fr": "Le fonds",
+     "declencheur": "en commun",
+     "t_rel_s_estime": 2.61
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.46,
+     "texte_fr": "Gérée par une société agréée",
+     "declencheur": "s'appelle un fonds",
+     "t_rel_s_estime": 10.45
+    },
+    {
+     "ancre": "noeud_5",
+     "t_rel_s": 14.48,
+     "texte_fr": "Les entreprises du classement",
+     "declencheur": "tout le classement,",
+     "t_rel_s_estime": 13.85
+    }
+   ],
+   "sources": [
+    "D1 — AMF, fiche « Ce qu'il faut savoir sur les ETF avant d'investir » : fonds qui suit un indice",
+    "D3 — Définition du fonds"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 20.4
+  },
+  {
+   "id": "S07",
+   "role": "acte1",
+   "vo_fr": "Sur vos cent euros, Nvidia, la plus grosse entreprise du classement, en reçoit six. Apple, cinq. Microsoft, quatre. Si la plus grosse s'écroulait toute seule, vous perdriez six euros sur cent.",
+   "mots": 31,
+   "duree_estimee_s": 11.5,
+   "intention_visuelle": "ACTE 1, la règle du classement rendue concrète sur les 100 € du hook, puis ce qu'elle protège. Bars, trois valeurs à l'euro (précision usuelle : 5,81 → 6 ; 5,41 → 5 ; 4,00 → 4), catégories = rang. Neutre. Accent sur la barre 1 et repère à 6 quand la voix revient sur la plus grosse.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "axes": {
+     "unite_x": "rank",
+     "unite_y": "EUR"
+    },
+    "natures": [
+     "neutre",
+     "neutre",
+     "neutre"
+    ],
+    "couleurs": [
+     "CONTRIB"
+    ],
+    "accents": [
+     {
+      "element": "bar_1"
+     }
+    ],
+    "repere": {
+     "valeur": 6
+    },
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 4.39,
+      "declencheur": "en reçoit six",
+      "t_rel_s_estime": 4.44
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 5.51,
+      "declencheur": "Apple, cinq",
+      "t_rel_s_estime": 5.49
+     },
+     {
+      "element": "bar_3",
+      "t_rel_s": 7.0,
+      "declencheur": "Microsoft, quatre",
+      "t_rel_s_estime": 6.01
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 10.29,
+      "declencheur": "s'écroulait",
+      "t_rel_s_estime": 8.1
+     },
+     {
+      "element": "reference",
+      "t_rel_s": 11.49,
+      "declencheur": "vous perdriez",
+      "t_rel_s_estime": 9.4
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.55,
+     "texte_fr": "Source : MSCI, fiche MSCI World au 30/09/2026",
+     "declencheur": "Sur vos cent euros",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.62,
+     "texte_fr": "Où vont vos 100 €",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.62,
+     "texte_fr": "Rang dans le classement",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.62,
+     "texte_fr": "Euros",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.51,
+     "texte_fr": "Poids : 5,81 %, 5,41 %, 4,00 %",
+     "declencheur": "Apple, cinq",
+     "t_rel_s_estime": 5.49
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.0,
+     "texte_fr": "Et 1 246 autres",
+     "declencheur": "Microsoft, quatre",
+     "t_rel_s_estime": 6.01
+    }
+   ],
+   "sources": [
+    "M3 — MSCI, factsheet 30/09/2026 : NVIDIA 5,81 %, Apple 5,41 %, Microsoft 4,00 %",
+    "V11 (recherche §14) — 100 € × poids : 5,81 → 6 ; 5,41 → 5 ; 4,00 → 4"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 14.168
+  },
+  {
+   "id": "S08",
+   "role": "acte1",
+   "vo_fr": "Les trois lettres viennent de l'anglais : un fonds qu'on échange en Bourse. Ça s'achète en quelques clics, comme une action. Et ça suit le classement comme son ombre : s'il prend dix pour cent, votre part aussi, à quelques frais près. On l'appelle aussi tracker : le suiveur.",
+   "mots": 46,
+   "duree_estimee_s": 16.2,
+   "intention_visuelle": "ACTE 1, le sigle, l'image de l'ombre, « tracker » traduit. Typographie.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "centre",
+     "t_rel_s": 0.07,
+     "texte_fr": "Exchange Traded Fund",
+     "declencheur": "Les trois lettres",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.52,
+     "texte_fr": "E · T · F",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.57,
+     "texte_fr": "Coté en Bourse",
+     "declencheur": "échange en Bourse",
+     "t_rel_s_estime": 3.4
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.84,
+     "texte_fr": "Quelques clics",
+     "declencheur": "quelques clics",
+     "t_rel_s_estime": 5.49
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.63,
+     "texte_fr": "Comme une action",
+     "declencheur": "comme une action",
+     "t_rel_s_estime": 6.27
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.21,
+     "texte_fr": "Une ombre",
+     "declencheur": "comme son ombre",
+     "t_rel_s_estime": 9.14
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.49,
+     "texte_fr": "Classement +10 %",
+     "declencheur": "s'il prend",
+     "t_rel_s_estime": 9.93
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.94,
+     "texte_fr": "Votre part +10 %",
+     "declencheur": "votre part aussi",
+     "t_rel_s_estime": 11.23
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.45,
+     "texte_fr": "Tracker = suiveur",
+     "declencheur": "On l'appelle",
+     "t_rel_s_estime": 13.58
+    }
+   ],
+   "sources": [
+    "D1 — AMF, fiche ETF : « Un ETF (Exchange Traded Fund), également appelé tracker »",
+    "D2 — AMF, 14/02/2017 : négociable en bourse comme une action"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.801
+  },
+  {
+   "id": "S09",
+   "role": "acte1",
+   "vo_fr": "Suivons vos cent euros. Vous n'achetez pas des actions : vous achetez une part de la cagnotte. C'est la cagnotte qui possède les actions. Et elles sont rangées dans un coffre à part, chez une banque qui ne gère pas l'ETF.",
+   "mots": 40,
+   "duree_estimee_s": 14.1,
+   "intention_visuelle": "ACTE 1, ce que l'on possède vraiment. Flux neutre : vous → une part de la cagnotte (100 €) → les actions → le coffre (dépositaire, nommé à l'écran).",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "wallet",
+      "position": [
+       -5.0,
+       0.6
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       -1.4,
+       0.6
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       2.4,
+       0.6
+      ]
+     },
+     {
+      "icone": "landmark",
+      "position": [
+       2.4,
+       -1.9
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre",
+      "montant": 100,
+      "format": "euro"
+     },
+     {
+      "de": 2,
+      "vers": 3,
+      "couleur": "TEAL",
+      "intensite": 2,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 4,
+      "couleur": "WHITE_DIM",
+      "intensite": 1,
+      "nature": "neutre"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.47,
+      "declencheur": "Suivons",
+      "t_rel_s_estime": 0.0
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 0.92,
+      "declencheur": "cent euros",
+      "t_rel_s_estime": 0.78
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 0.92,
+      "declencheur": "cent euros",
+      "t_rel_s_estime": 0.78
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 7.01,
+      "declencheur": "possède les actions",
+      "t_rel_s_estime": 7.58
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 7.01,
+      "declencheur": "possède les actions",
+      "t_rel_s_estime": 7.58
+     },
+     {
+      "element": "node_4",
+      "t_rel_s": 9.47,
+      "declencheur": "un coffre à part",
+      "t_rel_s_estime": 10.71
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 9.47,
+      "declencheur": "un coffre à part",
+      "t_rel_s_estime": 10.71
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.47,
+     "texte_fr": "Ce que vous possédez vraiment",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.47,
+     "texte_fr": "Vous",
+     "declencheur": "Suivons",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 4.13,
+     "texte_fr": "Une part de la cagnotte",
+     "declencheur": "une part de la cagnotte",
+     "t_rel_s_estime": 4.7
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 7.01,
+     "texte_fr": "Les actions",
+     "declencheur": "possède les actions",
+     "t_rel_s_estime": 7.58
+    },
+    {
+     "ancre": "noeud_4",
+     "t_rel_s": 9.47,
+     "texte_fr": "Le coffre",
+     "declencheur": "un coffre à part",
+     "t_rel_s_estime": 10.71
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.49,
+     "texte_fr": "Nom technique : dépositaire",
+     "declencheur": "chez une banque",
+     "t_rel_s_estime": 11.76
+    }
+   ],
+   "sources": [
+    "F6 — AMF, page Trackers / ETF (11/06/2026) : un dépositaire distinct du gérant conserve les actifs"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 13.382
+  },
+  {
+   "id": "S10",
+   "role": "acte1",
+   "vo_fr": "Pourquoi un coffre à part ? Imaginez que la société qui gère l'ETF fasse faillite. Ceux à qui elle doit de l'argent ne peuvent pas ouvrir le coffre : l'argent de la cagnotte n'est pas le sien. La cagnotte change de gérant, ou elle ferme et vous rend votre part. Vous êtes protégé de sa faillite. Pas des baisses de la Bourse. Mais concrètement, comment on achète un ETF ?",
+   "mots": 67,
+   "duree_estimee_s": 23.8,
+   "intention_visuelle": "ACTE 1, fin : la faillite de la société de gestion, avec l'image du coffre. Amorce de mid-roll 1, compréhensible seule : comment on achète un ETF ?",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.5,
+     "texte_fr": "Et en cas de faillite ?",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 0.66,
+     "texte_fr": "Pourquoi à part ?",
+     "declencheur": "Pourquoi un coffre",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.08,
+     "texte_fr": "Le gérant…",
+     "declencheur": "la société qui gère",
+     "t_rel_s_estime": 2.87
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.74,
+     "texte_fr": "… en faillite",
+     "declencheur": "fasse faillite",
+     "t_rel_s_estime": 4.7
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.8,
+     "texte_fr": "Ses créanciers ?",
+     "declencheur": "Ceux à qui",
+     "t_rel_s_estime": 5.49
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.01,
+     "texte_fr": "Coffre fermé",
+     "declencheur": "ouvrir le coffre",
+     "t_rel_s_estime": 8.62
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.42,
+     "texte_fr": "Pas leur argent",
+     "declencheur": "n'est pas le sien",
+     "t_rel_s_estime": 11.23
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.75,
+     "texte_fr": "Nouveau gérant",
+     "declencheur": "change de gérant",
+     "t_rel_s_estime": 13.06
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.77,
+     "texte_fr": "Ou remboursement",
+     "declencheur": "ou elle ferme",
+     "t_rel_s_estime": 14.11
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 15.95,
+     "texte_fr": "Protégé",
+     "declencheur": "Vous êtes protégé",
+     "t_rel_s_estime": 16.2
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.54,
+     "texte_fr": "Pas des baisses",
+     "declencheur": "Pas des baisses",
+     "t_rel_s_estime": 18.81
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 21.67,
+     "texte_fr": "Et l'achat ?",
+     "declencheur": "comment on achète",
+     "t_rel_s_estime": 21.94
+    }
+   ],
+   "sources": [
+    "F6 — AFG, FAQ « Les mécanismes de garanties », 14/09/2011 ; AMF, page Trackers / ETF",
+    "D1 — AMF, fiche ETF : « Vous pouvez donc perdre tout ou partie du capital investi »"
+   ],
+   "midroll_apres": true,
+   "duree_audio_s": 23.57
+  },
+  {
+   "id": "S11",
+   "role": "acte2",
+   "vo_fr": "Première étape : choisir la boîte. Comme un vêtement va dans une armoire, un ETF va dans un compte, qu'on appelle une enveloppe. Les deux plus courantes : le compte-titres ordinaire, le compte de Bourse classique. Et le PEA, le plan d'épargne en actions, un compte où l'on paie moins d'impôts.",
+   "mots": 49,
+   "duree_estimee_s": 18.5,
+   "intention_visuelle": "ACTE 2, étape 1 : l'enveloppe, expliquée comme une armoire. Typographie.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.57,
+     "texte_fr": "Étape 1 : la boîte",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.8,
+     "texte_fr": "Une armoire…",
+     "declencheur": "une armoire",
+     "t_rel_s_estime": 3.92
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.97,
+     "texte_fr": "… un compte",
+     "declencheur": "va dans un compte",
+     "t_rel_s_estime": 5.22
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.7,
+     "texte_fr": "L'enveloppe",
+     "declencheur": "une enveloppe",
+     "t_rel_s_estime": 7.31
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.75,
+     "texte_fr": "Compte-titres",
+     "declencheur": "le compte-titres ordinaire",
+     "t_rel_s_estime": 9.93
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.27,
+     "texte_fr": "Le classique",
+     "declencheur": "le compte de Bourse",
+     "t_rel_s_estime": 12.02
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.59,
+     "texte_fr": "PEA",
+     "declencheur": "Et le PEA",
+     "t_rel_s_estime": 13.85
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.24,
+     "texte_fr": "Plan d'épargne en actions",
+     "declencheur": "le plan d'épargne",
+     "t_rel_s_estime": 14.63
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 19.57,
+     "texte_fr": "Moins d'impôts",
+     "declencheur": "paie moins",
+     "t_rel_s_estime": 17.5
+    }
+   ],
+   "sources": [
+    "T1, T2 — Service Public F2329 et F2385"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 20.985
+  },
+  {
+   "id": "S12",
+   "role": "acte2",
+   "vo_fr": "Sur un compte-titres, l'État prend trente et un virgule quatre pour cent de vos gains, en deux mille vingt-six. Sur un PEA de plus de cinq ans : dix-huit virgule six. Là, seule la Sécurité sociale prend sa part.",
+   "mots": 38,
+   "duree_estimee_s": 13.1,
+   "intention_visuelle": "ACTE 2, la boîte chiffrée : deux taux de prélèvement sur les gains (pertes réelles, NEG). Écart sur « Là, seule », accent sur le PEA ; encart : pas d'impôt sur le revenu, prélèvements sociaux seuls.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "donnees": [
+     [
+      1,
+      31.4
+     ],
+     [
+      2,
+      18.6
+     ]
+    ],
+    "natures": [
+     "perte",
+     "perte"
+    ],
+    "ecart": {
+     "entre": [
+      1,
+      2
+     ]
+    },
+    "accents": [
+     {
+      "element": "value_2"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 2.25,
+      "declencheur": "trente et un virgule quatre",
+      "t_rel_s_estime": 2.35
+     },
+     {
+      "element": "value_2",
+      "t_rel_s": 8.49,
+      "declencheur": "dix-huit virgule six",
+      "t_rel_s_estime": 8.62
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 10.05,
+      "declencheur": "Là, seule",
+      "t_rel_s_estime": 9.93
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 12.48,
+      "declencheur": "prend sa part",
+      "t_rel_s_estime": 12.28
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "option_1",
+     "t_rel_s": 0.51,
+     "texte_fr": "Compte-titres",
+     "declencheur": "Sur un compte-titres",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.53,
+     "texte_fr": "Prélevé sur vos gains, en 2026",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 1.57,
+     "texte_fr": "Sources : impots.gouv.fr ; Service Public, fiches F2329 et F2385 (2026)",
+     "declencheur": "l'État prend",
+     "t_rel_s_estime": 1.57
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 6.24,
+     "texte_fr": "PEA de plus de 5 ans",
+     "declencheur": "Sur un PEA",
+     "t_rel_s_estime": 6.53
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.49,
+     "texte_fr": "PEA : pas d'impôt sur le revenu, prélèvements sociaux seuls",
+     "declencheur": "dix-huit virgule six",
+     "t_rel_s_estime": 8.62
+    }
+   ],
+   "sources": [
+    "T1 — impots.gouv.fr (17/07/2026) et Service Public F2329 (30/06/2026) : PFU 31,4 % en 2026",
+    "T2 — impots.gouv.fr (08/04/2026) : prélèvements sociaux 18,6 % sur les gains de PEA ; F2385 : exonération d'impôt sur le revenu après 5 ans"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 13.769
+  },
+  {
+   "id": "S13",
+   "role": "acte2",
+   "vo_fr": "Le PEA a ses règles : être majeur, un seul par personne, cent cinquante mille euros de versements au maximum. Et un retrait avant cinq ans le ferme en général. Et beaucoup d'ETF sur le monde y sont acceptés.",
+   "mots": 38,
+   "duree_estimee_s": 14.1,
+   "intention_visuelle": "ACTE 2, les règles du PEA (conditions, pas de grandeur à comparer : typographie).",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.54,
+     "texte_fr": "Les règles du PEA",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.11,
+     "texte_fr": "Majeur",
+     "declencheur": "être majeur",
+     "t_rel_s_estime": 1.57
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.17,
+     "texte_fr": "Un par personne",
+     "declencheur": "un seul par personne",
+     "t_rel_s_estime": 2.35
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.02,
+     "texte_fr": "150 000 € versés max.",
+     "declencheur": "cent cinquante mille",
+     "t_rel_s_estime": 3.66
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.23,
+     "texte_fr": "Plafond",
+     "declencheur": "de versements",
+     "t_rel_s_estime": 5.22
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.55,
+     "texte_fr": "Retrait avant 5 ans…",
+     "declencheur": "un retrait",
+     "t_rel_s_estime": 7.58
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.02,
+     "texte_fr": "… plan fermé",
+     "declencheur": "le ferme",
+     "t_rel_s_estime": 9.4
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.65,
+     "texte_fr": "ETF monde : souvent oui",
+     "declencheur": "Et beaucoup",
+     "t_rel_s_estime": 10.97
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.77,
+     "texte_fr": "Éligibles",
+     "declencheur": "y sont acceptés",
+     "t_rel_s_estime": 12.8
+    }
+   ],
+   "sources": [
+    "T2 — Service Public F2385 (22/05/2026) : plafond 150 000 €, un PEA par personne, il faut être majeur ; retrait avant 5 ans : clôture en principe, sauf exceptions",
+    "F2 — CMF art. L221-31 ; Amundi PEA Monde (MSCI World), fiche du 31/07/2026 : éligible au PEA"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 15.185
+  },
+  {
+   "id": "S14",
+   "role": "acte2",
+   "vo_fr": "Deuxième étape : choisir son ETF. Son nom se lit comme une étiquette, en cinq morceaux. D'abord, l'émetteur : la société qui fabrique l'ETF, comme Amundi, BNP Paribas ou iShares. Ensuite, l'indice : le classement photocopié. MSCI World : celui de cette vidéo. S&P cinq cents : cinq cents grandes entreprises américaines. Nasdaq cent : cent grandes entreprises cotées au Nasdaq, surtout dans la technologie.",
+   "mots": 57,
+   "duree_estimee_s": 27.7,
+   "intention_visuelle": "ACTE 2, étape 2 (1/2) : lire le nom d'un ETF, morceaux 1 et 2 (émetteur, indice), avec des exemples. Typographie : une étiquette se compose à l'écran, un morceau à la fois ; aucun produit complet n'est nommé.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.59,
+     "texte_fr": "Étape 2 : lire le nom",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.73,
+     "texte_fr": "Choisir l'ETF",
+     "declencheur": "choisir son",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.82,
+     "texte_fr": "Une étiquette",
+     "declencheur": "comme une étiquette",
+     "t_rel_s_estime": 3.13
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.88,
+     "texte_fr": "5 morceaux",
+     "declencheur": "en cinq morceaux",
+     "t_rel_s_estime": 4.44
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.47,
+     "texte_fr": "L'ordre varie selon l'émetteur",
+     "declencheur": "D'abord",
+     "t_rel_s_estime": 5.49
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.19,
+     "texte_fr": "1. Émetteur",
+     "declencheur": "l'émetteur",
+     "t_rel_s_estime": 6.01
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.36,
+     "texte_fr": "Amundi, BNP, iShares…",
+     "declencheur": "comme Amundi",
+     "t_rel_s_estime": 9.14
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.23,
+     "texte_fr": "Le fabricant",
+     "declencheur": "ou iShares",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 15.67,
+     "texte_fr": "2. Indice",
+     "declencheur": "Ensuite, l'indice",
+     "t_rel_s_estime": 12.28
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.18,
+     "texte_fr": "= le classement",
+     "declencheur": "le classement photocopié",
+     "t_rel_s_estime": 13.32
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 19.87,
+     "texte_fr": "MSCI World : 23 pays",
+     "declencheur": "MSCI World",
+     "t_rel_s_estime": 15.41
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 23.07,
+     "texte_fr": "S&P 500 : États-Unis",
+     "declencheur": "S&P cinq cents",
+     "t_rel_s_estime": 17.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 24.99,
+     "texte_fr": "500 entreprises",
+     "declencheur": "cinq cents grandes",
+     "t_rel_s_estime": 18.29
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 27.05,
+     "texte_fr": "Nasdaq-100 : techno surtout",
+     "declencheur": "Nasdaq cent",
+     "t_rel_s_estime": 21.68
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 28.82,
+     "texte_fr": "100 entreprises",
+     "declencheur": "cent grandes",
+     "t_rel_s_estime": 22.47
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 31.07,
+     "texte_fr": "Hors banques",
+     "declencheur": "surtout dans",
+     "t_rel_s_estime": 25.6
+    }
+   ],
+   "sources": [
+    "E1 — justETF, « Comment déchiffrer facilement les noms d'ETF » (consulté le 03/12/2026) : émetteur, indice, label UCITS, devise, Acc/Dist",
+    "M1 — MSCI, factsheet 30/09/2026 : grandes et moyennes capitalisations de 23 pays développés",
+    "I1 — S&P Dow Jones Indices, brochure S&P 500 : « 500 leading companies » américaines",
+    "I2 — Nasdaq, page Nasdaq-100 : 100 grandes entreprises cotées au Nasdaq, hors finance, technologie en tête"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 32.786
+  },
+  {
+   "id": "S15",
+   "role": "acte2",
+   "vo_fr": "Puis vient « UCITS » : un label européen, avec des règles qui protègent l'épargnant. Après, la devise, EUR ou USD : en général, la monnaie dans laquelle la part s'échange. Elle ne vous protège pas du dollar : on y revient. Enfin, « Acc » ou « Dist ». Acc : les dividendes, la part des bénéfices versée aux actionnaires, sont réinvestis tout seuls. Dist : ils vous sont versés.",
+   "mots": 60,
+   "duree_estimee_s": 24.3,
+   "intention_visuelle": "ACTE 2, étape 2 (2/2) : morceaux 3 à 5 (cadre réglementaire, devise, capitalisation ou distribution). Typographie. La devise du nom est en général celle de négociation : la voix précise qu'elle ne couvre pas le risque de change (repris en fin d'acte 3).",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "centre",
+     "t_rel_s": 0.56,
+     "texte_fr": "3. Cadre réglementaire",
+     "declencheur": "Puis vient",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.6,
+     "texte_fr": "Étape 2 : lire le nom (suite)",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 2.86,
+     "texte_fr": "UCITS = règles de l'UE",
+     "declencheur": "un label européen",
+     "t_rel_s_estime": 1.04
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.76,
+     "texte_fr": "Protection de l'épargnant",
+     "declencheur": "qui protègent",
+     "t_rel_s_estime": 3.92
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.18,
+     "texte_fr": "4. Devise",
+     "declencheur": "Après, la devise",
+     "t_rel_s_estime": 5.75
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.64,
+     "texte_fr": "EUR · USD",
+     "declencheur": "EUR ou USD",
+     "t_rel_s_estime": 7.05
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.58,
+     "texte_fr": "Le plus souvent",
+     "declencheur": "en général",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.46,
+     "texte_fr": "Devise de cotation",
+     "declencheur": "la monnaie dans",
+     "t_rel_s_estime": 8.88
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 15.02,
+     "texte_fr": "≠ couverture de change",
+     "declencheur": "ne vous protège",
+     "t_rel_s_estime": 11.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 17.87,
+     "texte_fr": "5. Acc ou Dist",
+     "declencheur": "Enfin, « Acc »",
+     "t_rel_s_estime": 14.89
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 20.98,
+     "texte_fr": "Acc = capitalisant",
+     "declencheur": "Acc : les",
+     "t_rel_s_estime": 16.2
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 22.46,
+     "texte_fr": "= part des bénéfices",
+     "declencheur": "la part des bénéfices",
+     "t_rel_s_estime": 17.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 25.01,
+     "texte_fr": "Réinvestis",
+     "declencheur": "sont réinvestis",
+     "t_rel_s_estime": 21.16
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 26.61,
+     "texte_fr": "Dist = distribuant",
+     "declencheur": "Dist : ils",
+     "t_rel_s_estime": 22.73
+    }
+   ],
+   "sources": [
+    "F1 bis — directive 2009/65/CE (OPCVM, « UCITS ») : règles européennes de diversification et de garde des actifs ; F3, F6",
+    "E1 — justETF : sans mention « couvert », la devise du nom « est généralement une référence à la devise de négociation de l'ETF »",
+    "D4 — AMF, fiche ETF : « Un ETF de distribution verse les dividendes ; un ETF de capitalisation les réinvestit automatiquement »"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 29.278
+  },
+  {
+   "id": "S16",
+   "role": "acte2",
+   "vo_fr": "Troisième étape, les frais. Un virgule quatre pour cent par an : c'est ce que coûte en moyenne un fonds géré par des professionnels. Un ETF d'actions : zéro virgule trois. Plus de quatre fois moins cher. Et ces frais sont prélevés en silence, directement sur votre argent.",
+   "mots": 46,
+   "duree_estimee_s": 16.5,
+   "intention_visuelle": "ACTE 2, étape 3 : les frais. Comparaison de deux frais annuels (pertes réelles, NEG), arrondis usuels 1,4 et 0,3. Écart sur « quatre fois moins », accent sur le fonds géré.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "donnees": [
+     [
+      1,
+      1.4
+     ],
+     [
+      2,
+      0.3
+     ]
+    ],
+    "natures": [
+     "perte",
+     "perte"
+    ],
+    "ecart": {
+     "entre": [
+      1,
+      2
+     ]
+    },
+    "accents": [
+     {
+      "element": "value_1"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 2.46,
+      "declencheur": "Un virgule quatre",
+      "t_rel_s_estime": 1.57
+     },
+     {
+      "element": "value_2",
+      "t_rel_s": 10.49,
+      "declencheur": "zéro virgule trois",
+      "t_rel_s_estime": 8.88
+     },
+     {
+      "element": "gap",
+      "t_rel_s": 11.66,
+      "declencheur": "Plus de quatre fois",
+      "t_rel_s_estime": 10.19
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 15.34,
+      "declencheur": "en silence",
+      "t_rel_s_estime": 13.58
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.55,
+     "texte_fr": "Étape 3 : les frais annuels",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.63,
+     "texte_fr": "Source : AMF, Lettre de l'Observatoire de l'épargne n° 65, avril 2026",
+     "declencheur": "Troisième étape",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "option_1",
+     "t_rel_s": 6.79,
+     "texte_fr": "Fonds géré",
+     "declencheur": "géré par des professionnels",
+     "t_rel_s_estime": 5.75
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 8.51,
+     "texte_fr": "ETF",
+     "declencheur": "Un ETF d'actions",
+     "t_rel_s_estime": 7.84
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.49,
+     "texte_fr": "ETF monde : 0,12 à 0,20 %",
+     "declencheur": "zéro virgule trois",
+     "t_rel_s_estime": 8.88
+    }
+   ],
+   "sources": [
+    "C1 — AMF, LOE n° 65, avril 2026 (données 2025) : 1,37 % (fonds actions gérés activement), 0,33 % (ETF actions)",
+    "V3 (recherche §13)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.241
+  },
+  {
+   "id": "S17",
+   "role": "acte2",
+   "vo_fr": "Ça paraît minuscule, mais c'est un robinet qui goutte. Sur dix mille euros, à un virgule quatre pour cent, vingt ans de fuite coûtent deux mille quatre cent cinquante-sept euros. Avec un ETF, les mêmes dix mille euros, à zéro virgule trois pour cent, ne perdent que cinq cent quatre-vingt-trois euros.",
+   "mots": 51,
+   "duree_estimee_s": 19.1,
+   "intention_visuelle": "ACTE 2, les frais comme un robinet qui goutte. Deux plans Erosion (perte réelle cumulée sur 20 ans), fonds géré puis ETF. Simulation signalée à l'écran.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "plans": [
+     {
+      "composant": "Erosion",
+      "capital": 10000,
+      "pertes": [
+       {
+        "montant": 1.4,
+        "format": "pct",
+        "reste": 7543,
+        "annees": 20
+       }
+      ],
+      "cumul": {
+       "montant": 2457
+      },
+      "revelations": [
+       {
+        "element": "capital",
+        "t_rel_s": 3.53,
+        "declencheur": "Sur dix mille euros",
+        "t_rel_s_estime": 3.66
+       },
+       {
+        "element": "perte_1",
+        "t_rel_s": 5.45,
+        "declencheur": "un virgule quatre",
+        "t_rel_s_estime": 5.22
+       },
+       {
+        "element": "cumul",
+        "t_rel_s": 8.77,
+        "declencheur": "deux mille quatre cent cinquante-sept",
+        "t_rel_s_estime": 8.36
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 0.49,
+        "texte_fr": "20 ans de frais : fonds géré",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 0.49,
+        "texte_fr": "Simulation : frais seuls, hors gains de la Bourse",
+        "t_rel_s_estime": 0.5
+       },
+       {
+        "ancre": "capital",
+        "t_rel_s": 3.53,
+        "texte_fr": "Capital placé",
+        "declencheur": "Sur dix mille euros",
+        "t_rel_s_estime": 3.66
+       },
+       {
+        "ancre": "perte_1",
+        "t_rel_s": 5.45,
+        "texte_fr": "de frais par an",
+        "declencheur": "un virgule quatre",
+        "t_rel_s_estime": 5.22
+       },
+       {
+        "ancre": "cumul",
+        "t_rel_s": 8.77,
+        "texte_fr": "en 20 ans",
+        "declencheur": "deux mille quatre cent cinquante-sept",
+        "t_rel_s_estime": 8.36
+       }
+      ]
+     },
+     {
+      "composant": "Erosion",
+      "capital": 10000,
+      "pertes": [
+       {
+        "montant": 0.3,
+        "format": "pct",
+        "reste": 9417,
+        "annees": 20
+       }
+      ],
+      "cumul": {
+       "montant": 583
+      },
+      "declencheur": "Avec un ETF",
+      "t_rel_s": 11.44,
+      "revelations": [
+       {
+        "element": "capital",
+        "t_rel_s": 12.83,
+        "declencheur": "les mêmes dix mille euros",
+        "t_rel_s_estime": 12.02
+       },
+       {
+        "element": "perte_1",
+        "t_rel_s": 14.41,
+        "declencheur": "zéro virgule trois",
+        "t_rel_s_estime": 14.11
+       },
+       {
+        "element": "cumul",
+        "t_rel_s": 16.73,
+        "declencheur": "cinq cent quatre-vingt-trois",
+        "t_rel_s_estime": 16.98
+       }
+      ],
+      "overlay_texte": [
+       {
+        "ancre": "titre_haut",
+        "t_rel_s": 11.44,
+        "texte_fr": "20 ans de frais : ETF",
+        "t_rel_s_estime": 10.97
+       },
+       {
+        "ancre": "bas",
+        "t_rel_s": 11.44,
+        "texte_fr": "Simulation : frais seuls, hors gains de la Bourse",
+        "t_rel_s_estime": 10.97
+       },
+       {
+        "ancre": "capital",
+        "t_rel_s": 12.83,
+        "texte_fr": "Capital placé",
+        "declencheur": "les mêmes dix mille euros",
+        "t_rel_s_estime": 12.02
+       },
+       {
+        "ancre": "centre",
+        "t_rel_s": 12.83,
+        "texte_fr": "Fonds géré : −2 457 €",
+        "declencheur": "les mêmes",
+        "t_rel_s_estime": 12.02
+       },
+       {
+        "ancre": "perte_1",
+        "t_rel_s": 14.41,
+        "texte_fr": "de frais par an",
+        "declencheur": "zéro virgule trois",
+        "t_rel_s_estime": 14.11
+       },
+       {
+        "ancre": "cumul",
+        "t_rel_s": 16.73,
+        "texte_fr": "en 20 ans",
+        "declencheur": "cinq cent quatre-vingt-trois",
+        "t_rel_s_estime": 16.98
+       }
+      ],
+      "t_rel_s_estime": 10.97
+     }
+    ]
+   },
+   "overlay_texte": [],
+   "sources": [
+    "V2 (recherche §13) — 10 000 × (1 − 0,014)^20 = 7 543 € ; frais 2 457 € ; 10 000 × (1 − 0,003)^20 = 9 417 € ; frais 583 €"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.728
+  },
+  {
+   "id": "S18",
+   "role": "acte2",
+   "vo_fr": "Et ça se voit. En dix ans, quatre-vingt-seize fonds d'actions sur cent, gérés par des professionnels, ont fait moins bien que les ETF. Ou ont fermé boutique.",
+   "mots": 27,
+   "duree_estimee_s": 9.9,
+   "intention_visuelle": "ACTE 2, ce que les frais bas produisent : Grille de 100, 96 cases (neutre : l'autre option l'emporte). Périmètre en encart. Accent sur « fermé boutique ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Grille",
+    "taille": 100,
+    "groupes": [
+     {
+      "cases": 96,
+      "valeur": 96.0,
+      "format": "pct",
+      "nature": "neutre"
+     }
+    ],
+    "accents": [
+     {
+      "element": "groupe_1"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "groupe_1",
+      "t_rel_s": 2.76,
+      "declencheur": "quatre-vingt-seize",
+      "t_rel_s_estime": 1.83
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 9.01,
+      "declencheur": "fermé boutique",
+      "t_rel_s_estime": 8.62
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.54,
+     "texte_fr": "100 fonds gérés face aux ETF, 10 ans",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.55,
+     "texte_fr": "Source : Morningstar, baromètre actif/passif Europe, juin 2026 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "Et ça se voit",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.89,
+     "texte_fr": "Actions du monde, fonds vendus en Europe",
+     "declencheur": "gérés par des professionnels",
+     "t_rel_s_estime": 4.18
+    },
+    {
+     "ancre": "groupe_1",
+     "t_rel_s": 6.45,
+     "texte_fr": "Moins bien que les ETF, ou fermés",
+     "declencheur": "ont fait moins bien",
+     "t_rel_s_estime": 6.27
+    }
+   ],
+   "sources": [
+    "S2 — Morningstar, European Active/Passive Barometer H1 2026, Global Large-Cap Blend Equity : succès à 10 ans 4,0 % ; complément 96,0 % (V1)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 10.78
+  },
+  {
+   "id": "S19",
+   "role": "acte2",
+   "vo_fr": "Quatrième étape, l'achat. Une banque traditionnelle prend en moyenne cinq euros soixante pour cent euros d'ETF sur un compte-titres. Un courtier en ligne, deux euros soixante. Une application de Bourse récente, un euro trente.",
+   "mots": 34,
+   "duree_estimee_s": 14.4,
+   "intention_visuelle": "ACTE 2, étape 4 : le ticket d'entrée selon l'endroit où l'on achète. Bars, trois frais réels (natures perte, NEG) pour un achat de 100 €. Arrondis au dixième d'euro. Pas d'accent : la voix ne commente aucune barre ; la troisième finit le segment.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Bars",
+    "mode": "simple",
+    "donnees": [
+     [
+      1,
+      5.6
+     ],
+     [
+      2,
+      2.6
+     ],
+     [
+      3,
+      1.3
+     ]
+    ],
+    "axes": {
+     "unite_x": "rank",
+     "unite_y": "EUR"
+    },
+    "natures": [
+     "perte",
+     "perte",
+     "perte"
+    ],
+    "revelations": [
+     {
+      "element": "bar_1",
+      "t_rel_s": 5.27,
+      "declencheur": "cinq euros soixante",
+      "t_rel_s_estime": 4.18
+     },
+     {
+      "element": "bar_2",
+      "t_rel_s": 10.52,
+      "declencheur": "deux euros soixante",
+      "t_rel_s_estime": 9.67
+     },
+     {
+      "element": "bar_3",
+      "t_rel_s": 14.48,
+      "declencheur": "un euro trente",
+      "t_rel_s_estime": 13.32
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.33,
+     "texte_fr": "Source : AMF, Lettre de l'Observatoire de l'épargne n° 65, avril 2026",
+     "declencheur": "Quatrième étape",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.56,
+     "texte_fr": "Étape 4 : frais pour acheter 100 €",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.56,
+     "texte_fr": "1 banque · 2 courtier en ligne · 3 application",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.56,
+     "texte_fr": "Euros",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.99,
+     "texte_fr": "Moyennes, tarifs au 15/01/2026",
+     "declencheur": "Un courtier en ligne",
+     "t_rel_s_estime": 8.36
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.79,
+     "texte_fr": "Sur PEA : 0,5 % au plus",
+     "declencheur": "application de Bourse",
+     "t_rel_s_estime": 11.23
+    }
+   ],
+   "sources": [
+    "C5 bis — AMF, LOE n° 65, avril 2026, tarifs au 15/01/2026, moyennes simples : ordre de 100 € — banques de réseau 5,58 % (compte-titres), banques et courtiers en ligne 2,59 %, néo-courtiers 1,27 %",
+    "V12 (recherche §14) — 5,58 → 5,6 € ; 2,59 → 2,6 € ; 1,27 → 1,3 €"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 16.101
+  },
+  {
+   "id": "S20",
+   "role": "acte2",
+   "vo_fr": "L'ordre se passe sur le site de votre banque ou de votre courtier. Le plus sûr, selon le gendarme de la Bourse : l'ordre à cours limité. Vous fixez le prix maximum que vous acceptez de payer. La Bourse de Paris est ouverte en semaine, de neuf heures à dix-sept heures trente. Votre ETF est acheté. Mais ensuite, que se passe-t-il quand la Bourse monte, ou quand elle chute ?",
+   "mots": 68,
+   "duree_estimee_s": 23.5,
+   "intention_visuelle": "ACTE 2, fin : le type d'ordre (expliqué en mots simples) et les horaires. Amorce de mid-roll 2, compréhensible seule.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.53,
+     "texte_fr": "Passer l'ordre",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.98,
+     "texte_fr": "En ligne",
+     "declencheur": "votre banque",
+     "t_rel_s_estime": 1.83
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.9,
+     "texte_fr": "Le plus sûr (AMF)",
+     "declencheur": "Le plus sûr, selon",
+     "t_rel_s_estime": 3.92
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.71,
+     "texte_fr": "Gendarme = AMF",
+     "declencheur": "le gendarme",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.49,
+     "texte_fr": "Ordre à cours limité",
+     "declencheur": "l'ordre à cours limité",
+     "t_rel_s_estime": 6.79
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.27,
+     "texte_fr": "Un prix plafond",
+     "declencheur": "le prix maximum",
+     "t_rel_s_estime": 9.14
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.58,
+     "texte_fr": "Jamais plus cher",
+     "declencheur": "acceptez de payer",
+     "t_rel_s_estime": 10.97
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.59,
+     "texte_fr": "Lundi → vendredi",
+     "declencheur": "ouverte en semaine",
+     "t_rel_s_estime": 13.85
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 16.06,
+     "texte_fr": "9 h → 17 h 30",
+     "declencheur": "neuf heures",
+     "t_rel_s_estime": 15.41
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 18.12,
+     "texte_fr": "Acheté ✓",
+     "declencheur": "Votre ETF est acheté",
+     "t_rel_s_estime": 17.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 20.55,
+     "texte_fr": "Et ensuite ?",
+     "declencheur": "Mais ensuite",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 21.59,
+     "texte_fr": "Et après ?",
+     "declencheur": "que se passe-t-il",
+     "t_rel_s_estime": 20.11
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 23.9,
+     "texte_fr": "Hausse ? Baisse ?",
+     "declencheur": "ou quand elle chute",
+     "t_rel_s_estime": 22.47
+    }
+   ],
+   "sources": [
+    "O1 — AMF, « Choisir et passer un ordre de bourse : ce qu'il faut savoir », 22/12/2021 : ordre à cours limité, « le type d'ordre le plus sécurisé »",
+    "O2 — Euronext Paris, séance continue de 9 h à 17 h 30 (horaires repris par Fortuneo, consulté le 03/12/2026)"
+   ],
+   "midroll_apres": true,
+   "duree_audio_s": 24.948
+  },
+  {
+   "id": "S21",
+   "role": "acte3",
+   "vo_fr": "Quand la Bourse monte, votre ETF monte avec elle. Cent dollars placés sur le classement mondial en deux mille seize en valaient trois cent trente-quatre dix ans plus tard. Mais le passé n'est pas une promesse.",
+   "mots": 36,
+   "duree_estimee_s": 12.3,
+   "intention_visuelle": "ACTE 3, la hausse : LineChart, départ (100, point nommé) et arrivée (333,8 → 334) réels, trajet lissé signalé. Accent sur la courbe à « pas une promesse ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "LineChart",
+    "donnees": [
+     [
+      2016.75,
+      100
+     ],
+     [
+      2026.75,
+      334
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "USD"
+    },
+    "interpolation": "exponentielle",
+    "couleurs": [
+     "INTEREST"
+    ],
+    "accents": [
+     {
+      "element": "series_1"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "series_1_point_1",
+      "t_rel_s": 3.3,
+      "declencheur": "Cent dollars",
+      "t_rel_s_estime": 2.61
+     },
+     {
+      "element": "series_1_point_2",
+      "t_rel_s": 7.25,
+      "declencheur": "trois cent trente-quatre",
+      "t_rel_s_estime": 7.58
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 11.38,
+      "declencheur": "pas une promesse",
+      "t_rel_s_estime": 11.23
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.51,
+     "texte_fr": "Quand la Bourse monte",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.51,
+     "texte_fr": "Année",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.51,
+     "texte_fr": "Valeur de 100 $ placés",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.3,
+     "texte_fr": "Trajet lissé : départ et arrivée réels",
+     "declencheur": "Cent dollars placés",
+     "t_rel_s_estime": 2.61
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 7.25,
+     "texte_fr": "Source : MSCI, fiche MSCI World au 30/09/2026, en dollars · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "trois cent trente-quatre",
+     "t_rel_s_estime": 7.58
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.59,
+     "texte_fr": "Soit 12,8 % par an, dividendes compris",
+     "declencheur": "Mais le passé",
+     "t_rel_s_estime": 9.93
+    }
+   ],
+   "sources": [
+    "M5 — MSCI, factsheet 30/09/2026 : performance annualisée nette sur 10 ans 12,81 %",
+    "V9 (recherche §13) — 100 × 1,1281^10 = 333,8"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 12.591
+  },
+  {
+   "id": "S22",
+   "role": "acte3",
+   "vo_fr": "Et quand elle chute, il chute aussi. Fin octobre deux mille sept, mille dollars placés sur ce classement. Moins d'un an et demi plus tard, il a perdu cinquante-sept virgule huit pour cent. Il en reste quatre cent vingt-deux : plus de la moitié s'est envolée. Un ETF qui le photocopiait a fait pareil.",
+   "mots": 53,
+   "duree_estimee_s": 18.8,
+   "intention_visuelle": "ACTE 3, la chute : Erosion (moins-value réelle, NEG) 1 000 $ → −57,8 % → 422 $. « plus de la moitié » vrai pour 57,8 %. Deux accents : la perte, puis la colonne sur « Un ETF qui ».",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Erosion",
+    "capital": 1000,
+    "format": "nombre",
+    "pertes": [
+     {
+      "montant": 57.8,
+      "format": "pct",
+      "reste": 422
+     }
+    ],
+    "accents": [
+     {
+      "element": "perte_1"
+     },
+     {
+      "element": "capital"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "capital",
+      "t_rel_s": 5.37,
+      "declencheur": "mille dollars",
+      "t_rel_s_estime": 3.66
+     },
+     {
+      "element": "perte_1",
+      "t_rel_s": 10.37,
+      "declencheur": "cinquante-sept virgule huit",
+      "t_rel_s_estime": 9.4
+     },
+     {
+      "element": "reste",
+      "t_rel_s": 13.86,
+      "declencheur": "quatre cent vingt-deux",
+      "t_rel_s_estime": 12.54
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 15.52,
+      "declencheur": "plus de la moitié",
+      "t_rel_s_estime": 13.58
+     },
+     {
+      "element": "accent_2",
+      "t_rel_s": 17.38,
+      "declencheur": "Un ETF qui",
+      "t_rel_s_estime": 15.67
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.56,
+     "texte_fr": "Quand la Bourse chute : 2007-2009",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "capital",
+     "t_rel_s": 5.37,
+     "texte_fr": "Placé fin octobre 2007",
+     "declencheur": "mille dollars",
+     "t_rel_s_estime": 3.66
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 5.37,
+     "texte_fr": "Source : MSCI, fiche MSCI World au 30/09/2026 · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "mille dollars",
+     "t_rel_s_estime": 3.66
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.86,
+     "texte_fr": "En dollars, dividendes compris",
+     "declencheur": "Moins d'un an",
+     "t_rel_s_estime": 6.27
+    },
+    {
+     "ancre": "perte_1",
+     "t_rel_s": 10.37,
+     "texte_fr": "jusqu'au 9 mars 2009",
+     "declencheur": "cinquante-sept virgule huit",
+     "t_rel_s_estime": 9.4
+    }
+   ],
+   "sources": [
+    "M4 — MSCI, factsheet 30/09/2026 : maximum drawdown −57,82 %, 31/10/2007 – 09/03/2009 (net, USD)",
+    "V5 (recherche §13) — 1 000 × (1 − 0,578) = 422"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 20.9
+  },
+  {
+   "id": "S23",
+   "role": "acte3",
+   "vo_fr": "Au Japon, le grand classement de la Bourse a perdu quatre-vingt-deux pour cent en près de vingt ans. Son record datait de fin mille neuf cent quatre-vingt-neuf. Il ne l'a retrouvé qu'en février deux mille vingt-quatre. Trente-quatre ans plus tard : un bébé né au sommet était devenu adulte.",
+   "mots": 48,
+   "duree_estimee_s": 19.1,
+   "intention_visuelle": "ACTE 3, le cas extrême, rendu concret (un bébé devenu adulte). LineChart en écart au record de 1989 (NEG). Dividendes en encart.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "LineChart",
+    "donnees": [
+     [
+      2009.19,
+      -82
+     ],
+     [
+      2024.14,
+      0.5
+     ]
+    ],
+    "axes": {
+     "unite_x": "years",
+     "unite_y": "percent"
+    },
+    "interpolation": "lineaire",
+    "origine": [
+     1989.99,
+     0
+    ],
+    "couleurs": [
+     "NEG"
+    ],
+    "accents": [
+     {
+      "element": "series_1"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "series_1_point_1",
+      "t_rel_s": 3.35,
+      "declencheur": "quatre-vingt-deux",
+      "t_rel_s_estime": 3.66
+     },
+     {
+      "element": "series_1_fin",
+      "t_rel_s": 12.55,
+      "declencheur": "Trente-quatre ans",
+      "t_rel_s_estime": 13.85
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 16.72,
+      "declencheur": "était devenu adulte",
+      "t_rel_s_estime": 17.24
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.48,
+     "texte_fr": "Nikkei 225, depuis son record de 1989",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_x",
+     "t_rel_s": 0.48,
+     "texte_fr": "Année",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "axe_y",
+     "t_rel_s": 0.48,
+     "texte_fr": "Écart au record de 1989",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 5.73,
+     "texte_fr": "Sources : Reuters, 22/02/2024 ; nippon.com ; Nikkei Inc. · Performances passées : pas un indicateur fiable des résultats futurs",
+     "declencheur": "Son record datait",
+     "t_rel_s_estime": 6.53
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.88,
+     "texte_fr": "Dividendes compris : 31 ans",
+     "declencheur": "février deux mille vingt-quatre",
+     "t_rel_s_estime": 12.28
+    }
+   ],
+   "sources": [
+    "K3 — Reuters, 22/02/2024 ; nippon.com, 06/03/2024 ; Nikkei Inc., 22/10/2021",
+    "C4 (recherche §11) — −81,87 % → « quatre-vingt-deux »"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 18.46
+  },
+  {
+   "id": "S24",
+   "role": "acte3",
+   "vo_fr": "Si vous aviez dû vendre au pire moment, la perte devenait définitive. C'est pour ça que le gendarme de la Bourse conseille de placer en actions pour au moins dix ans. Et même dix ans ne garantissent rien. Il conseille aussi de garder d'abord une réserve pour les coups durs. La Bourse, c'est pour l'argent dont vous n'aurez pas besoin avant longtemps.",
+   "mots": 62,
+   "duree_estimee_s": 22.5,
+   "intention_visuelle": "ACTE 3, ce qu'un ETF ne fait pas : horizon et réserve de précaution, en paroles du régulateur (nommé à l'écran). Typographie.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.48,
+     "texte_fr": "Ce que dit le régulateur",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.13,
+     "texte_fr": "Vendre au pire moment",
+     "declencheur": "dû vendre",
+     "t_rel_s_estime": 1.04
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.7,
+     "texte_fr": "Perte définitive",
+     "declencheur": "devenait définitive",
+     "t_rel_s_estime": 3.13
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.48,
+     "texte_fr": "AMF",
+     "declencheur": "le gendarme",
+     "t_rel_s_estime": 6.01
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 6.48,
+     "texte_fr": "Source : AMF, espace épargnants",
+     "declencheur": "le gendarme",
+     "t_rel_s_estime": 6.01
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.11,
+     "texte_fr": "Actions",
+     "declencheur": "placer en actions",
+     "t_rel_s_estime": 8.36
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.2,
+     "texte_fr": "10 ans minimum",
+     "declencheur": "au moins dix ans",
+     "t_rel_s_estime": 9.93
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.62,
+     "texte_fr": "Sans garantie",
+     "declencheur": "ne garantissent rien",
+     "t_rel_s_estime": 12.02
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.38,
+     "texte_fr": "D'abord…",
+     "declencheur": "Il conseille aussi",
+     "t_rel_s_estime": 13.58
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.97,
+     "texte_fr": "… une réserve",
+     "declencheur": "une réserve",
+     "t_rel_s_estime": 16.2
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 17.38,
+     "texte_fr": "Argent patient",
+     "declencheur": "La Bourse, c'est",
+     "t_rel_s_estime": 18.03
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 20.09,
+     "texte_fr": "Pas avant longtemps",
+     "declencheur": "avant longtemps",
+     "t_rel_s_estime": 21.42
+    }
+   ],
+   "sources": [
+    "K4 — AMF, 19/10/2018 : « au moins 10 ans » ; AMF, 12/05/2023 : risque de perte même sur 10 ans ; AMF, Les règles d'or de l'investisseur"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 21.449
+  },
+  {
+   "id": "S25",
+   "role": "acte3",
+   "vo_fr": "Autre surprise : le classement « monde » est américain à soixante-treize pour cent. Tous les autres pays réunis : vingt-sept. Acheter le monde, c'est surtout acheter les États-Unis.",
+   "mots": 25,
+   "duree_estimee_s": 11.8,
+   "intention_visuelle": "ACTE 3, concentration : deux parts qui s'additionnent (73 + 27), Comparaison neutre, arrondies à l'unité. Accent sur les États-Unis.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Comparaison",
+    "unite": "percent",
+    "donnees": [
+     [
+      1,
+      73
+     ],
+     [
+      2,
+      27
+     ]
+    ],
+    "natures": [
+     "neutre",
+     "neutre"
+    ],
+    "couleurs": [
+     "CONTRIB",
+     "TEAL"
+    ],
+    "accents": [
+     {
+      "element": "value_1"
+     }
+    ],
+    "revelations": [
+     {
+      "element": "value_1",
+      "t_rel_s": 3.93,
+      "declencheur": "soixante-treize",
+      "t_rel_s_estime": 3.66
+     },
+     {
+      "element": "value_2",
+      "t_rel_s": 8.0,
+      "declencheur": "vingt-sept",
+      "t_rel_s_estime": 7.05
+     },
+     {
+      "element": "accent_1",
+      "t_rel_s": 10.72,
+      "declencheur": "surtout acheter",
+      "t_rel_s_estime": 9.14
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "bas",
+     "t_rel_s": 0.32,
+     "texte_fr": "Source : MSCI, fiche MSCI World au 30/09/2026",
+     "declencheur": "Autre surprise",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.53,
+     "texte_fr": "Qui pèse dans le classement « monde »",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "option_1",
+     "t_rel_s": 3.05,
+     "texte_fr": "États-Unis",
+     "declencheur": "américain",
+     "t_rel_s_estime": 2.35
+    },
+    {
+     "ancre": "option_2",
+     "t_rel_s": 5.64,
+     "texte_fr": "Les 22 autres pays",
+     "declencheur": "Tous les autres",
+     "t_rel_s_estime": 5.22
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 8.84,
+     "texte_fr": "Dont 10 entreprises : 27,9 %",
+     "declencheur": "Acheter le monde",
+     "t_rel_s_estime": 7.58
+    }
+   ],
+   "sources": [
+    "M2 — MSCI, factsheet 30/09/2026 : États-Unis 72,94 % ; reste 27,06 % (V6)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 12.591
+  },
+  {
+   "id": "S26",
+   "role": "acte3",
+   "vo_fr": "Et ces entreprises comptent en dollars : même achetée en euros, votre part bouge aussi avec le dollar. Enfin, tous les ETF ne sont pas des photocopies sages. Certains multiplient chaque jour les hausses et les baisses, comme une loupe. Le gendarme de la Bourse les juge très spéculatifs. Alors, au bout du compte, un ETF, c'est quoi, et à quoi ça sert ?",
+   "mots": 62,
+   "duree_estimee_s": 23.0,
+   "intention_visuelle": "ACTE 3, fin : change, puis les ETF qui ne sont pas des photocopies sages (effet de levier). Amorce de mid-roll 3, compréhensible seule.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.54,
+     "texte_fr": "Deux pièges",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.48,
+     "texte_fr": "Dollar",
+     "declencheur": "comptent en dollars",
+     "t_rel_s_estime": 1.57
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.02,
+     "texte_fr": "Euros… mais dollar",
+     "declencheur": "même achetée",
+     "t_rel_s_estime": 2.87
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 4.46,
+     "texte_fr": "Risque de change",
+     "declencheur": "votre part bouge",
+     "t_rel_s_estime": 4.44
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 6.89,
+     "texte_fr": "Autre piège",
+     "declencheur": "Enfin, tous",
+     "t_rel_s_estime": 7.05
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.65,
+     "texte_fr": "Pas des copies sages",
+     "declencheur": "photocopies sages",
+     "t_rel_s_estime": 9.4
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 11.02,
+     "texte_fr": "Effet de levier",
+     "declencheur": "Certains multiplient",
+     "t_rel_s_estime": 10.97
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 13.09,
+     "texte_fr": "Hausses et baisses",
+     "declencheur": "les hausses",
+     "t_rel_s_estime": 13.06
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 14.37,
+     "texte_fr": "Effet loupe",
+     "declencheur": "comme une loupe",
+     "t_rel_s_estime": 14.89
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 17.72,
+     "texte_fr": "Mise en garde AMF",
+     "declencheur": "très spéculatifs",
+     "t_rel_s_estime": 17.76
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 20.28,
+     "texte_fr": "Le bilan",
+     "declencheur": "au bout du compte",
+     "t_rel_s_estime": 19.59
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 23.45,
+     "texte_fr": "Quoi ? Pour quoi ?",
+     "declencheur": "à quoi ça sert",
+     "t_rel_s_estime": 21.94
+    }
+   ],
+   "sources": [
+    "K6 — DIC iShares Core MSCI World (03/09/2026) : risque de change ; Test-Achats, 14/10/2026",
+    "K7 — AMF, page Trackers / ETF et fiche ETF : ETF à effet de levier et inverses, « des placements très spéculatifs »"
+   ],
+   "midroll_apres": true,
+   "duree_audio_s": 24.877
+  },
+  {
+   "id": "S27",
+   "role": "payoff",
+   "vo_fr": "Revenons à vos cent euros. Vous les rangez dans une enveloppe, un PEA ou un compte-titres. Vous choisissez un ETF qui photocopie un grand classement, avec des frais bas. Vous passez l'ordre, à un prix limite. Et vos cent euros se retrouvent répartis dans plus de mille entreprises.",
+   "mots": 48,
+   "duree_estimee_s": 19.6,
+   "intention_visuelle": "PAYOFF : retour explicite à la situation du hook (« vos cent euros ») et le mode d'emploi récapitulé en une chaîne. Flux neutre, même famille que le hook : vous → l'enveloppe → l'ETF → les entreprises ; mise en avant de la chaîne entière à la dernière phrase.",
+   "type_visuel": "manim",
+   "manim_brief": {
+    "composant": "Flux",
+    "noeuds": [
+     {
+      "icone": "user",
+      "position": [
+       -5.2,
+       -0.2
+      ]
+     },
+     {
+      "icone": "wallet",
+      "position": [
+       -2.0,
+       -0.2
+      ]
+     },
+     {
+      "icone": "piggy-bank",
+      "position": [
+       1.2,
+       -0.2
+      ]
+     },
+     {
+      "icone": "building-2",
+      "position": [
+       4.6,
+       -0.2
+      ]
+     }
+    ],
+    "liens": [
+     {
+      "de": 1,
+      "vers": 2,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre",
+      "montant": 100,
+      "format": "euro"
+     },
+     {
+      "de": 2,
+      "vers": 3,
+      "couleur": "CONTRIB",
+      "intensite": 1,
+      "nature": "neutre"
+     },
+     {
+      "de": 3,
+      "vers": 4,
+      "couleur": "TEAL",
+      "intensite": 3,
+      "nature": "neutre"
+     }
+    ],
+    "mise_en_avant": {
+     "liens": [
+      1,
+      2,
+      3
+     ]
+    },
+    "revelations": [
+     {
+      "element": "node_1",
+      "t_rel_s": 0.55,
+      "declencheur": "Revenons",
+      "t_rel_s_estime": 0.0
+     },
+     {
+      "element": "node_2",
+      "t_rel_s": 3.23,
+      "declencheur": "une enveloppe",
+      "t_rel_s_estime": 3.4
+     },
+     {
+      "element": "link_1",
+      "t_rel_s": 3.23,
+      "declencheur": "une enveloppe",
+      "t_rel_s_estime": 3.4
+     },
+     {
+      "element": "node_3",
+      "t_rel_s": 6.21,
+      "declencheur": "Vous choisissez",
+      "t_rel_s_estime": 6.53
+     },
+     {
+      "element": "link_2",
+      "t_rel_s": 6.21,
+      "declencheur": "Vous choisissez",
+      "t_rel_s_estime": 6.53
+     },
+     {
+      "element": "node_4",
+      "t_rel_s": 11.28,
+      "declencheur": "Vous passez l'ordre",
+      "t_rel_s_estime": 12.02
+     },
+     {
+      "element": "link_3",
+      "t_rel_s": 11.28,
+      "declencheur": "Vous passez l'ordre",
+      "t_rel_s_estime": 12.02
+     },
+     {
+      "element": "highlight",
+      "t_rel_s": 15.78,
+      "declencheur": "se retrouvent répartis",
+      "t_rel_s_estime": 15.67
+     }
+    ]
+   },
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.48,
+     "texte_fr": "Vos 100 €, en quatre étapes",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "noeud_1",
+     "t_rel_s": 0.55,
+     "texte_fr": "Vous",
+     "declencheur": "Revenons",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "noeud_2",
+     "t_rel_s": 3.23,
+     "texte_fr": "1. L'enveloppe",
+     "declencheur": "une enveloppe",
+     "t_rel_s_estime": 3.4
+    },
+    {
+     "ancre": "noeud_3",
+     "t_rel_s": 6.21,
+     "texte_fr": "2 et 3. L'ETF et ses frais",
+     "declencheur": "Vous choisissez",
+     "t_rel_s_estime": 6.53
+    },
+    {
+     "ancre": "noeud_4",
+     "t_rel_s": 11.28,
+     "texte_fr": "4. L'ordre, puis 1 249 entreprises",
+     "declencheur": "Vous passez l'ordre",
+     "t_rel_s_estime": 12.02
+    }
+   ],
+   "sources": [
+    "Récapitulatif des étapes (S11 à S19) ; M1 — 1 249 constituants"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 19.006
+  },
+  {
+   "id": "S28",
+   "role": "payoff",
+   "vo_fr": "Un ETF, c'est donc une part d'une cagnotte qui photocopie un classement d'entreprises. Fidèlement, et pour pas cher. Dans les hausses comme dans les chutes. Un outil simple, pas une promesse.",
+   "mots": 31,
+   "duree_estimee_s": 12.3,
+   "intention_visuelle": "PAYOFF : la définition finale avec les images de l'épisode. Typographie.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.55,
+     "texte_fr": "Un ETF, en une phrase",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.93,
+     "texte_fr": "Une cagnotte…",
+     "declencheur": "une part d'une cagnotte",
+     "t_rel_s_estime": 1.04
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.05,
+     "texte_fr": "… qui photocopie",
+     "declencheur": "qui photocopie",
+     "t_rel_s_estime": 2.35
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.86,
+     "texte_fr": "Un classement",
+     "declencheur": "un classement",
+     "t_rel_s_estime": 3.66
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.53,
+     "texte_fr": "Fidèle, pas cher",
+     "declencheur": "Fidèlement",
+     "t_rel_s_estime": 5.75
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.84,
+     "texte_fr": "Hausses et chutes",
+     "declencheur": "Dans les hausses",
+     "t_rel_s_estime": 7.84
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.72,
+     "texte_fr": "Un outil",
+     "declencheur": "Un outil simple",
+     "t_rel_s_estime": 10.19
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.43,
+     "texte_fr": "Pas une promesse",
+     "declencheur": "pas une promesse",
+     "t_rel_s_estime": 11.23
+    }
+   ],
+   "sources": [
+    "D1 — AMF, fiche ETF ; C1 — AMF, LOE n° 65"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 13.529
+  },
+  {
+   "id": "S29",
+   "role": "mention",
+   "vo_fr": "Ce contenu est informatif et pédagogique. Il ne constitue ni un conseil en investissement ni une recommandation personnalisée.",
+   "mots": 18,
+   "duree_estimee_s": 10.7,
+   "intention_visuelle": "MENTION : la mention légale seule, mot pour mot. Carte fournie par le moteur.",
+   "type_visuel": "mention",
+   "manim_brief": null,
+   "overlay_texte": [],
+   "sources": [
+    "AMF / ESMA, fiche finfluenceurs (janvier 2026)"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 8.049
+  },
+  {
+   "id": "S30",
+   "role": "ouverture",
+   "vo_fr": "Reste une question. Rien qu'en Europe, il existe plus de quatre mille ETF. Ils ne photocopient pas tous le même classement, et ne coûtent pas tous le même prix. Comment les distinguer, et quel chiffre regarder en premier sur leur fiche ?",
+   "mots": 41,
+   "duree_estimee_s": 14.9,
+   "intention_visuelle": "OUVERTURE : relance concrète (le spectateur sait ce qu'est un ETF et comment l'acheter, pas comment les distinguer). Aucun épisode futur nommé ni daté. « plus de quatre mille » : écran exact 4 126.",
+   "type_visuel": "typo_cinetique",
+   "manim_brief": null,
+   "overlay_texte": [
+    {
+     "ancre": "titre_haut",
+     "t_rel_s": 0.51,
+     "texte_fr": "Et maintenant ?",
+     "t_rel_s_estime": 0.5
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 0.57,
+     "texte_fr": "Une question",
+     "declencheur": "Reste une question",
+     "t_rel_s_estime": 0.0
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 1.75,
+     "texte_fr": "Rien qu'en Europe",
+     "declencheur": "Rien qu'en Europe",
+     "t_rel_s_estime": 1.04
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 3.88,
+     "texte_fr": "4 126 ETF",
+     "declencheur": "plus de quatre mille",
+     "t_rel_s_estime": 3.13
+    },
+    {
+     "ancre": "bas",
+     "t_rel_s": 3.88,
+     "texte_fr": "Source : ETFGI, fin septembre 2026",
+     "declencheur": "plus de quatre mille",
+     "t_rel_s_estime": 3.13
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 5.67,
+     "texte_fr": "Ils diffèrent",
+     "declencheur": "Ils ne photocopient",
+     "t_rel_s_estime": null,
+     "ajout": "apres recalage (cadence typo sur alignement reel)"
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 7.54,
+     "texte_fr": "Classements différents",
+     "declencheur": "le même classement",
+     "t_rel_s_estime": 6.53
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 9.65,
+     "texte_fr": "Prix différents",
+     "declencheur": "le même prix",
+     "t_rel_s_estime": 9.4
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 10.37,
+     "texte_fr": "Les distinguer ?",
+     "declencheur": "Comment les distinguer",
+     "t_rel_s_estime": 10.19
+    },
+    {
+     "ancre": "centre",
+     "t_rel_s": 12.52,
+     "texte_fr": "Le premier chiffre",
+     "declencheur": "quel chiffre",
+     "t_rel_s_estime": 12.02
+    }
+   ],
+   "sources": [
+    "ETFGI, communiqué repris par Mondo Visione, 15/10/2026 : 4 126 ETF en Europe fin septembre 2026"
+   ],
+   "midroll_apres": false,
+   "duree_audio_s": 15.192
+  },
+  {
+   "id": "S31",
+   "role": "cta",
+   "vo_fr": "Lire une fiche d'ETF, comparer les frais, choisir son enveloppe : c'est ce qu'on décortique ici, chiffres sourcés. C'est tout le rôle de Clair net enrichi. Pour ne rien manquer, abonnez-vous.",
+   "mots": 30,
+   "duree_estimee_s": 12.5,
+   "intention_visuelle": "CTA : découle de l'ouverture, nomme la chaîne, finit sur l'abonnement. Écran de fin fourni par le moteur.",
+   "type_visuel": "ecran_fin",
+   "manim_brief": null,
+   "overlay_texte": [],
+   "sources": [],
+   "midroll_apres": false,
+   "duree_audio_s": 13.596
+  }
+ ]
+}
