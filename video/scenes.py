@@ -15,7 +15,7 @@ import numpy as np
 from style import (BG, BG_LIFT, INK, INK_SOFT, MUTED, RULE_SOFT, CONTRIB,
                    INTEREST, NEG, TEAL, FW, FH, Y_TOP, Y_BOTTOM, X_LEFT,
                    SZ_TITLE, SZ_BIG, SZ_HUGE, SZ_BODY, SZ_LABEL, SZ_SOURCE,
-                   txt, fade_up)
+                   txt, titre, fade_up)
 from components import (COMPONENTS, Cues, ENCART_RULE, ENCART_X, ENCART_W, ENCART_H,
                         ENCART_Y, ENCART_GAUCHE, GRAPHE_DROITE, ENCART_SORTIE, TYPO_PAS, TYPO_Y, TYPO_H,
                         MARGE_ENCART, reserve_encarts)
@@ -414,7 +414,7 @@ def add_overlays(seg, cues, visual):
 
     # --- titre_haut ----------------------------------------------------------
     for o in by.get("titre_haut", []):
-        t = _fit(txt(o["texte_fr"], SZ_TITLE, INK, weight=SEMIBOLD), FW - 2.4)
+        t = _fit(titre(o["texte_fr"], SZ_TITLE, INK), FW - 2.4)
         t.move_to([0, Y_TOP, 0]).set_z_index(Z_OVER)
         _marque(t, "libelle", o)
         cues.at(cues.late(o["t_rel_s"], 1.0), fade_up(t), rt=0.6)
@@ -701,9 +701,9 @@ def add_overlays(seg, cues, visual):
         if ARROW in s and len(ctr) == 1:
             # Consequence : la cause, puis la fleche et le resultat.
             left, right = [p.strip() for p in s.split(ARROW, 1)]
-            a = txt(left, SZ_BIG, INK_SOFT, weight=SEMIBOLD)
+            a = titre(left, SZ_BIG, INK_SOFT)
             arr = txt(ARROW, SZ_BIG, MUTED)
-            b = txt(right, SZ_BIG, INTEREST, weight=SEMIBOLD)
+            b = titre(right, SZ_BIG, INTEREST)
             row = VGroup(a, arr, b).arrange(RIGHT, buff=0.42)
             _fit(row, FW - 2.2)
             if tourne:
@@ -716,7 +716,7 @@ def add_overlays(seg, cues, visual):
             out.add(row)
         else:
             size = SZ_BIG if len(s) > 22 else SZ_HUGE
-            m = _fit(txt(s, size, INK, weight=SEMIBOLD), FW - 2.6)
+            m = _fit(titre(s, size, INK), FW - 2.6)
             if tourne and len(ctr) > 1:
                 _fit_h(m, TYPO_H)
             m.move_to([0, y, 0]).set_z_index(Z_OVER)

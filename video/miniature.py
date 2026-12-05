@@ -38,13 +38,46 @@ MARGE = 64
 ZONE_DUREE = (1280 - 200, 720 - 76, 1280, 720)   # 180x60 et une marge
 POIDS_MAX = 2 * 1024 * 1024
 
-POLICES = {  # style.FONT = "Segoe UI" : fichiers Windows de la famille
-    "black": "seguibl.ttf", "bold": "segoeuib.ttf", "semi": "seguisb.ttf",
+# Charte du 05/12/2026 : lettres en Fraunces 800 (« black »), nombres en
+# Inter Display ; « bold » et « semi » en Inter. (famille, graisse) de style.py
+# pour les lettres, puis pour les nombres.
+POLICES = {
+    "black": (("Fraunces", "ULTRABOLD"), ("Inter Display", "ULTRABOLD")),
+    "bold": (("Inter", "BOLD"), ("Inter Display", "BOLD")),
+    "semi": (("Inter", "SEMIBOLD"), ("Inter Display", "SEMIBOLD")),
 }
+_FONTES = {}
 
 
-def police(graisse, taille):
-    return ImageFont.truetype(str(Path("C:/Windows/Fonts") / POLICES[graisse]), taille * SS)
+def police(graisse, taille, chiffres=False):
+    cle = (graisse, taille, chiffres)
+    if cle not in _FONTES:
+        _FONTES[cle] = ImageFont.truetype(style.chemin_police(*POLICES[graisse][chiffres]),
+                                          taille * SS)
+    return _FONTES[cle]
+
+
+def morceaux(s, graisse, taille):
+    """[(texte, fonte)] : en « black », les nombres (et ce que Fraunces n'a
+    pas) passent en Inter Display - aucun nombre n'est compose en Fraunces."""
+    if graisse != "black":
+        return [(s, police(graisse, taille))]
+    return [(s[a:b], police(graisse, taille, inter)) for a, b, inter in style.morceaux_titre(s)]
+
+
+def dessiner(d, x, y, s, graisse, taille, fill, ancre="ls"):
+    """Texte en morceaux sur une ligne, en pixels du dessin (deja x SS).
+    Ancre horizontale l, m ou r ; verticale celle de PIL. Renvoie la boite."""
+    ms = morceaux(s, graisse, taille)
+    w = sum(f.getlength(t) for t, f in ms)
+    x -= {"l": 0, "m": w / 2, "r": w}[ancre[0]]
+    boites = []
+    for t, f in ms:
+        d.text((x, y), t, font=f, fill=fill, anchor="l" + ancre[1])
+        boites.append(d.textbbox((x, y), t, font=f, anchor="l" + ancre[1]))
+        x += f.getlength(t)
+    return (min(b[0] for b in boites), min(b[1] for b in boites),
+            max(b[2] for b in boites), max(b[3] for b in boites))
 
 
 def rgb(h, a=255):
@@ -76,9 +109,7 @@ TEXTES = []      # (texte, graisse, taille, couleur, couleur du fond) poses, pou
 
 def texte(d, xy, s, graisse, taille, couleur, ancre="ls"):
     TEXTES.append((s, graisse, taille, couleur, style.BG))
-    d.text((xy[0] * SS, xy[1] * SS), s, font=police(graisse, taille), fill=rgb(couleur),
-           anchor=ancre)
-    return d.textbbox((xy[0] * SS, xy[1] * SS), s, font=police(graisse, taille), anchor=ancre)
+    return dessiner(d, xy[0] * SS, xy[1] * SS, s, graisse, taille, rgb(couleur), ancre)
 
 
 def couleur(c):
@@ -95,12 +126,15 @@ def bloc(img, xy, s, taille, coul=None, boite=None, angle=0.0, pad=None):
     boite = couleur(boite) if boite else None
     pad = pad or ((30, 12) if boite else (0, 0))
     f = police("black", taille)
-    tout = "".join(t for t, _ in segs)
     for t, c in segs:
         TEXTES.append((t, "black", taille, couleur(c), boite or style.BG))
-    x0, y0, x1, y1 = f.getbbox(tout, anchor="ls")
+    runs = [(m, fm, c) for t, c in segs for m, fm in morceaux(t, "black", taille)]
+    x0 = runs[0][1].getbbox(runs[0][0], anchor="ls")[0]
+    x1 = sum(fm.getlength(m) for m, fm, _ in runs[:-1]) + runs[-1][1].getbbox(runs[-1][0],
+                                                                             anchor="ls")[2]
+    y0 = min(fm.getbbox(m, anchor="ls")[1] for m, fm, _ in runs)
     asc = -min(y0, f.getbbox("H", anchor="ls")[1])     # accents des capitales compris
-    w = x1 - x0 + 2 * pad[0] * SS
+    w = int(round(x1 - x0 + 2 * pad[0] * SS))
     h = asc + 2 * pad[1] * SS + int(0.06 * taille * SS)
     calque = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(calque)
@@ -108,9 +142,9 @@ def bloc(img, xy, s, taille, coul=None, boite=None, angle=0.0, pad=None):
         d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(0.12 * taille * SS),
                             fill=rgb(boite))
     x = pad[0] * SS - x0
-    for t, c in segs:
-        d.text((x, pad[1] * SS + asc), t, font=f, fill=rgb(couleur(c)), anchor="ls")
-        x += f.getlength(t)
+    for m, fm, c in runs:
+        d.text((x, pad[1] * SS + asc), m, font=fm, fill=rgb(couleur(c)), anchor="ls")
+        x += fm.getlength(m)
     if angle:
         calque = calque.rotate(angle, resample=Image.BICUBIC, expand=True)
     if boite:
@@ -182,8 +216,8 @@ def chiffre(b):
     d = ImageDraw.Draw(img)
     # Chiffre geant (ambre, halo) et son unite (creme).
     calque = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(calque).text((24 * SS, 468 * SS), b["chiffre"], font=police("black", 500),
-                                fill=rgb(style.INTEREST, 210), anchor="ls")
+    dessiner(ImageDraw.Draw(calque), 24 * SS, 468 * SS, b["chiffre"], "black", 500,
+             rgb(style.INTEREST, 210))
     img.alpha_composite(calque.filter(ImageFilter.GaussianBlur(22 * SS)))
     bb = texte(d, (24, 468), b["chiffre"], "black", 500, style.INTEREST)
     poser(img, b["lignes"], bb[2] / SS + 26, b.get("y_lignes", 150), ecart=10)
@@ -320,8 +354,8 @@ def controler(sorties):
         mots = [j for j in jetons if any(c.isalpha() for c in j)]
         geants = [t[0] for t in textes if t[2] >= 200 and any(c.isdigit() for c in t[0])]
         interdits = [w for w in LEXIQUE_INTERDIT if w in tout.lower()]
-        caps = [(police(t[1], t[2]).getbbox("H")[3] - police(t[1], t[2]).getbbox("H")[1])
-                / SS * MOBILE[0] / W for t in textes]
+        caps = [(lambda f: (f.getbbox("H")[3] - f.getbbox("H")[1]) / SS * MOBILE[0] / W)(
+                    police(t[1], t[2], not any(c.isalpha() for c in t[0]))) for t in textes]
         contr = min(contraste_wcag(t[3], t[4]) for t in textes)
         ok = (img.size == (W, H) and poids < POIDS_MAX and ecart_coin <= 3 and len(mots) <= MOTS_MAX
               and len(geants) <= 1 and not interdits and min(caps) >= CAPITALE_MIN_MOBILE
@@ -343,9 +377,9 @@ def planche(sorties, dest, duree="9:47"):
     n = len(sorties)
     img = Image.new("RGB", (n * pw + (n + 1) * g, 120 + ph + 60 + 94 * 2 + 140), (24, 24, 24))
     d = ImageDraw.Draw(img)
-    f_t = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 30)
-    f_p = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 20)
-    f_b = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 15)
+    f_t = ImageFont.truetype(style.chemin_police("Inter", "BOLD"), 30)
+    f_p = ImageFont.truetype(style.chemin_police("Inter", "NORMAL"), 20)
+    f_b = ImageFont.truetype(style.chemin_police("Inter", "BOLD"), 15)
     for k, (nom, (p, m, *_)) in enumerate(sorties.items()):
         x = g + k * (pw + g)
         d.text((x, 40), f"Variante {nom}", font=f_t, fill=(240, 240, 240))

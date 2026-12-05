@@ -1,6 +1,6 @@
 {
  "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
- "courante": 1,
+ "courante": 2,
  "versions": [
   {
    "version": 1,
@@ -16,6 +16,101 @@
     "largeur": 960,
     "hauteur": 540,
     "md5": "c9339527e1b3a4f85fd46cfcce58833d"
+   },
+   "segment": {
+    "id": "essai_grille_dix",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Grille",
+     "taille": 10,
+     "icone": "calendar",
+     "groupes": [
+      {
+       "cases": 7,
+       "valeur": 68.9,
+       "format": "pct",
+       "nature": "gain"
+      }
+     ],
+     "revelations": [
+      {
+       "element": "groupe_1",
+       "t_rel_s": 2.5
+      },
+      {
+       "element": "valeur_1",
+       "t_rel_s": 5.0
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "titre_haut",
+      "t_rel_s": 0.5,
+      "texte_fr": "Essai : sept fois sur dix"
+     },
+     {
+      "ancre": "groupe_1",
+      "t_rel_s": 2.5,
+      "texte_fr": "Périodes où tout d'un coup fait mieux"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 4.0,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.0,
+     1.8,
+     "FadeIn"
+    ],
+    [
+     0.5,
+     0.6,
+     "FadeIn"
+    ],
+    [
+     2.5,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     2.5,
+     1.5,
+     "FillPictos"
+    ],
+    [
+     4.0,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     5.0,
+     0.3,
+     "FadeIn"
+    ]
+   ],
+   "archivee_le": "05/12/2026",
+   "archivee_pour": "changement de police (05/12/2026) : Fraunces 800 pour les titres et mots clefs, Inter pour le reste ; placement des valeurs a la marge du controle (0,15)"
+  },
+  {
+   "version": 2,
+   "validee_le": "05/12/2026",
+   "motif": "changement de police (05/12/2026) : Fraunces 800 pour les titres et mots clefs, Inter pour le reste ; placement des valeurs a la marge du controle (0,15)",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 8.0,
+   "images": 240,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "44413b410e5578bf792ed017f4338ceb"
    },
    "segment": {
     "id": "essai_grille_dix",

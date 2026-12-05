@@ -494,10 +494,18 @@ unique quand leur instant dépend de la voix.
   un nombre coupé.
 - **Chaque caractère d'un texte existe dans sa police** (règle du
   17/11/2026) : lettre accentuée, capitale accentuée (« É »), signe, espace
-  fine. Le moteur écrit en Segoe UI, dans plusieurs graisses ;
+  fine. Depuis le 05/12/2026, le moteur écrit les titres et les mots-clés en
+  Fraunces 800 et tout le reste en Inter (Inter Display en grand) ;
   `make check` refuse un caractère absent de la police et de la
   graisse du texte, quel que soit l'âge du script. Les capitales accentuées
   françaises y sont toutes : écris « État », « Étalement », jamais « Etat ».
+- **Aucun nombre en Fraunces** (règle du 05/12/2026) : un nombre écrit dans
+  un `titre_haut` ou dans un mot-clé de `typo_cinetique` est composé en Inter
+  par le moteur, avec son signe, ses séparateurs et son unité collée
+  (« 12 480 € », « −45 % »). Rien à écrire : écris le titre normalement.
+  L'espace fine insécable (avant « ? », « ! », « : », dans « 12 480 »)
+  passe aussi en Inter, Fraunces ne l'ayant pas. `make check` refuse un
+  chiffre composé en Fraunces.
 - Les titres d'axes commencent par une majuscule.
 - `option_k`, `noeud_k`, `lien_k` : poser sur le mot qui nomme l'option, le
   nœud ou le flux, avec un `declencheur`. Ces ancres n'existent que sur leur
@@ -2134,6 +2142,11 @@ voix est mesuré après le limiteur (qui rabote les crêtes de la voix) ; sous
 9,6 % des échantillons (plus de 1 dB sur 3,9 % du temps, 3,9 dB au plus).
 
 ### Les miniatures : `make miniature EP=…`
+
+**Abandonné le 05/12/2026** : les miniatures se font dans Claude Design.
+`video/miniature.py` n'est plus utilisé ni entretenu ; la section
+`## Miniatures` de `metadonnees.md` n'est plus lue par le moteur. Ce qui suit
+décrit l'ancien outil, pour mémoire.
 
 Règle de chaîne (`video/miniature.py`). Le moteur dessine les miniatures YouTube
 aux couleurs et dans la police de la charte, une par variante de la section

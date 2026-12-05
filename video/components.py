@@ -1023,7 +1023,13 @@ def dist_boites(a, b):
     return float(np.hypot(dx, dy))
 
 
-LABEL_PAD = 0.10  # ecart minimal entre deux etiquettes de valeur
+# Ecart minimal entre deux etiquettes de valeur : la marge meme que make check
+# exige (`_proche`, build.py), mesuree sur les boites reelles des textes, dans
+# leur police. 0,10 jusqu'au 05/12/2026 : avec Inter, plus large que Segoe UI,
+# « 1 $ » se posait a moins de 0,15 de « 3,34 $ » (essai_linechart_log), que le
+# controle refusait. Un plan deja accepte ne change pas : ses etiquettes
+# tenaient deja la marge, sa place reste permise et la moins couteuse.
+LABEL_PAD = MARGE_ENCART
 TICK_PAD = 0.15   # ... entre une etiquette et une graduation de l'axe x
 
 
@@ -1064,38 +1070,54 @@ def _place_label_scored(lab, dot, placed, zone, traces, own, sources, floor=None
       a une autre place au-dessus de l'axe.
     Si aucune place ne tient ces regles, la moins mauvaise d'avant, et make
     check la refuse."""
+    def trouver(placed, libres=(True, False)):
+        best, dessous = None, False
+        for libre in libres:
+            best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
+                                   base, libre)
+            if best is not None and floor is not None and best[5] < floor:
+                # Sa place serait sous l'axe : au-dessus a droite, ou ailleurs
+                # au-dessus de l'axe.
+                dessous = True
+                best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
+                                       True, libre)
+            if best is not None:
+                break
+        if best is None and LABEL_RULE != "v1":
+            # Dernier repli (17/11/2026, EP001c S27 « 55 EUR ») : aucune place ne
+            # tient toutes les regles - un point au ras de l'axe, sous la courbe
+            # d'une autre serie. L'etiquette s'ecarte au bout d'un trait de rappel,
+            # comme « 8,3 % » (EP004 S04), la ou aucune courbe ne la traverse et
+            # au-dessus de l'axe, a ANCRE_MAX au plus ; elle peut alors etre plus
+            # pres d'une autre courbe que de son point : le trait dit a qui elle
+            # est, et make check le signale.
+            # D'abord du cote oppose a la courbe voisine (17/11/2026, EP004 S10
+            # plan b : « 423 », 0,14 sous « 441 », se posait en haut a gauche,
+            # contre la serie 1) : l'etiquette reste plus pres de son point que de
+            # toute autre courbe. Faute de place de ce cote, le repli d'avant.
+            cote = _cote_oppose(dot, traces, own)
+            if cote:
+                best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
+                                       True, True, repli=True, cote=cote)
+            if best is None:
+                best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
+                                       True, True, repli=True)
+        return best, dessous
+
     c = dot.get_center()
-    best, dessous = None, False
-    for libre in (True, False):
-        best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
-                               base, libre)
-        if best is not None and floor is not None and best[5] < floor:
-            # Sa place serait sous l'axe : au-dessus a droite, ou ailleurs
-            # au-dessus de l'axe.
-            dessous = True
-            best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
-                                   True, libre)
-        if best is not None:
-            break
-    if best is None and LABEL_RULE != "v1":
-        # Dernier repli (17/11/2026, EP001c S27 « 55 EUR ») : aucune place ne
-        # tient toutes les regles - un point au ras de l'axe, sous la courbe
-        # d'une autre serie. L'etiquette s'ecarte au bout d'un trait de rappel,
-        # comme « 8,3 % » (EP004 S04), la ou aucune courbe ne la traverse et
-        # au-dessus de l'axe, a ANCRE_MAX au plus ; elle peut alors etre plus
-        # pres d'une autre courbe que de son point : le trait dit a qui elle
-        # est, et make check le signale.
-        # D'abord du cote oppose a la courbe voisine (17/11/2026, EP004 S10
-        # plan b : « 423 », 0,14 sous « 441 », se posait en haut a gauche,
-        # contre la serie 1) : l'etiquette reste plus pres de son point que de
-        # toute autre courbe. Faute de place de ce cote, le repli d'avant.
-        cote = _cote_oppose(dot, traces, own)
-        if cote:
-            best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
-                                   True, True, repli=True, cote=cote)
+    if LABEL_RULE == "v1":
+        best, dessous = trouver(placed)
+    else:
+        # 05/12/2026 : d'abord une place qu'aucune courbe ne traverse, dernier
+        # repli compris ; sinon seulement, la place traversee d'avant (que
+        # make check refuse). Avant, une place traversee passait avant le
+        # dernier repli : avec Inter et LABEL_PAD = 0,15, « 3,34 $ »
+        # (essai_linechart_log) prenait une place sur la courbe alors que le
+        # repli en avait une libre, a droite de son point. Un plan que make
+        # check accepte a toujours une place sans courbe : il ne change pas.
+        best, dessous = trouver(placed, (True,))
         if best is None:
-            best = _chercher_place(lab, dot, placed, zone, traces, own, sources, floor, ticks,
-                                   True, True, repli=True)
+            best, dessous = trouver(placed)
     if best is None:
         # Rien ne tient : au-dessus a droite si elle allait sous l'axe (jamais
         # parmi les graduations), sinon la place d'origine, en haut a gauche.
@@ -1109,12 +1131,17 @@ def _place_label_scored(lab, dot, placed, zone, traces, own, sources, floor=None
         boite = (lab.get_left()[0], lab.get_right()[0], lab.get_bottom()[1], lab.get_top()[1])
         if kind == "ecart" and dist_boite(boite, c) < RAPPEL_MIN:
             return lab                  # collee au point : pas de trait a tracer
-        q = np.array([np.clip(c[0], boite[0], boite[1]), np.clip(c[1], boite[2], boite[3]), 0.0])
-        u = (q - c) / max(np.linalg.norm(q - c), 1e-6)
-        lab.rappel = Line(c + u * 0.11, q - u * 0.04,
-                          stroke_color=couleur_rappel(lab.get_fill_color()),
-                          stroke_width=RAPPEL_EPAISSEUR, stroke_opacity=RAPPEL_OPACITE)
+        lab.rappel = _trait_rappel(lab, c)
     return lab
+
+
+def _trait_rappel(lab, c):
+    """Trait fin, de la couleur de la serie, du point `c` au bord de l'etiquette."""
+    boite = (lab.get_left()[0], lab.get_right()[0], lab.get_bottom()[1], lab.get_top()[1])
+    q = np.array([np.clip(c[0], boite[0], boite[1]), np.clip(c[1], boite[2], boite[3]), 0.0])
+    u = (q - c) / max(np.linalg.norm(q - c), 1e-6)
+    return Line(c + u * 0.11, q - u * 0.04, stroke_color=couleur_rappel(lab.get_fill_color()),
+                stroke_width=RAPPEL_EPAISSEUR, stroke_opacity=RAPPEL_OPACITE)
 
 
 def _cote_oppose(dot, traces, own):
@@ -3933,9 +3960,19 @@ def Erosion(seg, cues):
         milieu = y0 + haut((avant + apres) / 2)
         # Les montants ne se chevauchent pas : chacun a hauteur de sa tranche,
         # ou juste sous le precedent, relie alors a sa tranche par un trait.
-        y = milieu if y_lab is None else min(milieu, y_lab - pas_lab)
-        y_lab = y
         lab = labels[k]
+        if y_lab is None:
+            y = milieu
+        else:
+            # Pas minimal, et jamais moins que la marge de make check
+            # (MARGE_ENCART) entre les boites reelles des deux montants, dans
+            # leur police (05/12/2026 : avec Inter, plus haute que Segoe UI,
+            # « −150 € » serrait « −450 € », essai_erosion_trois_pertes). Un
+            # plan qui tenait deja la marge ne bouge pas.
+            prec = labels[k - 1]
+            ecart = max(pas_lab, prec.height / 2 + lab.height / 2 + MARGE_ENCART + 0.01)
+            y = min(milieu, y_lab - ecart)
+        y_lab = y
         lab.move_to([dx + x_lab, y, 0], aligned_edge=LEFT)
         rappel = None
         if abs(y - milieu) > 0.12:

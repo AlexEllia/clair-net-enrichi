@@ -43,7 +43,15 @@ def probe(path):
 def render_segment(seg, dur, out_dir, media_dir, width, height):
     """Rend le plan du segment. Un segment a deux plans (`plans`) est rendu
     plan par plan, puis enchaine en fondu (FONDU_PLANS) : meme nom de fichier,
-    meme duree, l'audio et le montage n'en savent rien."""
+    meme duree, l'audio et le montage n'en savent rien.
+
+    Chaque plan est rendu dans un processus Python a part (video/rendu_plan.py,
+    05/12/2026) : la memoire est rendue a Windows entre deux plans, quelle que
+    soit la cause d'une fuite. CNE_RENDU_ICI=1 rend dans le processus courant
+    (le processus enfant lui-meme, ou une mesure de memoire)."""
+    import os
+    if not os.environ.get("CNE_RENDU_ICI"):
+        return _render_isole(seg, dur, out_dir, media_dir, width, height)
     from briefs import sous_plans, FONDU_PLANS
     sp = sous_plans(seg, dur)
     if sp:
@@ -61,6 +69,40 @@ def render_segment(seg, dur, out_dir, media_dir, width, height):
         b.unlink(missing_ok=True)
         return dest
     return _render_un(seg, dur, out_dir, media_dir, width, height)
+
+
+def _render_isole(seg, dur, out_dir, media_dir, width, height):
+    """Lance video/rendu_plan.py et rend sa sortie comme si le rendu avait eu
+    lieu ici (stdout et stderr recopies, dans cet ordre, une fois fini)."""
+    import os
+    import tempfile
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    fd, cmd = tempfile.mkstemp(prefix=f"rendu_{seg['id']}_", suffix=".json")
+    os.close(fd)
+    cmd = Path(cmd)
+    try:
+        cmd.write_text(json.dumps({"seg": seg, "dur": dur, "out_dir": str(out_dir),
+                                   "media_dir": str(media_dir), "width": width,
+                                   "height": height}, ensure_ascii=False), encoding="utf-8")
+        env = dict(os.environ, CNE_RENDU_ICI="1", PYTHONIOENCODING="utf-8")
+        r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "rendu_plan.py"), str(cmd)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=env)
+    finally:
+        cmd.unlink(missing_ok=True)
+    lignes = (r.stdout or "").rstrip("\n").split("\n")
+    plan = lignes[-1][len("PLAN="):] if lignes and lignes[-1].startswith("PLAN=") else None
+    sortie = "\n".join(lignes[:-1] if plan else lignes).strip("\n")
+    if sortie:
+        print(sortie, flush=True)
+    if r.stderr:
+        sys.stderr.write(r.stderr)
+        sys.stderr.flush()
+    if r.returncode != 0 or not plan:
+        raise RuntimeError(f"rendu de {seg['id']} : le processus de rendu a echoue "
+                           f"(code {r.returncode}). Fin de sa sortie d'erreur :\n"
+                           f"{(r.stderr or '')[-3000:]}")
+    return Path(plan)
 
 
 def _render_un(seg, dur, out_dir, media_dir, width, height):
@@ -727,26 +769,32 @@ def fautes_encarts(seg):
     return out
 
 
-# Fichier de police de chaque (famille, graisse) que le moteur emploie
-# (style.txt : Segoe UI, Consolas). Une police absente de cette table est
+# Fichier de police de chaque (famille, graisse) que le moteur emploie :
+# style.POLICES_FICHIERS (Fraunces, Inter, Inter Display, dans assets/polices),
+# plus les polices Windows encore admises. Une police absente de ces tables est
 # une faute : le check ne saurait pas dire si ses caracteres existent.
-POLICES_FICHIERS = {
-    ("Segoe UI", "NORMAL"): "segoeui.ttf", ("Segoe UI", "LIGHT"): "segoeuil.ttf",
-    ("Segoe UI", "SEMILIGHT"): "segoeuisl.ttf", ("Segoe UI", "SEMIBOLD"): "seguisb.ttf",
-    ("Segoe UI", "BOLD"): "segoeuib.ttf", ("Segoe UI", "HEAVY"): "seguibl.ttf",
-    ("Segoe UI", "ULTRAHEAVY"): "seguibl.ttf",
+POLICES_WINDOWS = {
     ("Consolas", "NORMAL"): "consola.ttf", ("Consolas", "BOLD"): "consolab.ttf",
 }
 _CMAPS = {}
+BLANCS_LIGNE = "\n\r\t"
+
+
+def _fichier_police(font, poids):
+    import os
+    import style
+    p = style.chemin_police(font, poids)
+    if p:
+        return p
+    f = POLICES_WINDOWS.get((font, poids))
+    return os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", f) if f else None
 
 
 def _cmap(fichier):
     if fichier not in _CMAPS:
-        import os
         from fontTools.ttLib import TTFont
-        racine = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
         try:
-            f = TTFont(os.path.join(racine, fichier), fontNumber=0, lazy=True)
+            f = TTFont(fichier, fontNumber=0, lazy=True)
             _CMAPS[fichier] = set(f.getBestCmap())
         except (OSError, Exception):
             _CMAPS[fichier] = None
@@ -756,15 +804,40 @@ def _cmap(fichier):
 def glyphes_absents(textes):
     """Regle du 17/11/2026 : tout caractere non ASCII d'un texte affiche
     (lettre accentuee, signe, espace fine) existe dans la police de ce texte.
-    Sinon Pango le prend dans une autre police, ou l'omet. Renvoie les fautes."""
+    Sinon Pango le prend dans une autre police, ou l'omet.
+    Regle du 05/12/2026 : aucun chiffre n'est compose en Fraunces, meme dans
+    un titre ; un texte en Fraunces porte ses plages Inter (`spans_inter`,
+    style.titre), et chaque caractere est verifie dans la police de sa plage.
+    Renvoie les fautes."""
     import re
+    import os
+    import style
     out, vus = [], set()
     for x in textes:
         brut = str(getattr(x, "original_text", None) or getattr(x, "text", ""))
         brut = re.sub(r"<[^>]*>", "", brut)
-        font = getattr(x, "font", "") or "Segoe UI"
+        font = getattr(x, "font", "") or style.FONT
         poids = str(getattr(x, "weight", "NORMAL") or "NORMAL").upper()
-        fichier = POLICES_FICHIERS.get((font, poids))
+        if font == style.FONT_TITRE:
+            s = getattr(x, "texte_titre", brut)
+            spans = getattr(x, "spans_inter", [])
+            f_t = style.chemin_police(style.FONT_TITRE, "ULTRABOLD")
+            f_i = style.chemin_police(style.FONT_DISPLAY, "BOLD")
+            if any(c.isdigit() for i, c in enumerate(s) if not any(a <= i < b for a, b in spans)):
+                out.append(f"titre « {s[:40]} » : nombre compose en Fraunces ; les nombres "
+                           f"d'un titre ou d'un mot-cle passent en Inter (style.titre)")
+            for i, c in enumerate(s):
+                if ord(c) <= 0x7E or c in BLANCS_LIGNE:
+                    continue
+                inter = any(a <= i < b for a, b in spans)
+                fichier = f_i if inter else f_t
+                cm = _cmap(fichier)
+                if cm is not None and ord(c) not in cm and (fichier, c) not in vus:
+                    vus.add((fichier, c))
+                    out.append(f"caractere « {c} » (U+{ord(c):04X}) absent de "
+                               f"{os.path.basename(fichier)}, dans « {s[:40]} »")
+            continue
+        fichier = _fichier_police(font, poids)
         cm = _cmap(fichier) if fichier else None
         if cm is None:
             cle = (font, poids, "police")
@@ -773,11 +846,11 @@ def glyphes_absents(textes):
                 out.append(f"texte « {brut[:40]} » : police {font} {poids} introuvable, ses "
                            f"caracteres ne peuvent pas etre verifies")
             continue
-        for c in sorted({c for c in brut if ord(c) > 0x7E and c not in "\n\r\t"}):
+        for c in sorted({c for c in brut if ord(c) > 0x7E and c not in BLANCS_LIGNE}):
             if ord(c) not in cm and (font, poids, c) not in vus:
                 vus.add((font, poids, c))
                 out.append(f"caractere « {c} » (U+{ord(c):04X}) absent de la police {font} "
-                           f"{poids.lower()} ({fichier}), dans « {brut[:40]} »")
+                           f"{poids.lower()} ({os.path.basename(fichier)}), dans « {brut[:40]} »")
     return out
 
 

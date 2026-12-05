@@ -20,6 +20,7 @@ import numpy as np
 
 from style import (BG, BG_LIFT, INK, INK_SOFT, MUTED, RULE, CONTRIB, INTEREST, TEAL,
                    FW, FH, SZ_TITLE, SZ_BODY, SZ_LABEL, SZ_SOURCE, txt)
+from style import titre as style_titre
 
 MENTION = ("Contenu informatif et pédagogique.",
            "Ni conseil en investissement, ni recommandation personnalisée.")
@@ -202,7 +203,7 @@ def ecran_fin(scene, seg, dur, cues, zones_seules=False):
         ic.move_to([x, y, 0]).set_opacity(0.0)
         icones.add(ic)
 
-    titre = txt(NOM_CHAINE, SZ_TITLE + 6, INK, weight=SEMIBOLD)
+    titre = style_titre(NOM_CHAINE, SZ_TITLE + 6, INK)
     titre.move_to(px(0, 0), aligned_edge=UL).shift(RIGHT * 0.75 + DOWN * 0.62)
 
     b1 = bouton("abonner")

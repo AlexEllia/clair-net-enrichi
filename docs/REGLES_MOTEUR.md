@@ -630,8 +630,12 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   Contrôles : voix inchangée avant la musique (à l'échantillon près, au gain
   global près hors action du limiteur), crête, sonie, durée, chapitres et
   mid-rolls inchangés.
-- **Miniatures** (règle de chaîne, 27/10/2026 ; `make miniature EP=…`,
-  `video/miniature.py`) : le moteur dessine une miniature par variante de la
+- **Miniatures** : **`video/miniature.py` n'est plus utilisé** (05/12/2026,
+  décision d'Alexandre) ; les miniatures se font dans Claude Design. Le
+  fichier reste dans le dépôt, sans entretien : ne pas y passer de temps
+  (sa mise à la charte Fraunces/Inter du 05/12 n'a pas été vérifiée à
+  l'image). Ce qui suit décrit l'ancien outil. Règle de chaîne du
+  27/10/2026 (`make miniature EP=…`, `video/miniature.py`) : le moteur dessinait une miniature par variante de la
   section `## Miniatures` de `metadonnees.md` (familles `chiffre`,
   `contraste`, `bascule`), aux couleurs et dans la police de la charte,
   en 1280×720 et en 168×94, avec une planche. Phrase qui accroche, **6 mots au
@@ -668,6 +672,85 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   13/11/2026 : `essai_flux_nature`, `essai_erosion`,
   `essai_erosion_trois_pertes`, `essai_typo_six_encarts`, puis
   `essai_cascade` avec sa famille.
+
+- **Police de la charte : Fraunces 800 et Inter** (05/12/2026, choix « E »
+  d'Alexandre sur la planche de cinq propositions, après le visionnage de
+  l'EP003 jugé saturé de texte et dans une police laide) :
+  - **Fraunces 800** (`style.titre`) pour les titres (`titre_haut`, titre de
+    l'écran de fin) et les mots-clés (textes `centre` de `typo_cinetique`,
+    `fond_anime`, `broll`, et les deux membres d'une flèche) ; **Inter** pour
+    tout le reste (`style.txt`) : chiffres, étiquettes, graduations, encarts,
+    légendes, source. Inter (opsz 14) sous `SZ_TITLE`, **Inter Display**
+    (opsz 32) à partir de `SZ_TITLE` (nombres en grand).
+  - **Aucun nombre n'est composé en Fraunces, même dans un titre** :
+    `style.titre` passe chaque nombre (signe, séparateurs et unité collée
+    compris) en Inter Display gras, ainsi que tout caractère absent de
+    Fraunces (espace fine insécable U+202F, U+2009, flèche →). `make check`
+    refuse un chiffre composé en Fraunces (`glyphes_absents`, build.py).
+  - **Chiffres de largeur égale** : figés dans la table cmap des fichiers
+    Inter (fonction `tnum`), donc partout, Manim comme miniatures, sans option
+    à activer. Vérifié à l'image sur le compteur d'Erosion et une colonne de
+    montants.
+  - **Fichiers** : polices variables du dépôt `google/fonts` (commit
+    `4662aa0`, OFL 1.1 sans nom réservé), figées en fichiers fixes par
+    `video/outils/deriver_polices.py` (Pango gère mal les polices variables
+    sous Windows), **installées pour l'utilisateur Windows** par
+    `video/outils/installer_polices.py` (sans droits administrateur, comme
+    Segoe UI l'est pour le système ; à relancer après chaque dérivation).
+    `style.py` refuse de démarrer si une police installée manque ou diffère
+    de celle du dépôt (md5). **Jamais `manimpango.register_font`** :
+    ManimPango rajoute alors chaque police enregistrée à la table de Pango à
+    chaque texte rendu (`text2svg`), d'où une fuite d'environ 650 Mo par
+    rendu d'`essai_accent`, un rendu trois fois plus lent, puis l'échec de la
+    non-régression (DirectWrite `800705af`, `ArrayMemoryError`). Installées,
+    elles rendent au pixel près les mêmes images. Axes : Fraunces wght 800, opsz 144, SOFT 0, **WONK 0** ;
+    Inter wght 400/600/700 opsz 14 ; Inter Display wght 600/700/800 opsz 32.
+    Table STAT retirée des fichiers fixes, sinon DirectWrite nomme la famille
+    « Fraunces 144pt ». Dérivation reproductible : la table `head` garde la
+    date de la source (`recalcTimestamp=False`), deux exécutions donnent les
+    mêmes md5. Provenance, axes et empreintes :
+    `assets/polices/PROVENANCE.md`.
+  - **WONK 0** (05/12/2026, choix d'Alexandre sur la vignette WONK 0 /
+    WONK 1) : n, h et m droits. La valeur par défaut du fichier Google Fonts
+    est WONK 1 (min 0, défaut 1, max 1 dans `fvar`) : formes « penchées » de
+    ces lettres aux grandes tailles optiques ; c'est elle qui avait d'abord
+    été figée.
+  - **Caractères vérifiés sur les fichiers définitifs** (fontTools, les 61
+    caractères non ASCII des scripts et de la typographie française) : Inter
+    et Inter Display les ont tous ; Fraunces n'a ni U+202F, ni U+2009, ni →
+    (la mesure faite d'abord dans le navigateur s'était trompée), d'où leur
+    passage en Inter dans un titre.
+  - Les épisodes publiés ne sont pas re-rendus ; l'EP003 n'est pas touché.
+  - **Placement à la marge du contrôle** (05/12/2026) : avec Inter, plus
+    large et plus haute que Segoe UI, deux plans d'essai acceptés jusque-là
+    étaient refusés par `make check` (« −150 € » contre « −450 € »,
+    `essai_erosion_trois_pertes` ; « 1 $ » contre « 3,34 $ »,
+    `essai_linechart_log`). Les largeurs étaient déjà mesurées sur les
+    textes réels ; c'étaient les marges du placement qui différaient de
+    celles du contrôle. Corrections générales, sans réglage propre à un
+    plan : `LABEL_PAD` = `MARGE_ENCART` (0,15, au lieu de 0,10), le critère
+    même de `_proche` ; Erosion empile ses montants à `EROSION_PAS` ou plus,
+    jamais à moins de 0,15 entre leurs boîtes réelles ; une étiquette de
+    LineChart essaie toutes les places qu'aucune courbe ne traverse, dernier
+    repli compris, avant une place traversée (avant, une place traversée
+    passait devant le repli). Un plan déjà accepté ne change pas. Calendriers
+    inchangés (`--sans-rendu` : OK).
+  - **Nouvelles versions des plans d'essai** : `--pas-vue` vaut aussi pour
+    eux ; `--images-seules`, réservé aux cinq plans refusés par une règle
+    postérieure à leur gel (`REFUS_ANCIENS`, non_regression.py), fige des
+    images nouvelles quand calendrier et fichier d'essai sont inchangés, sans
+    rejouer les contrôles, et le motif le dit.
+- **Un processus par plan** (05/12/2026, demande d'Alexandre après deux
+  non-régressions mortes faute de mémoire ; `build.render_segment`,
+  `video/rendu_plan.py`) : chaque plan est rendu dans un processus Python à
+  part, et Windows reprend toute sa mémoire à la fin de chacun. Tous les
+  appelants en profitent (build, non-régression, aperçu, pilote, planche,
+  identique). `CNE_RENDU_ICI=1` rend dans le processus courant (mesure).
+  *Pourquoi* : indépendamment des polices, une scène rendue n'est jamais
+  libérée dans le processus (les animations gardent `scene`, racine non
+  trouvée) : environ 140 Mo et 31 handles de plus par rendu, Segoe UI
+  compris. Mesure sur 10 rendus d'`essai_accent` : processus parent stable
+  à 15 Mo.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

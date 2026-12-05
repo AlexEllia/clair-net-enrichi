@@ -18,6 +18,9 @@
                                                    les memes, pour un plan d'essai hors
                                                    episode (video/outils/essais/) : sa
                                                    reference fige aussi ses images
+    ... --nouvelle-version essai_<nom> --pas-vue          version pas encore vue a l'ecran
+    ... --nouvelle-version essai_<nom> --images-seules    REFUS_ANCIENS seulement : images
+                                                   nouvelles, calendrier et fichier inchanges
     ... [--derogation-r6 "motif"]                  l'une ou l'autre refuse un plan dont
                                                    l'ecran reste fige plus de 4 s
                                                    (R6, au calendrier), sauf derogation
@@ -509,10 +512,25 @@ def _essai_refus(name, seg, dur):
         raise SystemExit(f"{name} : refuse par les controles bloquants - " + " ; ".join(fautes))
 
 
-def _essai_version(n, motif, seg, dur, rows):
+# Plans d'essai figes avant une regle qui les refuse desormais (encarts au-dela
+# de deux, 16/11/2026 ; manque a gagner sur un lien de Flux, 15/11/2026). Ils
+# restent figes au pixel pres pour ce qu'ils verifient, mais ne sont plus des
+# exemples d'ecriture : pour eux seuls, une nouvelle version « images seules »
+# (--images-seules) est permise, calendrier et fichier d'essai inchanges
+# (decision d'Alexandre du 05/12/2026, changement de police).
+REFUS_ANCIENS = {
+    "essai_manque_flux": "manque a gagner sur un lien de Flux (15/11/2026)",
+    "essai_mise_en_page_distribution_graduations": "plus de deux encarts (16/11/2026)",
+    "essai_mise_en_page_erosion_encarts": "plus de deux encarts (16/11/2026)",
+    "essai_mise_en_page_grille_encarts": "plus de deux encarts (16/11/2026)",
+    "essai_mise_en_page_grille_pictos": "plus de deux encarts (16/11/2026)",
+}
+
+
+def _essai_version(n, motif, seg, dur, rows, vue=True):
     from build import FPS
     return {"version": n, "validee_le": datetime.date.today().strftime("%d/%m/%Y"),
-            "motif": motif, **_regles_actuelles(), "vue_a_l_ecran": True,
+            "motif": motif, **_regles_actuelles(), "vue_a_l_ecran": vue,
             "duree_s": dur, "images": round(dur * FPS),
             "pixels": {"largeur": PIXELS[0], "hauteur": PIXELS[1], "md5": _empreinte(seg, dur)},
             "segment": seg, "calendrier": rows}
@@ -536,15 +554,33 @@ def essai_first(name, motif):
           f"md5 {v['pixels']['md5']}")
 
 
-def essai_new(name, motif):
-    """Archive la version courante d'un plan d'essai et fige l'etat actuel."""
+def essai_new(name, motif, vue=True, images_seules=False):
+    """Archive la version courante d'un plan d'essai et fige l'etat actuel.
+    `vue` : False pour une version pas encore vue a l'ecran (--pas-vue).
+    `images_seules` (--images-seules) : seulement pour REFUS_ANCIENS, quand le
+    calendrier et le fichier d'essai sont ceux de la version courante ; les
+    controles bloquants, qui refusent ces plans depuis une regle posterieure,
+    ne sont pas rejoues, et le motif le dit."""
     path = REF / f"{name}.json"
     doc = json.loads(path.read_text(encoding="utf-8"))
     cur = doc["versions"][doc["courante"] - 1]
     seg, dur = _essai(name)
-    _essai_refus(name, seg, dur)
     rows = _calendrier_essai(seg, dur)
-    new = _essai_version(len(doc["versions"]) + 1, motif, seg, dur, rows)
+    if images_seules:
+        if name not in REFUS_ANCIENS:
+            raise SystemExit(f"{name} : --images-seules n'est permis que pour "
+                             f"{', '.join(sorted(REFUS_ANCIENS))}")
+        if seg != cur["segment"] or abs(dur - cur["duree_s"]) > 1e-9:
+            raise SystemExit(f"{name} : --images-seules refuse, le fichier d'essai a change")
+        if rows != cur["calendrier"]:
+            raise SystemExit(f"{name} : --images-seules refuse, le calendrier a change")
+        motif = (f"images seules : calendrier et fichier d'essai inchanges depuis la "
+                 f"v{cur['version']} ; plan refuse par les controles bloquants depuis une "
+                 f"regle posterieure a son gel ({REFUS_ANCIENS[name]}), controles non "
+                 f"rejoues - {motif}")
+    else:
+        _essai_refus(name, seg, dur)
+    new = _essai_version(len(doc["versions"]) + 1, motif, seg, dur, rows, vue=vue)
     if (rows == cur["calendrier"] and new["pixels"]["md5"] == cur["pixels"]["md5"]
             and seg == cur["segment"]):
         raise SystemExit(f"{name} : identique a la v{cur['version']} (calendrier et images), "
@@ -602,7 +638,8 @@ def check_essai(name, rendre=True):
             print(f"          {i}")
     else:
         print(f"ok      {name} v{cur['version']} : calendrier, {cur['images']} images"
-              + (" identiques au pixel pres" if rendre else " (non rendues)"))
+              + (" identiques au pixel pres" if rendre else " (non rendues)")
+              + ("" if cur.get("vue_a_l_ecran", True) else "  (pas encore vue a l'ecran)"))
     for v in doc["versions"]:
         if v is cur:
             continue
@@ -649,7 +686,8 @@ def main():
         derog = (args[args.index("--derogation-r6") + 1]
                  if "--derogation-r6" in args else None)
         if name.startswith("essai_"):
-            essai_new(name, motif)
+            essai_new(name, motif, vue="--pas-vue" not in args,
+                      images_seules="--images-seules" in args)
             return
         new_version(name, motif, vue="--pas-vue" not in args, derogation=derog)
         return
