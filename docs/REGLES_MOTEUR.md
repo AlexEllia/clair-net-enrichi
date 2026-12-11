@@ -751,6 +751,32 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   trouvée) : environ 140 Mo et 31 handles de plus par rendu, Segoe UI
   compris. Mesure sur 10 rendus d'`essai_accent` : processus parent stable
   à 15 Mo.
+- **Scene** (05/12/2026 ; validée à l'écran le 11/12/2026 sur ses MP4, sauf
+  la balance ; au catalogue ; `video/famille_scene.py`) : une idée sans
+  chiffre mise en image par 1 à 3 objets (pictogrammes Lucide, `piece`,
+  `pieces`, `personnage`), qui changent d'état sur leurs mots et restent en
+  place d'une phrase à l'autre. Treize actions (`action_k`), douze disponibles : apparaitre,
+  tomber, s_empiler, se_remplir, se_vider, grandir, retrecir, fondre,
+  glisser_vers, s_ecouler, s_effeuiller, s_allumer ; `pencher` et la forme
+  `balance` **indisponibles** (non validées le 11/12/2026, à refaire ; le
+  moteur les refuse, l'essai `scene_balance.json` est gardé, non figé).
+  L'état d'un objet est explicite et redessiné à chaque image : deux actions
+  successives s'enchaînent sans dérive, au rendu comme dans les contrôles.
+  Code de sens : `fondre` est toujours une perte, `NEG` sans action de perte
+  refusé, pas de manque à gagner. **Trois mots au plus à l'écran, titre
+  compris, source non comprise, une seule étiquette** (`objet_k` ou
+  `action_k`) ; **titre non obligatoire** dans une scène (décision du
+  11/12/2026). Objets jugés dans tous leurs états (marge de 0,15 au bord et
+  entre eux) ; une étiquette évite chaque partie d'un objet, pas sa boîte
+  entière. **Caméra** : zoom de 1 à 1,12 (`camera`), décor (`briefs.DECOR`) :
+  ni élément nouveau pour R6, ni borne des actions. Elle agit sur les objets
+  et leur étiquette ; **le titre et la source restent fixes à l'écran**
+  (décision du 11/12/2026 ; ils reçoivent la transformation inverse à chaque
+  image, vérifié au pixel sur les essais), et sont posés avant qu'elle parte.
+  **Personnage** récurrent gardé pour les pilotes de l'EP003, à rediscuter
+  ensuite. Essais figés « pas encore vus à l'écran » (caméra corrigée après
+  le visionnage) : `scene_tirelire`, `scene_sablier`, `scene_vocabulaire`,
+  `scene_personnage`.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

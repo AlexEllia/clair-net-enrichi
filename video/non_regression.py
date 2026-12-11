@@ -19,6 +19,7 @@
                                                    episode (video/outils/essais/) : sa
                                                    reference fige aussi ses images
     ... --nouvelle-version essai_<nom> --pas-vue          version pas encore vue a l'ecran
+    ... --valider essai_<nom> --pas-vue                   (premiere version, de meme)
     ... --nouvelle-version essai_<nom> --images-seules    REFUS_ANCIENS seulement : images
                                                    nouvelles, calendrier et fichier inchanges
     ... [--derogation-r6 "motif"]                  l'une ou l'autre refuse un plan dont
@@ -536,8 +537,9 @@ def _essai_version(n, motif, seg, dur, rows, vue=True):
             "segment": seg, "calendrier": rows}
 
 
-def essai_first(name, motif):
-    """Fige la premiere version d'un plan d'essai valide a l'ecran."""
+def essai_first(name, motif, vue=True):
+    """Fige la premiere version d'un plan d'essai valide a l'ecran.
+    `vue` : False pour une version pas encore vue a l'ecran (--pas-vue)."""
     path = REF / f"{name}.json"
     if path.exists():
         raise SystemExit(f"{name} : reference deja figee ; une modification approuvee passe "
@@ -545,7 +547,7 @@ def essai_first(name, motif):
     seg, dur = _essai(name)
     _essai_refus(name, seg, dur)
     rows = _calendrier_essai(seg, dur)
-    v = _essai_version(1, motif, seg, dur, rows)
+    v = _essai_version(1, motif, seg, dur, rows, vue=vue)
     doc = {"statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; "
                      "une modification approuvee ajoute une version, n'en ecrase aucune.",
            "courante": 1, "versions": [v]}
@@ -699,7 +701,7 @@ def main():
         derog = (args[args.index("--derogation-r6") + 1]
                  if "--derogation-r6" in args else None)
         if name.startswith("essai_"):
-            essai_first(name, motif)
+            essai_first(name, motif, vue="--pas-vue" not in args)
             return
         first_version(name, motif, derogation=derog)
         return

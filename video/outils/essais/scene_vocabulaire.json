@@ -1,0 +1,102 @@
+{
+ "_role": "Plan d'essai de la famille Scene (05/12/2026) : le reste du vocabulaire - s'empiler, glisser vers, grandir, se vider, retrecir. Sans voix supposee ; une action toutes les deux secondes.",
+ "duree_s": 12.5,
+ "segment": {
+  "id": "essai_scene_vocabulaire",
+  "role": "essai",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "pieces",
+     "nombre": 4,
+     "taille": 1.5,
+     "position": [
+      -4.4,
+      -1.55
+     ],
+     "couleur": "CONTRIB"
+    },
+    {
+     "forme": "piggy-bank",
+     "taille": 2.4,
+     "niveau": 0.55,
+     "position": [
+      1.6,
+      -1.55
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 2
+    },
+    {
+     "action": "s_empiler",
+     "objet": 1
+    },
+    {
+     "action": "glisser_vers",
+     "objet": 1,
+     "vers": 2
+    },
+    {
+     "action": "grandir",
+     "objet": 2,
+     "nature": "gain"
+    },
+    {
+     "action": "se_vider",
+     "objet": 2,
+     "niveau": 0.15
+    },
+    {
+     "action": "retrecir",
+     "objet": 2,
+     "facteur": 0.8
+    }
+   ],
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 0.4,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 1.5,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 3.6,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_4",
+     "t_rel_s": 5.6,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_5",
+     "t_rel_s": 7.8,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_6",
+     "t_rel_s": 10.2,
+     "declencheur": "-"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.6,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

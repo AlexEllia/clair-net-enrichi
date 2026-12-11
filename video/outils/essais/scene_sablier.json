@@ -1,0 +1,125 @@
+{
+ "_role": "Plan d'essai de la famille Scene (05/12/2026) : un sablier sur trois phrases. Voix supposee : « Le temps est votre meilleur allie. Mois apres mois, il fait son oeuvre. Vingt ans plus tard, le sable est passe : votre capital a grandi. »",
+ "duree_s": 14.5,
+ "segment": {
+  "id": "essai_scene_sablier",
+  "role": "essai",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "hourglass",
+     "position": [
+      -2.2,
+      -1.75
+     ],
+     "taille": 2.8
+    },
+    {
+     "forme": "calendar",
+     "position": [
+      2.6,
+      -1.75
+     ],
+     "taille": 1.8
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 1
+    },
+    {
+     "action": "s_ecouler",
+     "objet": 1,
+     "jusqu_a": 0.33
+    },
+    {
+     "action": "apparaitre",
+     "objet": 2
+    },
+    {
+     "action": "s_effeuiller",
+     "objet": 2,
+     "pages": 4
+    },
+    {
+     "action": "s_ecouler",
+     "objet": 1,
+     "jusqu_a": 0.7
+    },
+    {
+     "action": "s_ecouler",
+     "objet": 1,
+     "jusqu_a": 1.0
+    },
+    {
+     "action": "s_allumer",
+     "objet": 1,
+     "nature": "gain"
+    }
+   ],
+   "camera": {
+    "zoom": 1.08,
+    "vers": 1,
+    "duree": 3.0
+   },
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 0.4,
+     "declencheur": "Le temps"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 1.4,
+     "declencheur": "temps"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 5.2,
+     "declencheur": "Mois"
+    },
+    {
+     "element": "action_4",
+     "t_rel_s": 6.3,
+     "declencheur": "apres mois"
+    },
+    {
+     "element": "action_5",
+     "t_rel_s": 6.3,
+     "declencheur": "apres mois"
+    },
+    {
+     "element": "action_6",
+     "t_rel_s": 10.2,
+     "declencheur": "Vingt ans"
+    },
+    {
+     "element": "camera",
+     "t_rel_s": 10.2,
+     "declencheur": "Vingt ans"
+    },
+    {
+     "element": "action_7",
+     "t_rel_s": 12.6,
+     "declencheur": "grandi"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "objet_1",
+    "t_rel_s": 10.4,
+    "declencheur": "Vingt ans",
+    "texte_fr": "20 ans"
+   },
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.6,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "_role": "Plan d'essai de la famille Scene (05/12/2026) : une tirelire qui se remplit, puis dont des pieces fondent (frais). Voix supposee : « Chaque mois, vous glissez quelques pieces dans votre tirelire. Elle se remplit, lentement. Mais chaque annee, les frais en font fondre une partie. » Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 12.0,
+ "segment": {
+  "id": "essai_scene_tirelire",
+  "role": "essai",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "piggy-bank",
+     "position": [
+      -1.4,
+      -1.55
+     ],
+     "taille": 2.6
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 1
+    },
+    {
+     "action": "se_remplir",
+     "objet": 1,
+     "niveau": 0.8,
+     "pieces": 4
+    },
+    {
+     "action": "fondre",
+     "objet": 1,
+     "pieces": 3,
+     "niveau": 0.55
+    }
+   ],
+   "camera": {
+    "zoom": 1.06,
+    "vers": 1,
+    "duree": 3.0
+   },
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 0.4,
+     "declencheur": "Chaque mois"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 1.6,
+     "declencheur": "glissez"
+    },
+    {
+     "element": "camera",
+     "t_rel_s": 5.0,
+     "declencheur": "lentement"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 8.2,
+     "declencheur": "frais"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "action_3",
+    "t_rel_s": 8.4,
+    "declencheur": "frais",
+    "texte_fr": "Frais"
+   },
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.6,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

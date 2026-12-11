@@ -1,0 +1,103 @@
+{
+ "_role": "Plan d'essai de la famille Scene (05/12/2026) : une balance entre deux options, qui penche. Voix supposee : « Deux facons d'investir : tout placer d'un coup, ou etaler. Sur l'histoire, la balance penche nettement. Le plus souvent, tout placer l'emporte. »",
+ "duree_s": 11.5,
+ "segment": {
+  "id": "essai_scene_balance",
+  "role": "essai",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "balance",
+     "position": [
+      0.0,
+      -2.3
+     ],
+     "taille": 2.4
+    },
+    {
+     "forme": "coins",
+     "taille": 1.0,
+     "sur": [
+      1,
+      1
+     ]
+    },
+    {
+     "forme": "calendar",
+     "taille": 1.0,
+     "sur": [
+      1,
+      2
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 1
+    },
+    {
+     "action": "tomber",
+     "objet": 2
+    },
+    {
+     "action": "tomber",
+     "objet": 3
+    },
+    {
+     "action": "pencher",
+     "objet": 1,
+     "vers": 1,
+     "angle": 12
+    },
+    {
+     "action": "s_allumer",
+     "objet": 2,
+     "nature": "gain"
+    }
+   ],
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 0.4,
+     "declencheur": "Deux facons"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 1.8,
+     "declencheur": "tout placer"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 3.6,
+     "declencheur": "etaler"
+    },
+    {
+     "element": "action_4",
+     "t_rel_s": 6.0,
+     "declencheur": "penche"
+    },
+    {
+     "element": "action_5",
+     "t_rel_s": 8.6,
+     "declencheur": "l'emporte"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "objet_2",
+    "t_rel_s": 8.8,
+    "declencheur": "tout placer",
+    "texte_fr": "Tout placer"
+   },
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.6,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

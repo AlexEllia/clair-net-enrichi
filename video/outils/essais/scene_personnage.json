@@ -1,0 +1,80 @@
+{
+ "_role": "Proposition de personnage recurrent (05/12/2026), a garder ou non : une silhouette pleine, tete ronde sans visage, corps en cloche ; trois poses - neutre, montre, pense.",
+ "duree_s": 6.0,
+ "segment": {
+  "id": "essai_scene_personnage",
+  "role": "essai",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "personnage",
+     "pose": "neutre",
+     "taille": 2.6,
+     "couleur": "INK_SOFT"
+    },
+    {
+     "forme": "personnage",
+     "pose": "montre",
+     "taille": 2.6,
+     "couleur": "INK_SOFT"
+    },
+    {
+     "forme": "personnage",
+     "pose": "pense",
+     "taille": 2.6,
+     "couleur": "INK_SOFT"
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 1
+    },
+    {
+     "action": "apparaitre",
+     "objet": 2
+    },
+    {
+     "action": "apparaitre",
+     "objet": 3
+    },
+    {
+     "action": "s_allumer",
+     "objet": 2,
+     "nature": "gain"
+    }
+   ],
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 0.4,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 1.4,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 2.4,
+     "declencheur": "-"
+    },
+    {
+     "element": "action_4",
+     "t_rel_s": 3.6,
+     "declencheur": "-"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.6,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

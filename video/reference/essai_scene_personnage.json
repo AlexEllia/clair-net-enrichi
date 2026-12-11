@@ -1,0 +1,125 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "11/12/2026",
+   "motif": "Famille Scene validee sur ses MP4 le 11/12/2026 ; camera corrigee ensuite (titre et source fixes), pas encore revue a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 6.0,
+   "images": 180,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "2277d48fd94fc19f2a7e60cc28b1d65d"
+   },
+   "segment": {
+    "id": "essai_scene_personnage",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Scene",
+     "objets": [
+      {
+       "forme": "personnage",
+       "pose": "neutre",
+       "taille": 2.6,
+       "couleur": "INK_SOFT"
+      },
+      {
+       "forme": "personnage",
+       "pose": "montre",
+       "taille": 2.6,
+       "couleur": "INK_SOFT"
+      },
+      {
+       "forme": "personnage",
+       "pose": "pense",
+       "taille": 2.6,
+       "couleur": "INK_SOFT"
+      }
+     ],
+     "actions": [
+      {
+       "action": "apparaitre",
+       "objet": 1
+      },
+      {
+       "action": "apparaitre",
+       "objet": 2
+      },
+      {
+       "action": "apparaitre",
+       "objet": 3
+      },
+      {
+       "action": "s_allumer",
+       "objet": 2,
+       "nature": "gain"
+      }
+     ],
+     "revelations": [
+      {
+       "element": "action_1",
+       "t_rel_s": 0.4,
+       "declencheur": "-"
+      },
+      {
+       "element": "action_2",
+       "t_rel_s": 1.4,
+       "declencheur": "-"
+      },
+      {
+       "element": "action_3",
+       "t_rel_s": 2.4,
+       "declencheur": "-"
+      },
+      {
+       "element": "action_4",
+       "t_rel_s": 3.6,
+       "declencheur": "-"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.8,
+     "Geste"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.4,
+     0.8,
+     "Geste"
+    ],
+    [
+     2.4,
+     1.0,
+     "Geste"
+    ],
+    [
+     3.6,
+     1.5,
+     "Geste"
+    ]
+   ]
+  }
+ ]
+}

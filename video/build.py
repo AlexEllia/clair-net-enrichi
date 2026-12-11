@@ -1017,7 +1017,7 @@ def collisions(seg, dur, ep_dir=None, strict=True):
             v = verbe(b, _boite(m))
             if v:
                 noter(v, f"libelle {l.nom} {v} le libelle {m.nom}")
-        if l.nom.startswith(("noeud_", "lien_")):
+        if l.nom.startswith(("noeud_", "lien_", "objet_", "action_")):
             noms = sorted({nom for nom, o in getattr(cues, "obstacles", []) if _chevauche(b, o)})
             if noms:
                 fautes.append(f"libelle {l.nom} recouvre {', '.join(noms)}")
@@ -1244,8 +1244,15 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     # Encarts d'un plan manim : deux au plus, aucun ne reprend la voix.
     for x in fautes_encarts(seg):
         noter_t(x)
-    # Titre d'un plan manim : obligatoire, pose dans la premiere seconde.
-    if seg.get("type_visuel") == "manim":
+    # Scene : trois mots au plus, objets dans l'image et ecartes, camera
+    # legere (famille_scene.fautes_scene).
+    scene_ = (seg.get("manim_brief") or {}).get("composant") == "Scene"
+    if scene_:
+        from famille_scene import fautes_scene
+        fautes += fautes_scene(seg, cues)
+    # Titre d'un plan manim : obligatoire, pose dans la premiere seconde. Une
+    # Scene n'en a pas besoin : son titre compterait dans ses trois mots.
+    if seg.get("type_visuel") == "manim" and not scene_:
         t_titre = [t for m, t, a in objets if getattr(m, "role", None) == "libelle"
                    and str(getattr(m, "nom", "")).startswith("titre_haut ")]
         if not t_titre:
@@ -1372,6 +1379,19 @@ def fautes_sens(seg, dur, ep_dir=None, strict=True):
             if v is not None and float(v) < 0 and nature == "gain":
                 fautes.append(f"link_{i} : gain de montant negatif ({v})")
     comp = mb.get("composant")
+    # Scene : NEG dit une perte. Un objet trace ou rempli en NEG sans action de
+    # perte sur lui est refuse ; une action de perte se dessine en NEG, un gain
+    # en ambre (juge ensuite sur les objets poses, cues.sens).
+    if comp == "Scene":
+        pertes = {a.get("objet") for a in mb.get("actions") or []
+                  if a.get("nature", "perte" if a.get("action") == "fondre" else "neutre")
+                  == "perte"}
+        for k, o in enumerate(mb.get("objets") or [], 1):
+            for cle in ("couleur", "remplissage"):
+                c = o.get(cle)
+                if c is not None and _PALETTE.get(c, c) == COULEUR_SENS["perte"]                         and k not in pertes:
+                    fautes.append(f"objet_{k} : {cle} NEG sans action de perte - NEG dit une "
+                                  f"perte (\"nature\": \"perte\" sur l'action qui la montre)")
     # Comparaison a ligne de reference : la reference est neutre, la jauge
     # suspendue dit un manque a gagner ou une perte, rien d'autre.
     if comp == "Comparaison" and mb.get("reference"):

@@ -37,7 +37,8 @@ from components import COMPONENTS, CONTINUOUS_MAX, PUNCTUAL_MAX, MIN_RT, PILOTES
 
 GAP = 0.2          # respiration entre deux apparitions successives
 MAX_STILL = 4.0    # au-dela, l'ecran reste fige trop longtemps
-DECOR = {"frame"}  # parties posees des la premiere image
+DECOR = {"frame", "camera"}  # parties posees des la premiere image ; la camera d'une
+                             # Scene ne montre rien de nouveau et ne borne aucune action
 TABLE = Path(__file__).resolve().parent / "traductions.json"
 
 

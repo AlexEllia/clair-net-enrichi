@@ -33,7 +33,7 @@ une révélation qui nomme cette valeur (`series_k_point_j` pour une courbe,
 `bar_g` pour une barre, `band_g` pour une bande, `value_g` pour une jauge,
 `link_k` pour un montant de flux, `depart`, `marche_k` et `arrivee` pour une
 `Cascade`, `groupe_k` pour une `Grille`, `points` pour une `Distribution`, `capital`, `perte_k`, `cumul` et `reste`
-pour une `Erosion`), calée sur le mot qui l'énonce (section 2).
+pour une `Erosion`, `action_k` pour une `Scene`), calée sur le mot qui l'énonce (section 2).
 Sinon le visuel n'illustre rien.
 
 **R5 — Première donnée tôt.** La première révélation de donnée tombe dans
@@ -2066,6 +2066,138 @@ stratégie. Seuls changent le sens de la zone et son nom :
 `zone_negative` est absent : il vaut `true`. La zone est teintée, ses points
 et « 31,1 % » sont en `NEG`.
 
+#### `Scene` — une idée mise en image
+
+Une idée **sans chiffre** : une habitude, un effet du temps, un choix, une
+perte que la voix ne chiffre pas. **C'est la famille par défaut d'un passage
+narratif**, à la place d'un texte à l'écran ou d'une bulle fléchée. Dès que
+la voix énonce un nombre, c'est une famille chiffrée qu'il faut prendre
+(`Erosion`, `Grille`, `Comparaison`…), pas `Scene`.
+
+Une scène de 1 à 3 objets posés sur un sol invisible. Chaque objet entre sur
+son mot, puis **change d'état** au fil des phrases : il reste en place d'une
+phrase à l'autre, se remplit, fond, s'allume. Une scène peut ainsi tenir
+plusieurs phrases. Aucun mot dans la scène (R7) : une seule étiquette, en
+overlay.
+
+**Pas de `donnees`** : tout est dans `objets`, `actions` et `camera`.
+
+**Paramètres** :
+
+| Paramètre | Obligatoire | Valeurs admises | Effet |
+|---|---|---|---|
+| `objets` | **oui** | `[{"forme": f, "position": [x, y], "taille": h, "couleur": c, "remplissage": c, "niveau": n, "nombre": k, "pose": p}]`, 1 à 3 | `forme` : un pictogramme du catalogue (`piggy-bank`, `hourglass`, `calendar`, `coins`, `wallet`, `house`…), ou une forme dessinée : `piece`, `pieces` (une pile de `nombre` pièces, 4 par défaut), `personnage` (`pose` : `"neutre"`, `"montre"`, `"pense"`). `position` : le milieu de la **base** de l'objet (x de −5,5 à 5,5 ; sol par défaut à −1,55) ; sans elle, les objets se répartissent sur le sol. `taille` : la hauteur (2,2 par défaut). `couleur` : le trait (blanc par défaut) ; `remplissage` : ce qui remplit une tirelire (`CONTRIB` par défaut : ce que vous versez) ou le sable d'un sablier (vert d'eau). `niveau` : remplissage de départ, de 0 à 1. |
+| `actions` | **oui** | `[{"action": a, "objet": k, …}]` | Une action par mot déclencheur, dans l'ordre de la voix (tableau ci-dessous). `nature` : `"neutre"` (défaut), `"gain"` (ambre) ou `"perte"` (`NEG`). |
+| `camera` | non | `{"zoom": z, "vers": k ou [x, y], "duree": s}` | Un zoom léger, de 1 à **1,12** au plus, vers l'objet k ou un point, en `duree` secondes (3 par défaut). Il agit sur les objets et leur étiquette ; **le titre et la source restent fixes à l'écran**. |
+
+**Les actions** :
+
+| Action | Type | Pour | Paramètres | Effet |
+|---|---|---|---|---|
+| `apparaitre` | entrée (0,7 s) | tout objet | — | L'objet surgit à sa place. |
+| `tomber` | entrée (0,9 s) | tout objet | — | L'objet tombe d'en haut et rebondit légèrement sur sa place. |
+| `s_empiler` | entrée (1,5 s) | `pieces` | — | Les pièces arrivent une à une et forment la pile. |
+| `se_remplir` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0,85), `pieces` | Le niveau monte jusqu'à `niveau` ; avec `pieces`, autant de pièces tombent dans la fente pendant ce temps. |
+| `se_vider` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0) | Le niveau descend. |
+| `grandir`, `retrecir` | ponctuelle (0,9 s) | tout objet | `facteur` (1,25 ; 0,75) | L'objet change de taille, posé sur sa base. |
+| `fondre` | ponctuelle (2,4 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. |
+| `glisser_vers` | ponctuelle (1,2 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. |
+| `s_ecouler` | continue (6 s au plus) | `hourglass` | `jusqu_a` : part du sable passée en bas, de 0 à 1 | Le sable coule, avec son filet, jusqu'à `jusqu_a`. Sur trois phrases : trois actions, 0,33, 0,7, 1. |
+| `s_effeuiller` | continue (6 s au plus) | `calendar` | `pages` (3) | Les feuilles se détachent une à une et s'envolent. |
+| `s_allumer` | ponctuelle (0,8 s) | tout objet | — | L'objet prend la couleur de sa nature (ambre par défaut) et un halo doux. |
+| `pencher` | — | `balance` | — | **Indisponible** (voir plus bas). |
+
+Une action continue remplit son intervalle jusqu'à la révélation suivante,
+6 s au plus ; une action ponctuelle prend sa durée propre. Un objet entre par
+`apparaitre`, `tomber` ou `s_empiler` : toute autre action avant son entrée
+**arrête le build**.
+
+**Quelle `nature`** (R10). `NEG` dit une perte : un objet tracé ou rempli en
+`NEG` sans action de perte sur lui est refusé, et `fondre` est toujours une
+perte. Une action de gain (un objet qui grandit, qui s'allume parce qu'il
+l'emporte) se dessine en ambre. Pas de manque à gagner dans une scène : c'est
+un écart entre deux options, il se montre par une `Comparaison`, des `Bars`,
+une `Grille`.
+
+**Éléments adressables dans `revelations`** :
+
+| Élément | Type | Remarque |
+|---|---|---|
+| `action_k` | selon l'action | La k-ième action de `actions`, sur son mot. Première donnée du plan (R5) : `action_1`. |
+| `camera` | décor | Le départ du zoom. Ce n'est pas un élément nouveau (R6) et il ne borne aucune action : une action continue court jusqu'à la révélation suivante sans tenir compte de la caméra. Il part après le titre et la source. |
+
+**Ancres d'overlay** (R7) : `objet_k`, sous l'objet k (d'abord dessous, puis
+au-dessus, à droite, à gauche, à la première place libre) ; `action_k`, là
+où l'action k a lieu (pour `fondre` avec des pièces, sous les flaques), dans
+la couleur de sa nature.
+
+**Trois mots au plus.** Une seule étiquette, et **trois mots au plus à
+l'écran, titre compris**, source non comprise ; `make check` refuse
+au-delà. Le titre n'est **pas obligatoire** dans une scène : il prendrait
+la place de l'étiquette. Pas d'encart `centre`, pas de légende, pas de bulle.
+
+**Ce que vérifie `make check`** : 1 à 3 objets ; chaque objet dans l'image
+et à 0,15 au moins du bord et des autres objets, dans **tous** les états
+qu'il prend (une tirelire qui grandit compte à sa plus grande taille) ;
+l'étiquette ne recouvre aucune partie d'un objet, ni rien de ce qui bouge
+pendant qu'elle est là ; avec la caméra, au zoom atteint, objets et
+étiquette restent dans l'image et à 0,15 du titre et de la source ; le code
+couleur de sens ; R6 ; trois mots.
+
+**Indisponible : la balance.** La forme `balance` et l'action `pencher` ne
+sont pas validées (11/12/2026) : le moteur les refuse jusqu'à ce qu'elles
+soient refaites. Pour deux options face à face, prends une `Comparaison`.
+
+**Personnage récurrent** (`"forme": "personnage"`) : une silhouette pleine,
+tête ronde sans visage, sans marque de genre ; trois poses. Gardé pour les
+pilotes de l'EP003, à rediscuter ensuite : ne l'écris pas ailleurs.
+
+Validée à l'écran le 11/12/2026 sur ses plans d'essai
+`video/outils/essais/scene_tirelire.json`, `scene_sablier.json`,
+`scene_vocabulaire.json` et `scene_personnage.json` ; la caméra a été
+corrigée ensuite (titre et source fixes) et n'est pas encore revue à
+l'écran.
+
+**Exemple exemplaire** — des frais qui rongent une épargne, sans chiffre.
+**C'est celui-ci qu'il faut imiter.** Un seul objet qui évolue sur trois
+phrases : il entre sur la première, se remplit pendant que la voix parle du
+temps, et perd ses pièces sur le mot « frais », qui est aussi le seul mot à
+l'écran. La caméra se rapproche pendant la phrase sans action. Les `t_rel_s`
+sont des estimations que le recalage remplacera.
+
+```json
+{
+  "vo_fr": "Chaque mois, vous glissez quelques pièces dans votre tirelire. Elle se remplit, lentement. Mais chaque année, les frais en font fondre une partie.",
+  "type_visuel": "manim",
+  "manim_brief": {
+    "composant": "Scene",
+    "objets": [{"forme": "piggy-bank", "position": [-1.4, -1.55], "taille": 2.6}],
+    "actions": [
+      {"action": "apparaitre", "objet": 1},
+      {"action": "se_remplir", "objet": 1, "niveau": 0.8, "pieces": 4},
+      {"action": "fondre", "objet": 1, "pieces": 3, "niveau": 0.55}
+    ],
+    "camera": {"zoom": 1.06, "vers": 1, "duree": 3.0},
+    "revelations": [
+      {"element": "action_1", "t_rel_s": 0.4, "declencheur": "Chaque mois"},
+      {"element": "action_2", "t_rel_s": 1.6, "declencheur": "glissez"},
+      {"element": "camera", "t_rel_s": 5.0, "declencheur": "lentement"},
+      {"element": "action_3", "t_rel_s": 8.2, "declencheur": "frais"}
+    ]
+  },
+  "overlay_texte": [
+    {"ancre": "action_3", "t_rel_s": 8.4, "texte_fr": "Frais", "declencheur": "frais"}
+  ]
+}
+```
+
+Ce que ça donne : la tirelire surgit sur « Chaque mois » ; dès « glissez »,
+quatre pièces tombent dans la fente une à une pendant que le niveau monte,
+jusqu'à 7,6 s ; sur « lentement », la caméra se rapproche ; sur « frais »,
+trois pièces sautent de la fente, retombent à côté, virent au `NEG` et
+fondent en flaques, le niveau baisse, et « Frais » s'écrit sous les flaques.
+Plus longue attente : 1,4 s, à la fin.
+
 ### Pas encore disponible — ne pas utiliser
 
 Tant qu'une famille ne figure pas dans la section *Disponibles*, un segment
@@ -2073,6 +2205,9 @@ qui la demande sera refusé.
 
 - **Aires** (`Areas`, mode `aires`) — aires superposées depuis zéro
   (versements et capital, par exemple). En attente : le moteur le refuse.
+- **Balance** (`Scene`, forme `balance`, action `pencher`) — une balance
+  entre deux options, qui penche. Non validée le 11/12/2026, à refaire : le
+  moteur la refuse.
 ### Héritage EP001 — ne pas utiliser
 
 `BarRace`, `StackedBars`, `BarChart`, `StackedAreaChart`, `FunnelScatter`,
@@ -2229,3 +2364,7 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
 14. Chaque courbe finit son tracé 2 s au moins avant la fin de son plan
     (`series_k_fin` sur un déclencheur) ; `"etiquettes": false` quand la
     voix ne dit aucune valeur.
+15. Une `Scene` : aucun nombre dans la voix du segment, 1 à 3 objets, une
+    action par mot déclencheur, chaque objet entré avant d'agir, une seule
+    étiquette et trois mots au plus à l'écran (titre compris). Pas de
+    balance.

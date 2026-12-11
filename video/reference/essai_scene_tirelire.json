@@ -1,0 +1,125 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "11/12/2026",
+   "motif": "Famille Scene validee sur ses MP4 le 11/12/2026 ; camera corrigee ensuite (titre et source fixes), pas encore revue a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 12.0,
+   "images": 360,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "b6fdab9a6f7202ac2f3fcfbeee4890c4"
+   },
+   "segment": {
+    "id": "essai_scene_tirelire",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Scene",
+     "objets": [
+      {
+       "forme": "piggy-bank",
+       "position": [
+        -1.4,
+        -1.55
+       ],
+       "taille": 2.6
+      }
+     ],
+     "actions": [
+      {
+       "action": "apparaitre",
+       "objet": 1
+      },
+      {
+       "action": "se_remplir",
+       "objet": 1,
+       "niveau": 0.8,
+       "pieces": 4
+      },
+      {
+       "action": "fondre",
+       "objet": 1,
+       "pieces": 3,
+       "niveau": 0.55
+      }
+     ],
+     "camera": {
+      "zoom": 1.06,
+      "vers": 1,
+      "duree": 3.0
+     },
+     "revelations": [
+      {
+       "element": "action_1",
+       "t_rel_s": 0.4,
+       "declencheur": "Chaque mois"
+      },
+      {
+       "element": "action_2",
+       "t_rel_s": 1.6,
+       "declencheur": "glissez"
+      },
+      {
+       "element": "camera",
+       "t_rel_s": 5.0,
+       "declencheur": "lentement"
+      },
+      {
+       "element": "action_3",
+       "t_rel_s": 8.2,
+       "declencheur": "frais"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "action_3",
+      "t_rel_s": 8.4,
+      "declencheur": "frais",
+      "texte_fr": "Frais"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     1.0,
+     "Geste"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.6,
+     6.0,
+     "Geste+GesteEphemere+GesteEphemere+GesteEphemere+GesteEphemere"
+    ],
+    [
+     8.2,
+     2.4,
+     "Geste+GesteEphemere+GesteEphemere+GesteEphemere"
+    ],
+    [
+     8.4,
+     0.5,
+     "FadeIn"
+    ]
+   ]
+  }
+ ]
+}

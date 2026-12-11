@@ -245,11 +245,16 @@ def _places(cues, anchor, t):
         return out
     w, h = t.width, t.height
     if geo[0] == "noeud":
-        _, c, r = geo
+        _, c, r = geo[:3]
         if h > 0.4:
             out[0] = c + DOWN * (r + 0.21 + h / 2)        # deux lignes : vers le bas
         out += [c + UP * (r + 0.21 + h / 2),
                 c + RIGHT * (r + 0.25 + w / 2), c + LEFT * (r + 0.25 + w / 2)]
+        if len(geo) > 3:
+            # Ordre prefere par le composant (Scene : un objet pose sur un
+            # plateau se nomme d'abord du cote exterieur).
+            places = dict(zip(("bas", "haut", "droite", "gauche"), out))
+            out = [places[k] for k in geo[3]]
     else:
         _, mid, n, montant = geo
         ext = abs(n[0]) * w / 2 + abs(n[1]) * h / 2
@@ -458,7 +463,7 @@ def add_overlays(seg, cues, visual):
                _boites_encarts(by.get("centre", [])) if reserve else [])
     # Les noms des noeuds d'abord : ils ont moins de places possibles que
     # ceux des liens, qui les contournent ensuite.
-    ordre = sorted((a for a in by if re.fullmatch(r"(option|noeud|lien)_\d+", a)
+    ordre = sorted((a for a in by if re.fullmatch(r"(option|noeud|lien|objet|action)_\d+", a)
                     or a in cues.anchor_align),
                    key=lambda a: (a.startswith("lien"), a))
     # Noms d'une meme rangee (colonnes d'une Cascade) : une seule taille, celle
@@ -826,5 +831,16 @@ class SegmentScene(Scene):
             for a in anims:
                 a.run_time = rt          # a fixer avant d'emballer la voie
                 lanes.append(Succession(Wait(start), a) if start > 1e-3 else a)
+        cam = cues.meta.get("camera")
+        if cam and cam["t"] < cues.dur:
+            # Plan Scene : mouvement de camera leger, hors calendrier (il ne
+            # montre rien de nouveau) - voir famille_scene.Camera. Le titre et
+            # la source restent fixes a l'ecran (11/12/2026).
+            from famille_scene import Camera, _fixe
+            fixes = [x.mobject for _, anims, _ in cues.items for x in anims
+                     if _fixe(getattr(x, "mobject", None))]
+            a = Camera(self, cam["zoom"], cam["centre"], fixes)
+            a.run_time = max(min(cam["rt"], cues.dur - cam["t"]), 0.05)
+            lanes.append(Succession(Wait(cam["t"]), a) if cam["t"] > 1e-3 else a)
         lanes.append(Wait(cues.dur))
         self.play(AnimationGroup(*lanes, lag_ratio=0))

@@ -5037,3 +5037,8 @@ def _avec_accents(composant, nom):
 
 
 COMPONENTS = {nom: _avec_accents(f, nom) for nom, f in COMPONENTS.items()}
+
+# Scene : une idee mise en image (video/famille_scene.py), famille en essai
+# depuis le 05/12/2026, hors catalogue jusqu'a sa validation a l'ecran.
+from famille_scene import Scene as _Scene  # noqa: E402
+COMPONENTS["Scene"] = _Scene
