@@ -1,0 +1,76 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "12/12/2026",
+   "motif": "Compteur, mode quantite (12/12/2026) : cas reel de l'EP003 ; pas encore vu a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 3.6,
+   "images": 108,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "736b1a9ea2126c55e0dfbe235fb5438e"
+   },
+   "segment": {
+    "id": "essai_compteur_plafond",
+    "role": "essai",
+    "vo_fr": "Cent cinquante mille euros de versements au maximum.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Compteur",
+     "mode": "quantite",
+     "format": "euro",
+     "valeur": 150000,
+     "revelations": [
+      {
+       "element": "valeur",
+       "t_rel_s": 1.39,
+       "declencheur": "cent cinquante mille euros"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "etiquette",
+      "t_rel_s": 1.6,
+      "texte_fr": "Plafond du PEA",
+      "declencheur": "au maximum"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.2,
+      "texte_fr": "Source : Service public, fiche F2385, 22/05/2026"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.2,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.39,
+     1.0,
+     "Defile"
+    ],
+    [
+     1.39,
+     0.2,
+     "Defile"
+    ],
+    [
+     1.6,
+     0.5,
+     "FadeIn"
+    ]
+   ]
+  }
+ ]
+}

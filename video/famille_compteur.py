@@ -16,7 +16,7 @@ import numpy as np
 from manim import (DOWN, ORIGIN, SEMIBOLD, Animation, ManimColor, interpolate_color,
                    rate_functions, linear)
 
-from style import INK, INK_SOFT, NEG, INTEREST, SZ_TITLE, SZ_BODY, FW, FH, txt
+from style import INK, INK_SOFT, MUTED, NEG, INTEREST, SZ_TITLE, SZ_BODY, FW, FH, txt
 
 SZ_COMPTEUR = 168          # le montant, en tres grand (Inter Display)
 SZ_TEMPS = SZ_TITLE        # l'annee ou la duree, dessous
@@ -37,6 +37,16 @@ ECART_TEMPS = 0.40         # entre le bas du montant et le haut de l'annee
 ECART_ETIQUETTE = 0.55     # entre le bas de l'annee et le centre de l'etiquette
 MARGE = 0.15               # MARGE_ENCART : au bord de l'image
 ANCRES = ("titre_haut", "etiquette", "bas")
+# Mode quantite (12/12/2026) : un nombre sans date, un seul defilement rapide
+# jusqu'a la valeur sourcee, sur son mot.
+MODES = ("evolution", "quantite")
+ROULE_RT = 1.0             # le defilement, rapide
+ROULE_MAX = 1.5            # ponctuel : au-dela, il n'est plus rapide
+ROULE_MIN = 0.5
+FIGE_RT = 0.2              # la valeur atteinte prend sa couleur pleine
+Y_QUANTITE = 0.35          # centre du nombre, sans ligne de date dessous
+ECART_ETIQ_Q = 0.75        # entre le bas du nombre et le centre de l'etiquette
+INTERDITS_QUANTITE = ("etapes", "temps", "modele", "defilement", "interpolation")
 
 
 def _faute(sid, msg):
@@ -154,6 +164,103 @@ def fautes_modele(seg):
     return out
 
 
+def lire_quantite(seg):
+    """(depart, valeur, format, decimales, nature, duree du defilement) d'un
+    Compteur en mode quantite, verifies. Arrete le build sur toute
+    incoherence."""
+    sid = seg.get("id", "?")
+    mb = seg["manim_brief"]
+    for cle in INTERDITS_QUANTITE:
+        if cle in mb:
+            _faute(sid, f"mode quantite : pas de `{cle}` - une quantite n'a pas de date ni "
+                        f"de valeur intermediaire (mode \"evolution\" pour un montant qui "
+                        f"change avec le temps)")
+    fmt = mb.get("format", "nombre")
+    if fmt not in FORMATS:
+        _faute(sid, f"format {fmt!r} inconnu ({', '.join(FORMATS)})")
+    v = mb.get("valeur")
+    if not isinstance(v, (int, float)) or isinstance(v, bool):
+        _faute(sid, "mode quantite : `valeur` attend la valeur sourcee (R3)")
+    v = float(v)
+    dep = float(mb.get("depart", 0))
+    if dep == v:
+        _faute(sid, f"mode quantite : depart {dep:g} egal a la valeur, rien ne defile")
+    nature = mb.get("nature", "neutre")
+    if nature not in NATURES:
+        _faute(sid, f"nature {nature!r} ({', '.join(NATURES)})")
+    rt = float(mb.get("duree_defilement", ROULE_RT))
+    if not ROULE_MIN <= rt <= ROULE_MAX:
+        _faute(sid, f"mode quantite : duree_defilement {rt:g} s ; un defilement rapide dure "
+                    f"de {ROULE_MIN:g} a {ROULE_MAX:g} s".replace(".", ","))
+    dec = mb.get("decimales")
+    if dec is None:
+        dec = _decimales(v)
+    return dep, v, fmt, int(dec), nature, rt
+
+
+def Quantite(seg, cues):
+    """Mode quantite : un nombre sans date. Il surgit a sa valeur de depart
+    (0 par defaut), defile d'un trait rapide, en gris, et atteint la valeur
+    sourcee sur son mot ; elle seule prend la couleur pleine. Aucune valeur
+    intermediaire n'est presentee comme un fait : elles defilent en gris,
+    trop vite pour etre lues, et aucune ne porte de date."""
+    from components import Reveal
+    dep, v, fmt, dec, nature, rt = lire_quantite(seg)
+    c_fin = COULEURS[nature]
+
+    def dessiner(s, couleur=INK):
+        return txt(s, SZ_COMPTEUR, couleur, weight=SEMIBOLD)
+
+    larg = max(dessiner(ecrire_montant(x, fmt, dec)).width for x in (dep, v))
+    haut = dessiner(ecrire_montant(v, fmt, dec)).height
+    titre = any(o.get("ancre") == "titre_haut" for o in seg.get("overlay_texte") or [])
+    y = Y_QUANTITE - (0.15 if titre else 0.0)
+
+    def caler(m):
+        return m.move_to([0.0, y, 0])
+
+    rev = Reveal(seg, cues, ["valeur"], t0=1.0 + rt, rt=rt, margin=0.6)
+    t_fin = rev.t("valeur")
+    t_dep = max(0.0, t_fin - rt)
+    duree = t_fin - t_dep
+
+    def u(t):
+        return float(np.clip((t - t_dep) / duree, 0, 1)) if duree > 0 else 1.0
+
+    def valeur(t):
+        # Franc jusqu'au bout : rien ne traine pres de la valeur sourcee.
+        x = rate_functions.ease_out_sine(u(t))
+        return v if x >= 1.0 else dep + (v - dep) * x
+
+    def couleur(t):
+        if t < t_fin - 1e-9:
+            return MUTED
+        w = float(np.clip((t - t_fin) / FIGE_RT, 0, 1))
+        return interpolate_color(ManimColor(MUTED), ManimColor(c_fin), w)
+
+    montant = caler(dessiner(ecrire_montant(v, fmt, dec), c_fin))
+    cues.partie("valeur", montant)
+    cues.meta["compteur"] = {"mode": "quantite", "larges": (larg, 0.0), "y": (y, None),
+                             "hauts": (haut, 0.0), "plages": [(t_dep, t_fin)],
+                             "valeurs": [dep, v]}
+    if nature != "neutre":
+        cues.sens.append({"nom": "valeur", "nature": nature, "objets": [montant],
+                          "montant": None})
+    y_e = y - haut / 2 - ECART_ETIQ_Q
+    cues.point("etiquette", (0.0, y_e))
+    cues.anchor_align["etiquette"] = ORIGIN
+    cues.anchor_widths["etiquette"] = FW - 2.0
+    cues.anchor_colors["etiquette"] = INK_SOFT
+    cues.meta.setdefault("tailles", {})["etiquette"] = SZ_BODY
+
+    cues.meta["frame_end"] = 0.0
+    cues.meta["first_data"] = t_dep
+    tm = lambda t: ecrire_montant(valeur(t), fmt, dec)
+    cues.at(t_dep, Defile(montant, tm, couleur, dessiner, caler, t_dep, entree=True), rt=duree)
+    cues.at(t_fin, Defile(montant, tm, couleur, dessiner, caler, t_fin), rt=FIGE_RT)
+    return montant
+
+
 def ecrire_montant(v, fmt, dec):
     import nombres
     return nombres.fmt(v, fmt, dec)
@@ -222,6 +329,11 @@ def Compteur(seg, cues):
     """
     from components import Reveal, CONTINUOUS_MAX, GAP
     sid = seg.get("id", "?")
+    m_ = seg["manim_brief"].get("mode", "evolution")
+    if m_ not in MODES:
+        _faute(sid, f"mode {m_!r} inconnu ({', '.join(MODES)})")
+    if m_ == "quantite":
+        return Quantite(seg, cues)
     (v0, t0), etapes, fmt, dec, mode, interp = lire(seg)
     valeurs = [v0] + [e["valeur"] for e in etapes]
     temps = [t0] + [e["temps"] for e in etapes]
@@ -390,19 +502,21 @@ def fautes_compteur(seg, cues):
     n = sum(1 for o in ov if o.get("ancre") == "etiquette")
     if n > 1:
         fautes.append(f"{n} etiquettes : un compteur en porte une seule")
-    fautes += fautes_modele(seg)
+    if seg["manim_brief"].get("mode", "evolution") != "quantite":
+        fautes += fautes_modele(seg)
     info = cues.meta.get("compteur")
     if not info:
         return fautes
     (larg, larg_t), (y_m, y_t) = info["larges"], info["y"]
     h_m, h_t = info["hauts"]
-    boites = {"montant": (-larg / 2, larg / 2, y_m - h_m / 2, y_m + h_m / 2),
-              "annee": (-larg_t / 2, larg_t / 2, y_t - h_t / 2, y_t + h_t / 2)}
+    boites = {"montant": (-larg / 2, larg / 2, y_m - h_m / 2, y_m + h_m / 2)}
+    if y_t is not None:
+        boites["annee"] = (-larg_t / 2, larg_t / 2, y_t - h_t / 2, y_t + h_t / 2)
     for nom, (x0, x1, b, h) in boites.items():
         if x0 < -FW / 2 + MARGE or x1 > FW / 2 - MARGE or b < -FH / 2 + MARGE \
                 or h > FH / 2 - MARGE:
             fautes.append(f"{nom} sort de l'image ou en serre le bord de moins de "
                           f"{MARGE:.2f}".replace(".", ","))
-    if boites["montant"][2] - boites["annee"][3] < MARGE:
+    if "annee" in boites and boites["montant"][2] - boites["annee"][3] < MARGE:
         fautes.append("le montant et l'annee se serrent de moins de 0,15")
     return fautes

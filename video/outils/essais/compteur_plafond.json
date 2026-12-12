@@ -1,0 +1,23 @@
+{
+ "_role": "Plan d'essai, hors episode : Compteur, mode quantite (12/12/2026). Cas reel de l'EP003 S13 : plafond de versements du PEA, 150 000 euros (T2, Service Public F2385, 22/05/2026). Voix : extrait de S13 a partir de 4,82 s (« cent cinquante mille euros de versements au maximum »), instants des mots repris de l'alignement.",
+ "duree_s": 3.6,
+ "segment": {
+  "id": "essai_compteur_plafond",
+  "role": "essai",
+  "vo_fr": "Cent cinquante mille euros de versements au maximum.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Compteur",
+   "mode": "quantite",
+   "format": "euro",
+   "valeur": 150000,
+   "revelations": [
+    {"element": "valeur", "t_rel_s": 1.39, "declencheur": "cent cinquante mille euros"}
+   ]
+  },
+  "overlay_texte": [
+   {"ancre": "etiquette", "t_rel_s": 1.6, "texte_fr": "Plafond du PEA", "declencheur": "au maximum"},
+   {"ancre": "bas", "t_rel_s": 0.2, "texte_fr": "Source : Service public, fiche F2385, 22/05/2026"}
+  ]
+ }
+}

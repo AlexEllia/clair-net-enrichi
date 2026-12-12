@@ -1,0 +1,23 @@
+{
+ "_role": "Plan d'essai, hors episode : Compteur, mode quantite (12/12/2026). Cas reel de l'EP003 S05 : 1 249 entreprises dans le MSCI World (M1, factsheet 30/09/2026). Voix : extrait de S05 a partir de « on y trouve » (5,32 s), instants des mots repris de l'alignement. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 4.6,
+ "segment": {
+  "id": "essai_compteur_entreprises",
+  "role": "essai",
+  "vo_fr": "On y trouve mille deux cent quarante-neuf grandes entreprises de vingt-trois pays riches.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Compteur",
+   "mode": "quantite",
+   "format": "nombre",
+   "valeur": 1249,
+   "revelations": [
+    {"element": "valeur", "t_rel_s": 1.82, "declencheur": "mille deux cent quarante-neuf"}
+   ]
+  },
+  "overlay_texte": [
+   {"ancre": "etiquette", "t_rel_s": 2.27, "texte_fr": "grandes entreprises", "declencheur": "grandes entreprises"},
+   {"ancre": "bas", "t_rel_s": 0.4, "texte_fr": "Source : MSCI, fiche du MSCI World, 30/09/2026"}
+  ]
+ }
+}

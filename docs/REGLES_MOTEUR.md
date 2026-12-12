@@ -910,6 +910,18 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
     s'arrête à 0,20 du halo de l'immeuble, puis `action_6` (`grandir`
     1,15) élargit ce halo de 0,22 et le fait toucher la pile. À reprendre
     dans le script.
+- **Compteur, mode « quantité »** (12/12/2026, demande d'Alexandre ;
+  `famille_compteur.Quantite`) : un nombre sans date, un seul défilement
+  rapide (1 s, de 0,5 à 1,5 s) qui atteint la valeur sourcée sur son mot
+  (révélation `valeur`). Les valeurs intermédiaires défilent en gris
+  (`MUTED`) avec le fondu d'entrée, sur une courbe franche jusqu'au bout
+  (`ease_out_sine` : une première version en `ease_out_cubic` traînait près
+  de la cible, « 146 342 € » restait lisible) ; seule la valeur atteinte
+  prend sa couleur pleine, en 0,2 s. `etapes`, `temps`, `modele`,
+  `defilement`, `interpolation` arrêtent le build ; une durée hors de 0,5 à
+  1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
+  de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
+  restent en typographie dans le script actuel.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

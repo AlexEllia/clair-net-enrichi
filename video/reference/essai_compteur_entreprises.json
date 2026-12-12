@@ -1,0 +1,76 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "12/12/2026",
+   "motif": "Compteur, mode quantite (12/12/2026) : cas reel de l'EP003 ; pas encore vu a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 4.6,
+   "images": 138,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "c227539178d9ce863147c1fa3bfcc33d"
+   },
+   "segment": {
+    "id": "essai_compteur_entreprises",
+    "role": "essai",
+    "vo_fr": "On y trouve mille deux cent quarante-neuf grandes entreprises de vingt-trois pays riches.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Compteur",
+     "mode": "quantite",
+     "format": "nombre",
+     "valeur": 1249,
+     "revelations": [
+      {
+       "element": "valeur",
+       "t_rel_s": 1.82,
+       "declencheur": "mille deux cent quarante-neuf"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "etiquette",
+      "t_rel_s": 2.27,
+      "texte_fr": "grandes entreprises",
+      "declencheur": "grandes entreprises"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.4,
+      "texte_fr": "Source : MSCI, fiche du MSCI World, 30/09/2026"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.82,
+     1.0,
+     "Defile"
+    ],
+    [
+     1.82,
+     0.2,
+     "Defile"
+    ],
+    [
+     2.27,
+     0.5,
+     "FadeIn"
+    ]
+   ]
+  }
+ ]
+}

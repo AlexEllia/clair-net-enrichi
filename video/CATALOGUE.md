@@ -33,7 +33,7 @@ une révélation qui nomme cette valeur (`series_k_point_j` pour une courbe,
 `bar_g` pour une barre, `band_g` pour une bande, `value_g` pour une jauge,
 `link_k` pour un montant de flux, `depart`, `marche_k` et `arrivee` pour une
 `Cascade`, `groupe_k` pour une `Grille`, `points` pour une `Distribution`, `capital`, `perte_k`, `cumul` et `reste`
-pour une `Erosion`, `action_k` pour une `Scene`, `depart` et `etape_k` pour un `Compteur`, `axe`, `evt_k` et `libelle_k`
+pour une `Erosion`, `action_k` pour une `Scene`, `depart` et `etape_k` pour un `Compteur` (`valeur` en mode quantité), `axe`, `evt_k` et `libelle_k`
 pour une `Frise`), calée sur le mot qui l'énonce (section 2).
 Sinon le visuel n'illustre rien.
 
@@ -2476,6 +2476,55 @@ jusqu'à « 7 543 € » et « 20 ans » sur son mot ; l'étiquette reste dessou
 Sans `modele` (des cours observés, par exemple), la date s'effacerait pendant
 le roulement et reviendrait à l'arrivée.
 
+**Mode « quantité »** (`"mode": "quantite"`, 12/12/2026) — un nombre
+**sans date** : un effectif, un plafond, un nombre d'entreprises. Le nombre
+surgit à `depart` (0 par défaut) et fait **un seul défilement rapide**
+(1 s ; de 0,5 à 1,5 s avec `duree_defilement`) qui **atteint la valeur
+sourcée sur son mot**. Pendant le défilement, il est **gris** et fond
+d'entrée : les valeurs intermédiaires passent trop vite pour être lues, et
+aucune n'est présentée comme un fait ni ne porte de date. Seule la valeur
+sourcée prend la couleur pleine (0,2 s), celle de sa `nature` (`"neutre"`
+par défaut, blanc ; `"gain"`, `"perte"`).
+
+| Paramètre | Obligatoire | Valeurs admises | Effet |
+|---|---|---|---|
+| `mode` | **oui** | `"quantite"` | (Sans `mode` : l'évolution ci-dessus.) |
+| `valeur` | **oui** | un nombre | La valeur sourcée (R3), atteinte sur son mot. |
+| `format` | non | `"nombre"` (défaut), `"euro"`, `"dollar"`, `"pct"` | L'écriture. |
+| `depart` | non | un nombre (0) | D'où part le défilement. |
+| `nature` | non | `"neutre"` (défaut), `"gain"`, `"perte"` | La couleur de la valeur atteinte. |
+| `duree_defilement` | non | de 0,5 à 1,5 s (1) | Rapide : au-delà, refusé. |
+
+`etapes`, `temps`, `modele`, `defilement`, `interpolation` **arrêtent le
+build** en mode quantité : une quantité n'a ni date ni valeur intermédiaire.
+Révélation : **`valeur`** (le défilement part 1 s avant). Ancres :
+`etiquette` (sous le nombre, trois mots au plus), `titre_haut`
+(facultatif), `bas`.
+
+```json
+{
+  "vo_fr": "On y trouve mille deux cent quarante-neuf grandes entreprises de vingt-trois pays riches.",
+  "type_visuel": "manim",
+  "manim_brief": {
+    "composant": "Compteur",
+    "mode": "quantite",
+    "format": "nombre",
+    "valeur": 1249,
+    "revelations": [
+      {"element": "valeur", "t_rel_s": 1.82, "declencheur": "mille deux cent quarante-neuf"}
+    ]
+  },
+  "overlay_texte": [
+    {"ancre": "etiquette", "t_rel_s": 2.27, "texte_fr": "grandes entreprises"},
+    {"ancre": "bas", "t_rel_s": 0.4, "texte_fr": "Source : MSCI, fiche du MSCI World, 30/09/2026"}
+  ]
+}
+```
+
+Essais : `compteur_entreprises.json` (EP003 S05, 1 249 entreprises) et
+`compteur_plafond.json` (EP003 S13, plafond de 150 000 €), figés **pas
+encore vus à l'écran**.
+
 #### `Frise` — des dates sur une ligne du temps
 
 **Une ligne du temps** qui se trace de gauche à droite, et **2 à 5
@@ -2740,7 +2789,8 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
 18. Un `Compteur` : un seul montant, 1 à 4 étapes dont le temps avance, une
     étiquette de trois mots au plus ; un défilement par année seulement avec
     un `modele` qui retrouve chaque valeur sourcée et figure dans
-    `recherche.md`.
+    `recherche.md`. Un nombre sans date (effectif, plafond) : mode
+    `"quantite"`, une `valeur` sourcée, sans `etapes` ni `temps`.
 19. Une `Frise` : 2 à 5 événements dans l'ordre du temps, des libellés de
     trois mots au plus, comptés avec le titre (le plus souvent : pas de
     titre), un seul libellé à l'écran à la fois.
