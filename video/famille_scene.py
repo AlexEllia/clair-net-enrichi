@@ -69,6 +69,8 @@ ACTIONS = {
 }
 CONTINUOUS_MAX = 6.0
 PUNCTUAL_MAX = 1.5
+ECART_HALO = 0.2        # glisser_vers : halos a plus de la marge de 0,15
+NIVEAU_LISIBLE = 0.30   # ecart de couleur minimal entre le niveau et l'eclairage
 # Ce que chaque action demande de son objet.
 POUR = {
     "pencher": ("balance",),
@@ -159,12 +161,19 @@ def _g(k, gx, gy):
     return np.array([(gx - 12.0) * k, (12.0 - gy) * k, 0.0])
 
 
-def piece(r, couleur, plein=0.9):
-    """Une piece : un disque et son liseré."""
+def piece(r, couleur, plein=0.9, eclat=None, lum=0.0):
+    """Une piece : un disque et son liseré grave (couleur du fond : un
+    trait du dessin, jamais une couleur de sens). Allumee, un cerne de la
+    couleur de l'eclairage l'entoure ; le disque garde sa couleur."""
     d = Circle(radius=r, stroke_width=0, fill_color=couleur, fill_opacity=plein)
     bord = Circle(radius=r * 0.72, stroke_color=BG, stroke_width=max(2.0, 6 * r),
                   stroke_opacity=0.55, fill_opacity=0)
-    return VGroup(d, bord)
+    bord.lisere = True
+    g = VGroup(d, bord)
+    if eclat is not None and lum > 1e-3:
+        g.add(Circle(radius=r, stroke_color=eclat, stroke_width=max(2.5, 7 * r),
+                     stroke_opacity=lum, fill_opacity=0))
+    return g
 
 
 def personnage(pose, couleur, h):
@@ -265,8 +274,11 @@ class Objet:
 
     def dessiner(self, e):
         """Le dessin de l'etat `e`, en coordonnees locales."""
+        # Eclairage (reglage d'Alexandre du 12/12/2026) : le contour prend la
+        # couleur de l'eclairage, un halo l'entoure ; le remplissage et le
+        # niveau gardent la leur (jamais une recoloration qui les efface).
         col = interpolate_color(ManimColor(e["col"]), ManimColor(e["lumc"]), e["lum"])
-        fond = interpolate_color(ManimColor(e["fond"]), ManimColor(e["lumc"]), e["lum"])
+        fond = ManimColor(e["fond"])
         f = self.forme
         g = VGroup()
         if f == "balance":
@@ -296,11 +308,13 @@ class Objet:
                 u = float(np.clip(n_vis - i, 0.0, 1.0))
                 if u <= 0:
                     continue
-                p = piece(r, col).move_to([0, r + i * r * 0.62, 0])
+                p = piece(r, e["col"], eclat=e["lumc"], lum=e["lum"]).move_to(
+                    [0, r + i * r * 0.62, 0])
                 p.shift(UP * (1 - rate_functions.smooth(u)) * 0.9)
                 g.add(_alpha(p, u))
         elif f == "piece":
-            g.add(piece(self.h / 2, col).move_to([0, self.h / 2, 0]))
+            g.add(piece(self.h / 2, e["col"], eclat=e["lumc"], lum=e["lum"]).move_to(
+                [0, self.h / 2, 0]))
         elif f == "personnage":
             g.add(personnage(self.spec.get("pose", "neutre"), col, self.h))
         else:
@@ -404,10 +418,13 @@ class Objet:
         # `become`, qui aligne les familles et y laisse des points vides).
         self.mob.submobjects = list(self.rendu(e).submobjects)
 
-    def boite(self, e=None):
-        """Boite de l'objet dans l'etat `e` (opacite ignoree), halo exclu."""
+    def boite(self, e=None, halo=False):
+        """Boite de l'objet dans l'etat `e` (opacite ignoree), halo exclu ou,
+        avec `halo`, compris s'il est allume."""
         e = dict(e or self.etat)
-        e["op"], e["lum"] = 1.0, 0.0
+        e["op"] = 1.0
+        if not halo:
+            e["lum"] = 0.0
         if self.forme == "pieces":
             e["pile"] = float(self.n)
         m = self.rendu(e)
@@ -655,9 +672,15 @@ def Scene(seg, cues):
                     _faute(sid, f"{key} : `vers` attend un autre objet")
                 cible = objets[v - 1]
                 cote = -1 if cible.etat["x"] > a0["x"] else 1
-                b["x"] = cible.etat["x"] + cote * (cible.largeur() * cible.etat["s"] / 2
-                                                    + o.largeur() * a0["s"] / 2 + 0.6)
+                # S'arrete a 0,6 de l'objet vise, et a plus de la marge de
+                # 0,15 halos compris (reglage d'Alexandre du 12/12/2026).
                 b["y"] = cible.etat["y"]
+                dx = []
+                for halo, ecart in ((False, 0.6), (True, ECART_HALO)):
+                    bc = cible.boite(cible.etat, halo=halo)
+                    bo = o.boite(dict(a0, y=b["y"]), halo=halo)
+                    dx.append(bc[0] - ecart - bo[1] if cote < 0 else bc[1] + ecart - bo[0])
+                b["x"] = a0["x"] + (min(dx) if cote < 0 else max(dx))
             elif isinstance(v, (list, tuple)) and len(v) == 2:
                 b["x"], b["y"] = float(v[0]), float(v[1])
             else:
@@ -702,13 +725,14 @@ def Scene(seg, cues):
             npg = int(a.get("pages", 3))
             anims += _feuilles(o, a0, npg, rt)
         elif nom == "s_allumer":
+            # Neutre : vert d'eau ; l'ambre n'eclaire qu'un gain declare
+            # (reglage d'Alexandre du 12/12/2026).
             b["lum"] = 1.0
-            b["lumc"] = ManimColor(COULEUR_NATURE[nat if nat != "neutre" else "gain"])
-            if nat == "neutre":
-                nat = "gain"
+            b["lumc"] = ManimColor(COULEUR_NATURE[nat])
             anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(
                 a0, b, rate_functions.smooth(u))))
-            infos["sens"].append((key, nat, [o.rendu(dict(b, op=1.0))]))
+            if nat in ("gain", "perte"):
+                infos["sens"].append((key, nat, [_eclairage(o, b)]))
         if nat in ("gain", "perte") and nom in ("grandir", "retrecir", "se_remplir", "se_vider"):
             infos["sens"].append((key, nat, [o.rendu(dict(b, op=1.0, niv=0.0)
                                                       if nom in ("grandir", "retrecir")
@@ -732,10 +756,13 @@ def Scene(seg, cues):
     # Ancres des objets, enveloppes (toutes les places tenues) et obstacles.
     cues.obstacles = []
     env = {}
+    env_halo = {}
     for o in objets:
         bs = [o.boite(dict(e, op=1.0)) for e in o.etats]
         env[o.k] = (min(b[0] for b in bs), max(b[1] for b in bs),
                     min(b[2] for b in bs), max(b[3] for b in bs))
+        # Pour le contact entre objets : chaque etat tenu, halo compris.
+        env_halo[o.k] = [o.boite(dict(e, op=1.0), halo=True) for e in o.etats]
         x0, x1, y0, y1 = env[o.k]
         # Ce qu'une etiquette ne recouvre pas : chaque partie de l'objet, dans
         # chaque etat tenu (une balance n'est pas sa boite entiere).
@@ -754,6 +781,7 @@ def Scene(seg, cues):
     for x in infos.get("flaques", []):
         cues.obstacles.append(x)
     infos["enveloppes"] = env
+    infos["etats_halo"] = env_halo
 
     if cam:
         z = float(cam.get("zoom", 1.06))
@@ -775,10 +803,45 @@ def Scene(seg, cues):
         rt_cam = max(min(float(cam.get("duree", 3.0)), cues.dur - t_cam), MIN_RT)
         cues.meta["camera"] = {"t": t_cam, "rt": rt_cam, "zoom": z, "centre": (cx, cy)}
     for cle, nat, objs in infos["sens"]:
-        cues.sens.append({"nom": cle, "nature": nat, "objets": objs, "montant": None,
-                          "motif": []})
+        cues.sens.append({"nom": cle, "nature": nat, "objets": [_sans_lisere(x) for x in objs],
+                          "montant": None, "motif": []})
     cues.meta["scene"] = infos
     return VGroup(*[o.mob for o in objets])
+
+
+def _sans_lisere(m):
+    """Le dessin sans ses liserés graves (couleur du fond) : un trait du
+    dessin, pas une couleur de sens (reglage d'Alexandre du 12/12/2026)."""
+    out = VGroup()
+    for sm in m.family_members_with_points():
+        if getattr(sm, "lisere", False):
+            continue
+        if sm.get_fill_opacity() <= 1e-3 and sm.get_stroke_width() > 1e-3 \
+                and ManimColor(sm.get_stroke_color()).to_hex().upper() == ManimColor(BG).to_hex().upper():
+            continue
+        out.add(sm.copy())
+    return out
+
+
+def _eclairage(o, e):
+    """Ce qui eclaire un objet allume : son halo et ce qui a pris la couleur
+    de l'eclairage (contour, cerne des pieces). Le remplissage et le niveau
+    gardent leur couleur et ne sont pas juges comme sens."""
+    c = ManimColor(e["lumc"]).to_hex().upper()
+    out = VGroup()
+    for sm in o.rendu(dict(e, op=1.0)).family_members_with_points():
+        trait = sm.get_stroke_width() > 1e-3 and sm.get_stroke_opacity() > 1e-3 and \
+            ManimColor(sm.get_stroke_color()).to_hex().upper() == c
+        plein = sm.get_fill_opacity() > 1e-3 and \
+            ManimColor(sm.get_fill_color()).to_hex().upper() == c
+        if trait or plein:
+            out.add(sm.copy())
+    return out
+
+
+def _ecart_couleurs(a, b):
+    """Distance entre deux couleurs (RGB de 0 a 1)."""
+    return float(np.linalg.norm(np.array(ManimColor(a).to_rgb()) - np.array(ManimColor(b).to_rgb())))
 
 
 def _seul_fond(o, e):
@@ -943,6 +1006,26 @@ def fautes_scene(seg, cues):
             if (max(A[0], B[0]) - min(A[1], B[1]) < m and max(A[2], B[2]) - min(A[3], B[3]) < m):
                 fautes.append(f"objet_{a} et objet_{b} se touchent ou s'approchent a moins de "
                               f"{m:.2f}".replace(".", ","))
+                continue
+            # Halos compris (reglage d'Alexandre du 12/12/2026) : chaque etat
+            # tenu de l'un contre chaque etat tenu de l'autre.
+            eh = infos.get("etats_halo", {})
+            if any(max(A[0], B[0]) - min(A[1], B[1]) < m and max(A[2], B[2]) - min(A[3], B[3]) < m
+                   for A in eh.get(a, []) for B in eh.get(b, [])):
+                fautes.append(f"objet_{a} et objet_{b} : leurs halos se touchent ou "
+                              f"s'approchent a moins de {m:.2f}".replace(".", ","))
+    # Un objet allume garde un niveau lisible (reglage du 12/12/2026) : son
+    # remplissage ne prend pas la couleur de l'eclairage ni celle du fond.
+    for o in infos.get("objets", []):
+        for e in o.etats:
+            if e.get("lum", 0) > 1e-3 and e.get("niv", 0) > 1e-3 and o.forme not in (
+                    "pieces", "piece", "balance", "personnage"):
+                if min(_ecart_couleurs(e["fond"], e["lumc"]),
+                       _ecart_couleurs(e["fond"], BG)) < NIVEAU_LISIBLE:
+                    fautes.append(f"objet_{o.k} allume : son niveau ({e['niv']:g}) n'est plus "
+                                  f"lisible, remplissage trop proche de l'eclairage ou du fond "
+                                  f"- un autre `remplissage`")
+                    break
     cam = cues.meta.get("camera")
     if cam:
         # Decision du 11/12/2026 : la camera agit sur les objets et leur

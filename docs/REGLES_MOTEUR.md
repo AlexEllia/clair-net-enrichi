@@ -889,6 +889,27 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   Essai figé **pas encore vu à l'écran** après les réglages :
   `essai_frise_crise` (sans titre ; avec « Crise de 2008 », cinq mots à
   l'arrivée de « La chute » : refusé, vérifié).
+- **Scene, éclairage et contact** (12/12/2026, après les pilotes S10 et S14
+  de l'EP003 ; décision d'Alexandre ; `video/famille_scene.py`) :
+  - **Liseré** : le liseré gravé d'une pièce (couleur du fond) est marqué
+    `lisere` et retiré de tout ce que juge le code de sens (`_sans_lisere`).
+    Avant, une pile de pièces allumée était toujours refusée (« gain
+    dessiné en #0F1319 »).
+  - **`s_allumer`** : `"neutre"` s'éclaire en vert d'eau ; l'ambre est
+    réservé à un `"gain"` déclaré (le moteur changeait un neutre en gain,
+    et le catalogue disait « ambre par défaut »). L'éclairage est un halo
+    et le contour (le cerne pour des pièces), jamais une recoloration : le
+    remplissage et le niveau gardent leur couleur. Le sens ne juge que ce
+    qui éclaire (`_eclairage`). `make check` refuse un objet allumé dont le
+    niveau n'est plus lisible (remplissage à moins de 0,30 de la couleur de
+    l'éclairage ou du fond, RGB).
+  - **Contact** : entre objets, chaque état tenu est comparé halo compris.
+    `glisser_vers` vers un objet s'arrête à 0,6 de lui et à 0,20 halos
+    compris (au-delà de la marge de 0,15).
+  - S14 (plan a) reste refusé après correction, à bon droit : la pile
+    s'arrête à 0,20 du halo de l'immeuble, puis `action_6` (`grandir`
+    1,15) élargit ce halo de 0,22 et le fait toucher la pile. À reprendre
+    dans le script.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

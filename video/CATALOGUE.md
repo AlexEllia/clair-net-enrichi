@@ -2149,10 +2149,10 @@ overlay.
 | `se_vider` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0) | Le niveau descend. |
 | `grandir`, `retrecir` | ponctuelle (0,9 s) | tout objet | `facteur` (1,25 ; 0,75) | L'objet change de taille, posé sur sa base. |
 | `fondre` | ponctuelle (2,4 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. |
-| `glisser_vers` | ponctuelle (1,2 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. |
+| `glisser_vers` | ponctuelle (1,2 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. Vers un objet, il s'arrête à 0,6 de lui et **à plus de 0,15 halos compris** ; une action écrite après (l'un grandit) peut encore les rapprocher : `make check` le refuse. |
 | `s_ecouler` | continue (6 s au plus) | `hourglass` | `jusqu_a` : part du sable passée en bas, de 0 à 1 | Le sable coule, avec son filet, jusqu'à `jusqu_a`. Sur trois phrases : trois actions, 0,33, 0,7, 1. |
 | `s_effeuiller` | continue (6 s au plus) | `calendar` | `pages` (3) | Les feuilles se détachent une à une et s'envolent. |
-| `s_allumer` | ponctuelle (0,8 s) | tout objet | — | L'objet prend la couleur de sa nature (ambre par défaut) et un halo doux. |
+| `s_allumer` | ponctuelle (0,8 s) | tout objet | — | Un halo doux, et le contour (le cerne, pour des pièces) dans la couleur de sa `nature` : **vert d'eau** pour `"neutre"` (défaut), **ambre seulement pour un `"gain"` déclaré**, `NEG` pour une perte. **Le remplissage et le niveau gardent leur couleur** : l'éclairage ne recolore pas l'objet. `make check` refuse un objet allumé dont le niveau n'est plus lisible (remplissage trop proche de la couleur de l'éclairage ou du fond). |
 | `pencher` | — | `balance` | — | **Indisponible** (voir plus bas). |
 
 Une action continue remplit son intervalle jusqu'à la révélation suivante,
@@ -2163,7 +2163,11 @@ Une action continue remplit son intervalle jusqu'à la révélation suivante,
 **Quelle `nature`** (R10). `NEG` dit une perte : un objet tracé ou rempli en
 `NEG` sans action de perte sur lui est refusé, et `fondre` est toujours une
 perte. Une action de gain (un objet qui grandit, qui s'allume parce qu'il
-l'emporte) se dessine en ambre. Pas de manque à gagner dans une scène : c'est
+l'emporte) se dessine en ambre — seulement si elle déclare `"nature":
+"gain"` ; une action neutre reste neutre (un objet allumé sans nature
+s'éclaire en vert d'eau). Le liseré gravé d'une pièce est un trait du
+dessin, de la couleur du fond : il n'entre pas dans ce que juge le code de
+sens. Pas de manque à gagner dans une scène : c'est
 un écart entre deux options, il se montre par une `Comparaison`, des `Bars`,
 une `Grille`.
 
@@ -2187,6 +2191,8 @@ la place de l'étiquette. Pas d'encart `centre`, pas de légende, pas de bulle.
 **Ce que vérifie `make check`** : 1 à 3 objets ; chaque objet dans l'image
 et à 0,15 au moins du bord et des autres objets, dans **tous** les états
 qu'il prend (une tirelire qui grandit compte à sa plus grande taille) ;
+entre deux objets, **halos compris** (un objet allumé compte avec son
+halo) ; un objet allumé garde un niveau lisible ;
 l'étiquette ne recouvre aucune partie d'un objet, ni rien de ce qui bouge
 pendant qu'elle est là ; avec la caméra, au zoom atteint, objets et
 étiquette restent dans l'image et à 0,15 du titre et de la source ; le code
