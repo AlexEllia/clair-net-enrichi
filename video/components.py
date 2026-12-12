@@ -5050,3 +5050,8 @@ COMPONENTS["Image"] = _Image
 # validee a l'ecran le 12/12/2026, au catalogue.
 from famille_compteur import Compteur as _Compteur  # noqa: E402
 COMPONENTS["Compteur"] = _Compteur
+
+# Frise : une ligne du temps qui se trace, des evenements sur leurs mots
+# (video/famille_frise.py), validee a l'ecran le 12/12/2026, au catalogue.
+from famille_frise import Frise as _Frise  # noqa: E402
+COMPONENTS["Frise"] = _Frise

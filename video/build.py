@@ -810,7 +810,8 @@ def fautes_budget_texte(seg, cues, objets, dur):
     Scene et Image) : les valeurs que le moteur ecrit, les titres d'axes, les
     legendes, les noms des elements du graphique (options, noeuds, liens,
     colonnes) ; la source (`bas`, `source_g`) ne compte nulle part. Comptent
-    donc : le titre, les encarts et l'etiquette (Compteur) d'un graphique ;
+    donc : le titre, les encarts et l'etiquette (Compteur) d'un graphique,
+    les libelles d'une Frise ;
     tout texte d'une typographie, d'un fond anime, d'un b-roll, d'une Scene,
     d'une Image.
     Juge au calendrier : un texte compte de son arrivee a la fin de sa sortie
@@ -824,7 +825,9 @@ def fautes_budget_texte(seg, cues, objets, dur):
     def compte(ancre):
         if re.fullmatch(r"bas|source_\d+", ancre):
             return False
-        return not graphe or ancre in ("titre_haut", "centre", "etiquette")
+        # Les libelles d'une Frise comptent (reglage d'Alexandre, 12/12/2026).
+        return (not graphe or ancre in ("titre_haut", "centre", "etiquette")
+                or (comp == "Frise" and re.fullmatch(r"libelle_\d+", ancre) is not None))
 
     fins = {}
     for t, anims, rt in cues.items:
@@ -1375,12 +1378,17 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     if (seg.get("manim_brief") or {}).get("composant") == "Image":
         from famille_image import fautes_image
         fautes += fautes_image(seg, cues)
-    # Compteur (pilote du 12/12/2026) : ancres admises, une etiquette, montant
+    # Compteur (12/12/2026) : ancres admises, une etiquette, montant
     # et annee dans l'image quelle que soit la valeur (famille_compteur).
     compteur_ = (seg.get("manim_brief") or {}).get("composant") == "Compteur"
     if compteur_:
         from famille_compteur import fautes_compteur
         fautes += fautes_compteur(seg, cues)
+    # Frise (12/12/2026) : ancres admises, trois mots par libelle,
+    # dates et libelles dans l'image et ecartes (famille_frise.fautes_frise).
+    if (seg.get("manim_brief") or {}).get("composant") == "Frise":
+        from famille_frise import fautes_frise
+        fautes += fautes_frise(seg, cues)
     # Titre d'un plan manim : obligatoire, pose dans la premiere seconde. Une
     # Scene n'en a pas besoin : son titre compterait dans ses trois mots.
     # (voir aussi Image ci-dessous)
@@ -1388,7 +1396,11 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     # date, facultative, en tient lieu.
     image_ = (seg.get("manim_brief") or {}).get("composant") == "Image"
     # Un Compteur non plus : son etiquette tient lieu de titre (R11).
-    if seg.get("type_visuel") == "manim" and not scene_ and not image_ and not compteur_:
+    # Une Frise non plus (reglage d'Alexandre du 12/12/2026) : ses libelles
+    # tiennent le budget de trois mots.
+    frise_ = (seg.get("manim_brief") or {}).get("composant") == "Frise"
+    if seg.get("type_visuel") == "manim" and not scene_ and not image_ and not compteur_ \
+            and not frise_:
         t_titre = [t for m, t, a in objets if getattr(m, "role", None) == "libelle"
                    and str(getattr(m, "nom", "")).startswith("titre_haut ")]
         if not t_titre:

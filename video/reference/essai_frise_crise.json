@@ -1,0 +1,137 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "12/12/2026",
+   "motif": "Famille Frise validee a l'ecran le 12/12/2026 ; apres ses deux reglages (titre facultatif, libelles dans le budget, un seul a la fois), pas encore vue a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 6.0,
+   "images": 180,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "1fcd62a8dcde1fe50ce9955b1b8f330e"
+   },
+   "segment": {
+    "id": "essai_frise_crise",
+    "role": "essai",
+    "vo_fr": "Deux mille sept, deux mille huit, deux mille neuf : la chute, puis le rebond.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Frise",
+     "evenements": [
+      {
+       "temps": 2007,
+       "nature": "neutre"
+      },
+      {
+       "temps": 2008,
+       "etiquette": "La chute",
+       "nature": "perte"
+      },
+      {
+       "temps": 2009,
+       "etiquette": "Le rebond",
+       "nature": "gain"
+      }
+     ],
+     "revelations": [
+      {
+       "element": "axe",
+       "t_rel_s": 0.2
+      },
+      {
+       "element": "evt_1",
+       "t_rel_s": 0.5
+      },
+      {
+       "element": "evt_2",
+       "t_rel_s": 1.5
+      },
+      {
+       "element": "evt_3",
+       "t_rel_s": 2.5
+      },
+      {
+       "element": "libelle_2",
+       "t_rel_s": 3.7
+      },
+      {
+       "element": "libelle_3",
+       "t_rel_s": 4.6
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Source : MSCI World, cours annuels 2007-2009"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.2,
+     0.3,
+     "Create"
+    ],
+    [
+     0.5,
+     0.5,
+     "FadeIn+FadeIn"
+    ],
+    [
+     0.5,
+     1.0,
+     "Create"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.5,
+     0.5,
+     "FadeIn+FadeIn"
+    ],
+    [
+     1.5,
+     1.0,
+     "Create"
+    ],
+    [
+     2.5,
+     0.5,
+     "FadeIn+FadeIn"
+    ],
+    [
+     2.5,
+     0.8,
+     "Create"
+    ],
+    [
+     3.7,
+     0.5,
+     "FadeIn+FadeIn"
+    ],
+    [
+     4.2,
+     0.4,
+     "Efface"
+    ],
+    [
+     4.6,
+     0.5,
+     "FadeIn+FadeIn"
+    ]
+   ]
+  }
+ ]
+}

@@ -33,7 +33,8 @@ une révélation qui nomme cette valeur (`series_k_point_j` pour une courbe,
 `bar_g` pour une barre, `band_g` pour une bande, `value_g` pour une jauge,
 `link_k` pour un montant de flux, `depart`, `marche_k` et `arrivee` pour une
 `Cascade`, `groupe_k` pour une `Grille`, `points` pour une `Distribution`, `capital`, `perte_k`, `cumul` et `reste`
-pour une `Erosion`, `action_k` pour une `Scene`, `depart` et `etape_k` pour un `Compteur`), calée sur le mot qui l'énonce (section 2).
+pour une `Erosion`, `action_k` pour une `Scene`, `depart` et `etape_k` pour un `Compteur`, `axe`, `evt_k` et `libelle_k`
+pour une `Frise`), calée sur le mot qui l'énonce (section 2).
 Sinon le visuel n'illustre rien.
 
 **R5 — Première donnée tôt.** La première révélation de donnée tombe dans
@@ -160,7 +161,7 @@ Familles et nature : `Flux` (`nature` d'un lien : gain, perte ou neutre), `Bars`
 `Comparaison` à ligne de référence (`reference` : manque à gagner ou perte),
 `Comparaison` (`natures`), `Grille` (`nature` d'un groupe), `Distribution`
 (`sous_seuil`), `Cascade` (`nature` d'une marche), `Compteur` (`nature`
-d'une étape). `Erosion` est réservée aux
+d'une étape), `Frise` (`nature` d'un événement). `Erosion` est réservée aux
 pertes réelles : un manque à gagner n'y entre pas. N'écris ni la couleur ni le
 signe d'un gain ou d'une perte : la nature les impose.
 
@@ -201,7 +202,7 @@ dans toutes les familles et en typographie (`typo_cinetique`).
   (`option_k`, `noeud_k`, `lien_k`, colonnes, groupes, pertes) — et la source
   (`bas`, `source_g`), nulle part.
 - **Comptent** : le `titre_haut` et les encarts `centre` d'un graphique,
-  l'étiquette d'un `Compteur` ;
+  l'étiquette d'un `Compteur`, les libellés d'une `Frise` ;
   tout texte d'une typographie, d'un fond animé, d'un b-roll, d'une `Scene`,
   d'une `Image`.
 - **Les textes se cumulent tant qu'ils sont à l'écran** : dans un plan
@@ -2469,6 +2470,89 @@ jusqu'à « 7 543 € » et « 20 ans » sur son mot ; l'étiquette reste dessou
 Sans `modele` (des cours observés, par exemple), la date s'effacerait pendant
 le roulement et reviendrait à l'arrivée.
 
+#### `Frise` — des dates sur une ligne du temps
+
+**Une ligne du temps** qui se trace de gauche à droite, et **2 à 5
+événements** qui y apparaissent chacun sur son mot : un point, sa date
+dessous, un libellé dessus. Pour situer des moments les uns par rapport aux
+autres (une crise, une loi, un rebond). Quand ce qui compte est une valeur
+dans le temps, c'est `LineChart` ou `Compteur`.
+
+Les dates sont placées **à leur distance réelle** sur la ligne, qui avance
+avec la voix : elle **atteint chaque date sur son mot** et finit son tracé
+0,8 s après la dernière. Le libellé prend **la couleur de sa nature**
+(`NEG` pour une perte, ambre pour un gain, blanc si neutre) et le point
+vire à la même couleur. **Un seul libellé à la fois** : quand un événement
+ou un libellé suivant arrive, le précédent s'est effacé (fondu de 0,4 s qui
+finit à cette arrivée) et ne laisse que son point coloré.
+
+**Paramètres** :
+
+| Paramètre | Obligatoire | Valeurs admises | Effet |
+|---|---|---|---|
+| `evenements` | **oui** | `[{"temps": 2008, "etiquette": "La chute", "nature": n}]`, 2 à 5 | Dans l'ordre du temps (sourcés, R3). `etiquette` : **trois mots au plus**, facultative (une date seule). `nature` : `"perte"`, `"gain"`, `"neutre"` (défaut). Pas de manque à gagner (c'est un écart : `Comparaison`). |
+| `bornes` | non | `[debut, fin]` | Les dates aux deux bouts de la ligne. Sans elles, le premier et le dernier événement sont à 2,2 du bord. |
+
+**Éléments adressables dans `revelations`** :
+
+| Élément | Type | Remarque |
+|---|---|---|
+| `axe` | tracé | La ligne part du bord gauche ; elle atteint chaque date sur son mot. Première donnée (R5). |
+| `evt_k` | surgissement (0,5 s) | Le point et la date. |
+| `libelle_k` | surgissement (0,5 s) | Facultatif : le libellé et la couleur arrivent sur leur propre mot ; sans lui, 0,5 s après `evt_k`. |
+
+**Le texte.** Deux ancres, aucune autre (pas d'encart) : `titre_haut`
+(**facultatif**) et `bas` (la source). **Les libellés comptent dans les
+trois mots** (R11) : un titre de trois mots ne laisse aucune place à un
+libellé, et le plus souvent la frise n'a pas de titre. `make check` refuse
+une autre ancre, un libellé de plus de trois mots, une date ou un libellé
+hors de l'image, deux dates ou deux libellés voisins à moins de 0,15 (des
+dates trop proches à l'échelle de la ligne).
+
+**Ce que vérifie `make check`** : R6 (chaque morceau de ligne, chaque
+événement compte), le code de sens (point et libellé de chaque événement non
+neutre), R11 (libellés compris), les ancres, la place.
+
+Validée à l'écran le 12/12/2026 sur le plan d'essai
+`video/outils/essais/frise_crise.json`, puis réglée (titre facultatif,
+libellés dans le budget, un seul libellé à la fois) ; figée **pas encore vue
+à l'écran** après réglage.
+
+**Exemple exemplaire** — une crise et son rebond. **C'est celui-ci qu'il
+faut imiter.** Les dates d'abord, sur leurs mots, puis chaque libellé sur
+le sien. Les `t_rel_s` sont des estimations que le recalage remplacera.
+
+```json
+{
+  "vo_fr": "Deux mille sept, deux mille huit, deux mille neuf : la chute, puis le rebond.",
+  "type_visuel": "manim",
+  "manim_brief": {
+    "composant": "Frise",
+    "evenements": [
+      {"temps": 2007, "nature": "neutre"},
+      {"temps": 2008, "etiquette": "La chute", "nature": "perte"},
+      {"temps": 2009, "etiquette": "Le rebond", "nature": "gain"}
+    ],
+    "revelations": [
+      {"element": "axe", "t_rel_s": 0.2},
+      {"element": "evt_1", "t_rel_s": 0.5, "declencheur": "Deux mille sept"},
+      {"element": "evt_2", "t_rel_s": 1.5, "declencheur": "deux mille huit"},
+      {"element": "evt_3", "t_rel_s": 2.5, "declencheur": "deux mille neuf"},
+      {"element": "libelle_2", "t_rel_s": 3.7, "declencheur": "la chute"},
+      {"element": "libelle_3", "t_rel_s": 4.6, "declencheur": "le rebond"}
+    ]
+  },
+  "overlay_texte": [
+    {"ancre": "bas", "t_rel_s": 0.6, "texte_fr": "Source : MSCI World, cours annuels 2007-2009"}
+  ]
+}
+```
+
+Ce que ça donne : la ligne avance et pose 2007, 2008, 2009 sur leurs mots ;
+« La chute » s'écrit en `NEG` au-dessus de 2008, dont le point rougit ;
+elle s'efface pour laisser venir « Le rebond », en ambre, au-dessus de 2009.
+Le point de 2008 reste rouge.
+
 ### Pas encore disponible — ne pas utiliser
 
 Tant qu'une famille ne figure pas dans la section *Disponibles*, un segment
@@ -2651,3 +2735,6 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
     étiquette de trois mots au plus ; un défilement par année seulement avec
     un `modele` qui retrouve chaque valeur sourcée et figure dans
     `recherche.md`.
+19. Une `Frise` : 2 à 5 événements dans l'ordre du temps, des libellés de
+    trois mots au plus, comptés avec le titre (le plus souvent : pas de
+    titre), un seul libellé à l'écran à la fois.

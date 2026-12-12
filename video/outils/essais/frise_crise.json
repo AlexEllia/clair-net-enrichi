@@ -1,0 +1,29 @@
+{
+ "_role": "Plan d'essai, hors episode : famille Frise (validee le 12/12/2026). 2007, 2008, 2009 : la chute puis le rebond. Les dates apparaissent sur leurs mots, les libelles et leurs couleurs sur les leurs ; un libelle s'efface quand le suivant arrive. Sans titre : un titre et un libelle depasseraient trois mots. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 6.0,
+ "segment": {
+  "id": "essai_frise_crise",
+  "role": "essai",
+  "vo_fr": "Deux mille sept, deux mille huit, deux mille neuf : la chute, puis le rebond.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Frise",
+   "evenements": [
+    {"temps": 2007, "nature": "neutre"},
+    {"temps": 2008, "etiquette": "La chute", "nature": "perte"},
+    {"temps": 2009, "etiquette": "Le rebond", "nature": "gain"}
+   ],
+   "revelations": [
+    {"element": "axe", "t_rel_s": 0.2},
+    {"element": "evt_1", "t_rel_s": 0.5},
+    {"element": "evt_2", "t_rel_s": 1.5},
+    {"element": "evt_3", "t_rel_s": 2.5},
+    {"element": "libelle_2", "t_rel_s": 3.7},
+    {"element": "libelle_3", "t_rel_s": 4.6}
+   ]
+  },
+  "overlay_texte": [
+   {"ancre": "bas", "t_rel_s": 0.6, "texte_fr": "Source : MSCI World, cours annuels 2007-2009"}
+  ]
+ }
+}

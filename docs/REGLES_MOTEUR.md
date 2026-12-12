@@ -870,6 +870,25 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   Essai figé **pas encore vu à l'écran** après les deux ajustements :
   `essai_compteur_frais` (10 000 € → 7 543 € en 20 ans à 1,4 % de frais,
   modèle composé).
+- **Frise** (12/12/2026, étape 5 ; validée à l'écran le jour même avec deux
+  réglages ; au catalogue ; `video/famille_frise.py`) : une ligne du temps
+  et 2 à 5 événements (point et date sur `evt_k`, libellé de trois mots au
+  plus et couleur de nature sur `libelle_k`, ou 0,5 s après). Les dates
+  sont à leur distance réelle ; la ligne avance par morceaux et atteint
+  chaque date sur son mot (une première version la traçait d'un coup en
+  0,3 s, sa durée plafonnée par la date suivante). Ancres `titre_haut` et
+  `bas` seulement.
+  - **Réglages d'Alexandre** : titre facultatif ; les libellés comptent
+    dans le budget R11 (`fautes_budget_texte` : ancre `libelle_k` d'une
+    Frise) ; un seul libellé à la fois — le précédent s'efface en 0,4 s,
+    fondu qui *finit* à l'arrivée de l'événement ou du libellé suivant (un
+    fondu qui y commencerait chevaucherait le suivant de 0,4 s, et le
+    budget le compterait), et laisse son point coloré.
+  - Contrôles : ancres, trois mots par libellé, dates et libellés dans
+    l'image et écartés de 0,15 entre voisins, R6, sens, R11.
+  Essai figé **pas encore vu à l'écran** après les réglages :
+  `essai_frise_crise` (sans titre ; avec « Crise de 2008 », cinq mots à
+  l'arrivée de « La chute » : refusé, vérifié).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne
