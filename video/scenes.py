@@ -873,8 +873,16 @@ class SegmentScene(Scene):
             # montre rien de nouveau) - voir famille_scene.Camera. Le titre et
             # la source restent fixes a l'ecran (11/12/2026).
             from famille_scene import Camera, _fixe
+            from famille_image import Porte
             fixes = [x.mobject for _, anims, _ in cues.items for x in anims
                      if _fixe(getattr(x, "mobject", None))]
+            # Ce qui est pose des 0 s sans etre anime (objet `present`, textes
+            # d'un plan `suite`, 12/12/2026) : Cairo le figerait dans l'image
+            # de fond, hors de portee de la camera. Une voie le tient parmi
+            # les objets redessines ; le titre et la source restent fixes.
+            fixes += [m for m in cues.static if _fixe(m)]
+            for m in cues.static:
+                lanes.append(Porte(m, run_time=cues.dur))
             a = Camera(self, cam["zoom"], cam["centre"], fixes)
             a.run_time = max(min(cam["rt"], cues.dur - cam["t"]), 0.05)
             lanes.append(Succession(Wait(cam["t"]), a) if cam["t"] > 1e-3 else a)
