@@ -2430,6 +2430,12 @@ compte trois.
 lu dans le `credits.md`, en petit en pied à droite (« Anonyme, Library of
 Congress, domaine public »). Ne l'écris pas dans `overlay_texte`.
 
+**Le crédit et la légende entrent avec l'image**, jamais avec le fondu du
+plan : le crédit arrive en fondu en même temps que l'image (révélation
+`image`, 0,8 s), la légende `lieu` jamais avant elle (écrite plus tôt, elle
+attend l'image). `make check` refuse un crédit ou une légende affiché sans
+son image.
+
 **Les bandeaux.** En pied, un bandeau du fond de la charte à 80 %, sur
 toute la largeur, bords francs, monte 0,20 unité au-dessus de la ligne
 légende / crédit, avec la source dessous. Quand il y a un titre, un

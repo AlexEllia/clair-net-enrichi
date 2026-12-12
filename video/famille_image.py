@@ -22,7 +22,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from manim import LEFT, Animation, ImageMobject, VectorizedPoint, config, rate_functions
+from manim import LEFT, Animation, FadeIn, ImageMobject, VectorizedPoint, config, rate_functions
 
 from style import BG, INK, INK_SOFT, FW, FH, txt
 
@@ -366,7 +366,11 @@ def Image(seg, cues):
     credit.move_to([FW / 2 - 0.35 - credit.width / 2, y + credit.height / 2, 0])
     credit.role, credit.nom = "libelle", f"credit {texte}"
     credit.set_z_index(60)
-    cues.add(credit)
+    # Le credit et la legende entrent avec l'image, pas avec le fondu du plan
+    # (decision d'Alexandre du 12/12/2026, vu sur EP003 S20b : credit seul
+    # sur fond noir pendant une seconde).
+    cues.at(t_img, FadeIn(credit), rt=min(ENTREE_RT, max(cues.dur - t_img, MIN_RT)))
+    cues.meta.setdefault("pas_avant", {})["lieu"] = t_img
     # Legende de lieu et de date : en petit, en pied a gauche, sur la ligne du
     # credit.
     cues.point("lieu", (-FW / 2 + 0.35, float(credit.get_center()[1])))
@@ -439,6 +443,20 @@ def fautes_image(seg, cues):
     if not info:
         return fautes
     plan = info["plan"]
+    # Credit et legende : jamais affiches sans leur image (12/12/2026).
+    for t, anims, rt in cues.items:
+        for a in anims:
+            nom = str(getattr(getattr(a, "mobject", None), "nom", ""))
+            quoi = "credit affiche" if nom.startswith("credit ") else \
+                "legende affichee" if nom.startswith("lieu ") else None
+            if quoi and t < info["t"] - 1e-6:
+                fautes.append(f"{quoi} a {t:.2f} s, avant son image ({info['t']:.2f} s)"
+                              .replace(".", ","))
+    for m in cues.static:
+        nom = str(getattr(m, "nom", ""))
+        if nom.startswith(("credit ", "lieu ")) and info["t"] > 1e-6:
+            fautes.append(f"{'credit pose' if nom.startswith('credit ') else 'legende posee'} des "
+                          f"0 s, avant son image ({info['t']:.2f} s)".replace(".", ","))
     from famille_scene import mots
     n_mots = 0
     for ov in seg.get("overlay_texte") or []:

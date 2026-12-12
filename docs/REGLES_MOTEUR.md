@@ -921,6 +921,17 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
   de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
   restent en typographie dans le script actuel.
+- **Image : crédit et légende avec l'image** (12/12/2026, décision
+  d'Alexandre ; `famille_image.Image`, `scenes.add_overlays`) : le crédit
+  n'est plus posé dès 0 s, il entre en fondu avec l'image (sur la
+  révélation `image`, `ENTREE_RT`) ; la légende `lieu` n'entre jamais avant
+  l'image (`cues.meta["pas_avant"]`). `fautes_image` refuse un crédit ou une
+  légende affiché avant son image. *Pourquoi* : sur EP003 S20b, le crédit
+  restait seul sur fond noir pendant une seconde, de l'entrée du plan b à
+  l'arrivée de l'image. Effet sur `essai_image_bourse` : le crédit arrive
+  en fondu avec l'image (0 à 0,8 s) au lieu d'être là dès la première image
+  - une ligne de plus au calendrier, images différentes dans la première
+  seconde.
 - **Plan b : élément pendant le fondu d'entrée** (12/12/2026, décision
   d'Alexandre ; `briefs.sous_plans`, `build.collisions`) : une révélation du
   plan b dont le mot tombe entre le début du fondu et sa fin (0,4 s) est

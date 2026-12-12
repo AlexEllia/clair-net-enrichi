@@ -556,6 +556,9 @@ def _add_overlays(seg, cues, visual):
             at = o["t_rel_s"]
             if not o.get("declencheur") and anchor in cues.anchor_times:
                 at = cues.anchor_times[anchor]
+            # Jamais avant ce qu'il legende (Image : la legende `lieu` entre
+            # avec l'image, 12/12/2026).
+            at = max(at, cues.meta.get("pas_avant", {}).get(anchor, 0.0))
             cues.at(cues.late(at, 0.8), fade_up(t, MONTEE_LIBELLE), rt=0.5)
             out.add(t)
 
