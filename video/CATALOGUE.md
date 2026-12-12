@@ -2198,6 +2198,133 @@ trois pièces sautent de la fente, retombent à côté, virent au `NEG` et
 fondent en flaques, le niveau baisse, et « Frais » s'écrit sous les flaques.
 Plus longue attente : 1,4 s, à la fin.
 
+#### `Image` — une photo fixe en Ken Burns
+
+Une **image d'archive ou d'illustration**, quand la voix parle d'un lieu,
+d'une époque, d'une scène réelle, sans chiffre à montrer. Dès que la voix
+énonce un nombre, c'est une famille chiffrée qu'il faut prendre. Pour une
+idée sans chiffre qu'on peut dessiner, c'est `Scene`.
+
+L'image couvre tout l'écran et se déplace **lentement**, d'un cadrage de
+départ à un cadrage d'arrivée (zoom et centre), du début à la fin du plan.
+Pour désigner une zone, le reste de l'image **s'assombrit doucement**, sans
+bulle ni flèche. Le crédit s'écrit en petit en pied d'image.
+
+**L'image et sa licence.** Le fichier est dans `images/` (épisodes) ou
+`video/outils/essais/images/` (plans d'essai du moteur), avec sa ligne dans
+le `credits.md` **du même dossier** :
+
+| Fichier | Titre | Auteur | Source | Licence | (liens…) |
+|---|---|---|---|---|---|
+| `nom.jpg` | titre d'origine | auteur, ou « anonyme » | institution ou site | domaine public | lien de la notice |
+
+Licences admises : **domaine public**, **CC0**, **fourni par
+l'utilisateur**. Une image absente du `credits.md`, sans auteur, source ou
+licence, ou sous une autre licence (CC BY, CC BY-SA…) **arrête le build**.
+Les colonnes de liens sont libres (Library of Congress, Wikimedia Commons…).
+
+**Pas de `donnees`** : tout est dans les paramètres.
+
+**Paramètres** :
+
+| Paramètre | Obligatoire | Valeurs admises | Effet |
+|---|---|---|---|
+| `image` | **oui** | nom d'un fichier | L'image, cherchée dans `images/` puis `video/outils/essais/images/`. |
+| `ken_burns` | **oui** | `{"depart": {"zoom": z, "centre": [u, v]}, "arrivee": {…}}` | Les deux cadrages. `centre` : le point de l'image mis au centre de l'écran, en part de la largeur et de la hauteur du fichier, depuis le coin haut gauche (`[0.5, 0.5]` : le milieu). `zoom` : de **1** (la partie utile couvre juste l'écran) à **1,35**. Le mouvement suit une courbe douce de l'entrée de l'image à la fin du plan. |
+| `cadre_utile` | non | `[u0, v0, u1, v1]` | La part du fichier qui est la photo, sans les marges d'un tirage ou d'un scan (tout le fichier par défaut). Le cadrage n'en sort jamais. |
+| `zones` | non | `[{"rect": [u0, v0, u1, v1]}]` | Les zones à désigner, dans l'ordre, mesurées sur le fichier entier. Sur `zone_k`, le reste de l'image s'assombrit (58 %, bord doux) en 0,9 s ; la zone suivante prend la place de la précédente en glissant. |
+
+**Le mouvement est lent.** Le zoom change de 0,04 par seconde au plus, le
+centre se déplace de 0,45 unité d'écran par seconde au plus, et le
+cadrage ne montre jamais un bord vide (hors de `cadre_utile`) : `make check`
+refuse sinon. Départ et arrivée identiques : refusé, l'image doit bouger.
+
+**R6 pour une image** (décision du 11/12/2026). Le mouvement lent fait
+vivre l'écran, mais **pas plus de 8 s sans zone nouvelle** : de l'entrée de
+l'image à la première zone, entre deux zones, et de la dernière zone à la
+fin de la voix. Au-delà, `make check` refuse : désigne une zone de plus, ou
+coupe le plan.
+
+**Éléments adressables dans `revelations`** :
+
+| Élément | Type | Remarque |
+|---|---|---|
+| `image` | entrée (0,8 s) | L'image arrive en fondu depuis le fond de la charte. 0 par défaut. |
+| `zone_k` | assombrissement (0,9 s) | La k-ième zone de `zones`, sur le mot qui la nomme. Elle reste désignée jusqu'à la suivante. Une zone qui sort de l'écran à son heure, ou qui en couvre plus de 60 %, est refusée. |
+
+**Le texte.** Trois ancres, aucune autre (pas de bulle, pas d'étiquette sur
+une zone) :
+
+- `lieu` : une **légende facultative de lieu et de date** (« New York,
+  1920 »), en petit, en pied à gauche, sur la ligne du crédit ;
+- `titre_haut` : un titre, **facultatif** (décision du 11/12/2026, comme
+  pour `Scene`) ;
+- `bas` : la source, écrite en `INK_SOFT` sur une image (`MUTED` n'y
+  atteint pas le contraste demandé).
+
+**Trois mots au plus à l'écran, légende et titre compris**, source et
+crédit non compris ; `make check` refuse au-delà. « New York, 1920 » en
+compte trois.
+
+**Le crédit est obligatoire et automatique** : « Auteur, Source, licence »,
+lu dans le `credits.md`, en petit en pied à droite (« Anonyme, Library of
+Congress, domaine public »). Ne l'écris pas dans `overlay_texte`.
+
+**Les bandeaux.** En pied, un bandeau du fond de la charte à 80 %, sur
+toute la largeur, bords francs, monte 0,20 unité au-dessus de la ligne
+légende / crédit, avec la source dessous. Quand il y a un titre, un
+bandeau identique descend en tête jusqu'à 0,20 unité sous le titre. Sans
+titre, pas de bandeau en tête : l'image respire.
+
+**Contrôle de contraste, au rendu** (décision du 11/12/2026). Une fois le
+plan rendu, chaque texte (titre, légende, source, crédit) est comparé,
+**image par image**, de l'instant où il est posé à la fin du plan, aux
+pixels réels qui l'entourent (de 0,04 à 0,16 unité de sa boîte), sur les
+5 % de pixels les moins contrastés. **Sous 4,5:1, le rendu est refusé.**
+Le rapport donne le contraste le plus bas de chaque texte et son instant.
+
+Essai le 11/12/2026 sur le plan d'essai `video/outils/essais/image_bourse.json` ;
+figé, **pas encore vu à l'écran**.
+
+**Exemple exemplaire** — la Bourse de New York en 1920. **C'est celui-ci
+qu'il faut imiter.** L'image entre sur la première phrase ; la caméra
+glisse lentement vers le sol ; la zone est désignée sur le mot qui la
+nomme, à mi-plan, ce qui laisse 6 s de chaque côté (8 s au plus). La
+légende dit le lieu et la date en trois mots. Le scan a des marges :
+`cadre_utile` les écarte. Les `t_rel_s` sont des estimations que le
+recalage remplacera.
+
+```json
+{
+  "vo_fr": "En mille neuf cent vingt, à la Bourse de New York, les ordres s'écrivent encore sur papier. À la fin de chaque séance, des milliers de fiches jonchent le sol de la salle.",
+  "type_visuel": "manim",
+  "manim_brief": {
+    "composant": "Image",
+    "image": "nyse_salle_1920.jpg",
+    "cadre_utile": [0.06, 0.07, 0.94, 0.92],
+    "ken_burns": {
+      "depart": {"zoom": 1.0, "centre": [0.5, 0.55]},
+      "arrivee": {"zoom": 1.18, "centre": [0.45, 0.65]}
+    },
+    "zones": [{"rect": [0.3, 0.66, 0.54, 0.82]}],
+    "revelations": [
+      {"element": "image", "t_rel_s": 0.0, "declencheur": "En mille neuf cent vingt"},
+      {"element": "zone_1", "t_rel_s": 6.0, "declencheur": "des milliers de fiches"}
+    ]
+  },
+  "overlay_texte": [
+    {"ancre": "lieu", "t_rel_s": 0.6, "texte_fr": "New York, 1920", "declencheur": "En mille neuf cent vingt"},
+    {"ancre": "bas", "t_rel_s": 0.8, "texte_fr": "Photo : Library of Congress", "declencheur": "à la Bourse"}
+  ]
+}
+```
+
+Ce que ça donne : l'image arrive en fondu, puis zoome de 1 à 1,18 en
+glissant vers le sol pendant les 12 s ; sur « des milliers de fiches », le
+reste de l'image s'assombrit autour du sol jonché de papiers. Contraste le
+plus bas mesuré sur le plan d'essai : légende 10,75:1, source 7,14:1,
+crédit 5,54:1 ; sur une variante avec le titre « La Bourse », 10,26:1.
+
 ### Pas encore disponible — ne pas utiliser
 
 Tant qu'une famille ne figure pas dans la section *Disponibles*, un segment
@@ -2368,3 +2495,8 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
     action par mot déclencheur, chaque objet entré avant d'agir, une seule
     étiquette et trois mots au plus à l'écran (titre compris). Pas de
     balance.
+16. Une `Image` : le fichier et sa ligne dans le `credits.md` de son dossier
+    (domaine public, CC0 ou fourni par l'utilisateur), un Ken Burns lent
+    qui ne montre aucun bord vide, une zone au moins toutes les 8 s, trois
+    mots au plus (légende et titre compris), pas de crédit dans
+    `overlay_texte`.

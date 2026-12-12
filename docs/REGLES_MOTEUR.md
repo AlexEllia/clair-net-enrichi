@@ -777,6 +777,29 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   ensuite. Essais figés « pas encore vus à l'écran » (caméra corrigée après
   le visionnage) : `scene_tirelire`, `scene_sablier`, `scene_vocabulaire`,
   `scene_personnage`.
+- **Image** (11/12/2026 ; au catalogue ; `video/famille_image.py`) : une
+  photo fixe en Ken Burns lent, de `depart` à `arrivee` (zoom de 1 à 1,35,
+  0,04/s au plus ; centre à 0,45 unité/s au plus ; jamais de bord vide,
+  `cadre_utile` écarte les marges d'un scan). Désigner = assombrir doucement
+  le reste (`zone_k`, 58 %, bord doux), sans bulle ni flèche. Licence :
+  l'image et sa ligne dans le `credits.md` de son dossier (`images/`, ou
+  `video/outils/essais/images/` pour les essais), domaine public, CC0 ou
+  fourni par l'utilisateur, sinon le build s'arrête ; crédit automatique en
+  pied à droite. **R6** : le mouvement fait vivre l'écran, mais 8 s au plus
+  sans zone nouvelle. **Titre facultatif** ; légende facultative de lieu et
+  de date (`lieu`, en petit en pied à gauche) ; **trois mots au plus**,
+  légende et titre compris. **Bandeaux** du fond de la charte à 80 %, bords
+  francs, sur toute la largeur : en pied (0,20 au-dessus de la ligne
+  légende / crédit) et, quand il y a un titre, en tête ; la source en
+  `INK_SOFT` (MUTED n'atteint pas 4,5:1 sur le bandeau au-dessus d'une photo
+  claire). **Contrôle de contraste au rendu, bloquant** : chaque texte
+  contre les pixels rendus qui l'entourent (0,04 à 0,16 unité), image par
+  image de sa pose à la fin du plan, 5e centile, refus sous 4,5:1
+  (`build._render_un`, `famille_image.fautes_contraste`). Rendu : recadrage
+  affine en flottants à la résolution de sortie (pas de saut d'un pixel),
+  l'image tenue pour animée par une voie `Porte` (sinon Cairo la fige).
+  Essai figé « pas encore vu à l'écran » : `image_bourse` (Bourse de New
+  York, 1920, Library of Congress, domaine public).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

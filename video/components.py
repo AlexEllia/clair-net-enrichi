@@ -5042,3 +5042,7 @@ COMPONENTS = {nom: _avec_accents(f, nom) for nom, f in COMPONENTS.items()}
 # depuis le 05/12/2026, hors catalogue jusqu'a sa validation a l'ecran.
 from famille_scene import Scene as _Scene  # noqa: E402
 COMPONENTS["Scene"] = _Scene
+# Image : une image fixe en Ken Burns (video/famille_image.py), famille en
+# essai depuis le 11/12/2026, hors catalogue jusqu'a sa validation a l'ecran.
+from famille_image import Image as _Image  # noqa: E402
+COMPONENTS["Image"] = _Image

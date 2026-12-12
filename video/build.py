@@ -128,6 +128,16 @@ def _render_un(seg, dur, out_dir, media_dir, width, height):
         scene.render()
         src = Path(scene.renderer.file_writer.movie_file_path)
     shutil.move(str(src), str(dest))
+    # Plan Image : le contraste de chaque texte se mesure sur les images
+    # rendues, du debut a la fin du plan (famille_image, 11/12/2026). Bloquant.
+    if (seg.get("manim_brief") or {}).get("composant") == "Image":
+        from famille_image import fautes_contraste
+        fautes, lignes = fautes_contraste(seg, dur, dest)
+        print(f"{seg['id']} : contraste des textes, mesure au rendu", flush=True)
+        for x in lignes:
+            print(x, flush=True)
+        if fautes:
+            raise SystemExit(f"{seg['id']} : REFUS - " + " ; ".join(fautes))
     return dest
 
 
@@ -1250,9 +1260,19 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     if scene_:
         from famille_scene import fautes_scene
         fautes += fautes_scene(seg, cues)
+    # Image : Ken Burns lent et dans l'image, zones visibles, sans bulle ni
+    # fleche (famille_image.fautes_image) ; la licence se juge a la
+    # construction.
+    if (seg.get("manim_brief") or {}).get("composant") == "Image":
+        from famille_image import fautes_image
+        fautes += fautes_image(seg, cues)
     # Titre d'un plan manim : obligatoire, pose dans la premiere seconde. Une
     # Scene n'en a pas besoin : son titre compterait dans ses trois mots.
-    if seg.get("type_visuel") == "manim" and not scene_:
+    # (voir aussi Image ci-dessous)
+    # Une Image non plus (decision du 11/12/2026) : une legende de lieu et de
+    # date, facultative, en tient lieu.
+    image_ = (seg.get("manim_brief") or {}).get("composant") == "Image"
+    if seg.get("type_visuel") == "manim" and not scene_ and not image_:
         t_titre = [t for m, t, a in objets if getattr(m, "role", None) == "libelle"
                    and str(getattr(m, "nom", "")).startswith("titre_haut ")]
         if not t_titre:

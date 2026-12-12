@@ -493,7 +493,7 @@ def add_overlays(seg, cues, visual):
                 # perte_k, cumul ; Cascade : depart, marche_k, arrivee), calee
                 # sur le bord qu'il indique.
                 coul = cues.anchor_colors.get(anchor, INK_SOFT)
-                t = txt(o["texte_fr"], SZ_LABEL, coul)
+                t = txt(o["texte_fr"], cues.meta.get("tailles", {}).get(anchor, SZ_LABEL), coul)
                 large = cues.anchor_widths.get(anchor, 4.0)
                 cale = cues.anchor_align[anchor]
                 if cues.meta.get("noms_meme_taille"):
@@ -565,7 +565,8 @@ def add_overlays(seg, cues, visual):
 
     # --- bas : sources et mentions ------------------------------------------
     for o in ([] if seen else by.get("bas", [])):
-        t = _fit(txt(o["texte_fr"], SZ_SOURCE, MUTED), FW - 1.8)
+        t = _fit(txt(o["texte_fr"], SZ_SOURCE, cues.meta.get("couleur_source", MUTED)),
+                 FW - 1.8)
         t.move_to([0, Y_BOTTOM - 0.44, 0]).set_z_index(Z_OVER)
         _marque(t, "libelle", o)
         cues.at(cues.late(o["t_rel_s"], 0.8), FadeIn(t), rt=0.5)
@@ -824,6 +825,14 @@ class SegmentScene(Scene):
         Une derniere voie d'attente fixe la duree du plan sur celle de la voix.
         """
         lanes = []
+        # Plan Image : l'image, sous tout le reste (famille_image.KenBurns).
+        # Elle est portee par une voie qui couvre le plan : sans elle, Cairo
+        # la tiendrait pour fixe et ne la redessinerait pas.
+        if cues.meta.get("fond"):
+            from famille_image import Porte
+            self.add(*cues.meta["fond"])
+            for m in cues.meta["fond"]:
+                lanes.append(Porte(m, run_time=cues.dur))
         for start, anims, rt in sorted(cues.items, key=lambda c: c[0]):
             if start >= cues.dur:
                 continue

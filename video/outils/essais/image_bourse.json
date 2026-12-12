@@ -1,0 +1,27 @@
+{
+  "_role": "Plan d'essai de la famille Image (11/12/2026) : une photo du domaine public en Ken Burns lent, une zone designee vers 6 s par l'assombrissement doux du reste, la legende de lieu et de date, le credit en pied.",
+  "duree_s": 12.0,
+  "segment": {
+    "id": "essai_image_bourse",
+    "type_visuel": "manim",
+    "vo_fr": "En mille neuf cent vingt, à la Bourse de New York, les ordres s'écrivent encore sur papier. À la fin de chaque séance, des milliers de fiches jonchent le sol de la salle.",
+    "manim_brief": {
+      "composant": "Image",
+      "image": "nyse_salle_1920.jpg",
+      "cadre_utile": [0.06, 0.07, 0.94, 0.92],
+      "ken_burns": {
+        "depart": {"zoom": 1.0, "centre": [0.5, 0.55]},
+        "arrivee": {"zoom": 1.18, "centre": [0.45, 0.65]}
+      },
+      "zones": [{"rect": [0.3, 0.66, 0.54, 0.82]}],
+      "revelations": [
+        {"element": "image", "t_rel_s": 0.0, "declencheur": "En mille neuf cent vingt"},
+        {"element": "zone_1", "t_rel_s": 6.0, "declencheur": "des milliers de fiches"}
+      ]
+    },
+    "overlay_texte": [
+      {"ancre": "lieu", "t_rel_s": 0.6, "texte_fr": "New York, 1920", "declencheur": "En mille neuf cent vingt"},
+      {"ancre": "bas", "t_rel_s": 0.8, "texte_fr": "Plan d'essai du moteur, sans donnée ni source", "declencheur": "à la Bourse"}
+    ]
+  }
+}
