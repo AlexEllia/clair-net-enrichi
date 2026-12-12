@@ -810,8 +810,9 @@ def fautes_budget_texte(seg, cues, objets, dur):
     Scene et Image) : les valeurs que le moteur ecrit, les titres d'axes, les
     legendes, les noms des elements du graphique (options, noeuds, liens,
     colonnes) ; la source (`bas`, `source_g`) ne compte nulle part. Comptent
-    donc : le titre et les encarts d'un graphique ; tout texte d'une
-    typographie, d'un fond anime, d'un b-roll, d'une Scene, d'une Image.
+    donc : le titre, les encarts et l'etiquette (Compteur) d'un graphique ;
+    tout texte d'une typographie, d'un fond anime, d'un b-roll, d'une Scene,
+    d'une Image.
     Juge au calendrier : un texte compte de son arrivee a la fin de sa sortie
     en fondu, ou a la fin du plan. Renvoie [message] (le pire instant)."""
     import re
@@ -823,7 +824,7 @@ def fautes_budget_texte(seg, cues, objets, dur):
     def compte(ancre):
         if re.fullmatch(r"bas|source_\d+", ancre):
             return False
-        return not graphe or ancre in ("titre_haut", "centre")
+        return not graphe or ancre in ("titre_haut", "centre", "etiquette")
 
     fins = {}
     for t, anims, rt in cues.items:
@@ -1374,13 +1375,20 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     if (seg.get("manim_brief") or {}).get("composant") == "Image":
         from famille_image import fautes_image
         fautes += fautes_image(seg, cues)
+    # Compteur (pilote du 12/12/2026) : ancres admises, une etiquette, montant
+    # et annee dans l'image quelle que soit la valeur (famille_compteur).
+    compteur_ = (seg.get("manim_brief") or {}).get("composant") == "Compteur"
+    if compteur_:
+        from famille_compteur import fautes_compteur
+        fautes += fautes_compteur(seg, cues)
     # Titre d'un plan manim : obligatoire, pose dans la premiere seconde. Une
     # Scene n'en a pas besoin : son titre compterait dans ses trois mots.
     # (voir aussi Image ci-dessous)
     # Une Image non plus (decision du 11/12/2026) : une legende de lieu et de
     # date, facultative, en tient lieu.
     image_ = (seg.get("manim_brief") or {}).get("composant") == "Image"
-    if seg.get("type_visuel") == "manim" and not scene_ and not image_:
+    # Un Compteur non plus : son etiquette tient lieu de titre (R11).
+    if seg.get("type_visuel") == "manim" and not scene_ and not image_ and not compteur_:
         t_titre = [t for m, t, a in objets if getattr(m, "role", None) == "libelle"
                    and str(getattr(m, "nom", "")).startswith("titre_haut ")]
         if not t_titre:

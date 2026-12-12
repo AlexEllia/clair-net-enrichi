@@ -1,0 +1,94 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "12/12/2026",
+   "motif": "Famille Compteur validee a l'ecran le 12/12/2026 ; apres ses deux ajustements (modele declare pour le defilement par annee, alignement centre), pas encore vue a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 6.0,
+   "images": 180,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "cdc95f88d0ed35377a2825b415cd6740"
+   },
+   "segment": {
+    "id": "essai_compteur_frais",
+    "role": "essai",
+    "vo_fr": "Dix mille euros qui deviennent sept mille cinq cent quarante-trois euros en vingt ans de frais.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Compteur",
+     "format": "euro",
+     "depart": {
+      "valeur": 10000,
+      "temps": 0
+     },
+     "etapes": [
+      {
+       "valeur": 7543,
+       "temps": 20,
+       "nature": "perte"
+      }
+     ],
+     "temps": {
+      "mode": "duree"
+     },
+     "modele": {
+      "formule": "composee",
+      "taux": -0.014
+     },
+     "revelations": [
+      {
+       "element": "depart",
+       "t_rel_s": 0.4
+      },
+      {
+       "element": "etape_1",
+       "t_rel_s": 3.6
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "etiquette",
+      "t_rel_s": 1.2,
+      "texte_fr": "1,4 % de frais"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Calcul : 10 000 € à 1,4 % de frais par an, hors gains de la Bourse"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.6,
+     "Defile+Defile"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.2,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.2,
+     2.4,
+     "Defile+Defile"
+    ]
+   ]
+  }
+ ]
+}

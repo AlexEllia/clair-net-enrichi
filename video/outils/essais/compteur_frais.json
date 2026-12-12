@@ -1,0 +1,26 @@
+{
+ "_role": "Plan d'essai, hors episode : famille Compteur (pilote du 12/12/2026). 10 000 euros qui deviennent 7 543 euros en 20 ans de frais a 1,4 % par an (10 000 x 0,986^20 = 7 543, chiffres de l'EP003 S17). Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 6.0,
+ "segment": {
+  "id": "essai_compteur_frais",
+  "role": "essai",
+  "vo_fr": "Dix mille euros qui deviennent sept mille cinq cent quarante-trois euros en vingt ans de frais.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Compteur",
+   "format": "euro",
+   "depart": {"valeur": 10000, "temps": 0},
+   "etapes": [{"valeur": 7543, "temps": 20, "nature": "perte"}],
+   "temps": {"mode": "duree"},
+   "modele": {"formule": "composee", "taux": -0.014},
+   "revelations": [
+    {"element": "depart", "t_rel_s": 0.4},
+    {"element": "etape_1", "t_rel_s": 3.6}
+   ]
+  },
+  "overlay_texte": [
+   {"ancre": "etiquette", "t_rel_s": 1.2, "texte_fr": "1,4 % de frais"},
+   {"ancre": "bas", "t_rel_s": 0.6, "texte_fr": "Calcul : 10 000 € à 1,4 % de frais par an, hors gains de la Bourse"}
+  ]
+ }
+}

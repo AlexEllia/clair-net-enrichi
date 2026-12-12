@@ -839,6 +839,37 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
     version ; aucun n'entre dans `REFUS_ANCIENS`.
   *Pourquoi* : l'EP003 montrait jusqu'à 17 mots à la fois, et sa
   typographie tenait plus de la moitié de l'épisode.
+- **Compteur** (12/12/2026, étape 5 ; validé à l'écran le jour même avec
+  deux ajustements ; au catalogue ; `video/famille_compteur.py`) : un seul
+  montant en très grand (Inter Display, chiffres de largeur égale), la date
+  ou la durée dessous (« 20 ans » : unité écrite par le moteur), une
+  étiquette de trois mots au plus, titre facultatif, pas d'encart. Couleur
+  de l'étape au départ de son défilement (virage 0,35 s) : `NEG` pour une
+  perte, ambre pour un gain, blanc si neutre ; nature par défaut selon le
+  sens, et une perte qui monte ou un gain qui descend arrête le build.
+  Révélations `depart` (surgit) et `etape_k` (tracé : la valeur est atteinte
+  sur son mot, départ 6 s avant au plus).
+  - **Montants intermédiaires** (règle d'Alexandre) : défilement par année
+    (`defilement: "par_annee"`, chaque montant est celui du modèle à la date
+    affichée) **seulement avec un `modele` déclaré** (`composee` ou
+    `simple`, taux par unité de temps, recalculable dans `recherche.md`),
+    qui doit retrouver chaque valeur sourcée à l'écriture près ; `make
+    check` refuse sinon (`fautes_modele`), quel que soit l'âge du script —
+    la famille est nouvelle. Sans modèle (données observées), défilement
+    continu : la date s'efface (0,2 s) avant que le montant roule, revient à
+    l'arrivée avec la date de la valeur sourcée ; aucun montant
+    intermédiaire n'est montré avec une date.
+  - **Alignement** (demande d'Alexandre) : montant, date et étiquette
+    centrés sur le même axe, celui de la valeur la plus longue ; la
+    première version calait le montant par son bord droit, d'où un décalage
+    visible quand il perdait un chiffre.
+  - Contrôles : ancres admises, une étiquette, montant et date à 0,15 du
+    bord pour la valeur la plus longue, R6 (chaque défilement est une
+    animation : entre deux, rien ne bouge), sens (état de fin de chaque
+    étape), R11 (l'étiquette compte).
+  Essai figé **pas encore vu à l'écran** après les deux ajustements :
+  `essai_compteur_frais` (10 000 € → 7 543 € en 20 ans à 1,4 % de frais,
+  modèle composé).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

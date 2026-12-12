@@ -5046,3 +5046,7 @@ COMPONENTS["Scene"] = _Scene
 # essai depuis le 11/12/2026, hors catalogue jusqu'a sa validation a l'ecran.
 from famille_image import Image as _Image  # noqa: E402
 COMPONENTS["Image"] = _Image
+# Compteur : un montant en tres grand qui defile (video/famille_compteur.py),
+# validee a l'ecran le 12/12/2026, au catalogue.
+from famille_compteur import Compteur as _Compteur  # noqa: E402
+COMPONENTS["Compteur"] = _Compteur

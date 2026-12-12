@@ -33,7 +33,7 @@ une révélation qui nomme cette valeur (`series_k_point_j` pour une courbe,
 `bar_g` pour une barre, `band_g` pour une bande, `value_g` pour une jauge,
 `link_k` pour un montant de flux, `depart`, `marche_k` et `arrivee` pour une
 `Cascade`, `groupe_k` pour une `Grille`, `points` pour une `Distribution`, `capital`, `perte_k`, `cumul` et `reste`
-pour une `Erosion`, `action_k` pour une `Scene`), calée sur le mot qui l'énonce (section 2).
+pour une `Erosion`, `action_k` pour une `Scene`, `depart` et `etape_k` pour un `Compteur`), calée sur le mot qui l'énonce (section 2).
 Sinon le visuel n'illustre rien.
 
 **R5 — Première donnée tôt.** La première révélation de donnée tombe dans
@@ -159,7 +159,8 @@ deutéranopie il se rapproche de `NEG` — le motif fait la différence.
 Familles et nature : `Flux` (`nature` d'un lien : gain, perte ou neutre), `Bars` (`natures`),
 `Comparaison` à ligne de référence (`reference` : manque à gagner ou perte),
 `Comparaison` (`natures`), `Grille` (`nature` d'un groupe), `Distribution`
-(`sous_seuil`), `Cascade` (`nature` d'une marche). `Erosion` est réservée aux
+(`sous_seuil`), `Cascade` (`nature` d'une marche), `Compteur` (`nature`
+d'une étape). `Erosion` est réservée aux
 pertes réelles : un manque à gagner n'y entre pas. N'écris ni la couleur ni le
 signe d'un gain ou d'une perte : la nature les impose.
 
@@ -199,7 +200,8 @@ dans toutes les familles et en typographie (`typo_cinetique`).
   le moteur pose, les titres d'axes, les légendes, les noms de ses éléments
   (`option_k`, `noeud_k`, `lien_k`, colonnes, groupes, pertes) — et la source
   (`bas`, `source_g`), nulle part.
-- **Comptent** : le `titre_haut` et les encarts `centre` d'un graphique ;
+- **Comptent** : le `titre_haut` et les encarts `centre` d'un graphique,
+  l'étiquette d'un `Compteur` ;
   tout texte d'une typographie, d'un fond animé, d'un b-roll, d'une `Scene`,
   d'une `Image`.
 - **Les textes se cumulent tant qu'ils sont à l'écran** : dans un plan
@@ -2370,6 +2372,103 @@ reste de l'image s'assombrit autour du sol jonché de papiers. Contraste le
 plus bas mesuré sur le plan d'essai : légende 10,75:1, source 7,14:1,
 crédit 5,54:1 ; sur une variante avec le titre « La Bourse », 10,26:1.
 
+#### `Compteur` — un montant qui défile
+
+**Un seul montant**, en très grand au centre, qui défile en montant ou en
+descendant, avec l'année (ou la durée) qui défile au-dessous. Pour faire
+sentir ce qu'un montant devient avec le temps : des frais qui rongent une
+épargne, un capital qui grandit. Quand il faut comparer deux montants, c'est
+`Comparaison` ou `Bars` ; pour montrer ce qui part, tranche par tranche,
+c'est `Erosion`.
+
+Le montant est en Inter Display, **chiffres de largeur égale** ; montant,
+durée et étiquette sont **centrés sur un même axe**, celui de la valeur la
+plus longue du brief : ils restent alignés quand le montant perd un chiffre.
+Il prend **la couleur du sens de l'étape** au départ de son défilement :
+`NEG` quand il descend (une perte), ambre quand il monte (un gain), blanc
+pour une étape neutre.
+
+**Paramètres** :
+
+| Paramètre | Obligatoire | Valeurs admises | Effet |
+|---|---|---|---|
+| `depart` | **oui** | `{"valeur": v, "temps": t}` | Le montant de départ et sa date (année, ou durée 0), sourcés (R3). |
+| `etapes` | **oui** | `[{"valeur": v, "temps": t, "nature": n}]`, 1 à 4 | Chaque montant atteint, et quand ; le temps avance toujours. `nature` : `"perte"` (défaut si le montant descend), `"gain"` (défaut s'il monte), `"neutre"`. Une perte qui monte, un gain qui descend : refusés. Pas de manque à gagner (c'est un écart : `Comparaison`). |
+| `format` | non | `"euro"` (défaut), `"dollar"`, `"nombre"`, `"pct"` | L'écriture du montant ; décimales : celles des valeurs du brief, ou `decimales`. |
+| `temps` | non | `{"mode": "annee"}` (défaut, « 2046 ») ou `{"mode": "duree"}` (« 20 ans ») | Ce qui s'écrit sous le montant. La durée porte son unité, écrite par le moteur. |
+| `modele` | non | `{"formule": "composee" ou "simple", "taux": r}` | Le calcul qui donne chaque montant intermédiaire : v₀ (1 + r)ⁿ ou v₀ (1 + r n), n compté depuis `depart`, r par unité de temps (−0,014 : 1,4 % de frais par an). **Il doit être recalculable dans `recherche.md`** et retrouver chaque valeur sourcée à l'écriture près : `make check` refuse sinon. |
+| `defilement` | non | `"par_annee"` (défaut avec un `modele`) ou `"continu"` (défaut sans) | Voir ci-dessous. |
+| `interpolation` | non | `"exponentielle"` (défaut) ou `"lineaire"` | Le roulement du défilement continu, entre deux valeurs sourcées. |
+
+**Deux défilements** (règle du 12/12/2026) :
+
+- **par année, avec un modèle déclaré** : le temps avance d'une unité à la
+  fois et le montant affiché est **celui du modèle à cette date** (« 3 ans »,
+  9 586 € ; « 10 ans », 8 685 €). Chaque couple date-montant est exact et
+  recalculable. `make check` **refuse le défilement par année sans modèle**.
+- **continu, pour des données observées** (sans modèle) : le montant roule
+  d'une valeur sourcée à la suivante **sans date intermédiaire** ; la date
+  s'efface au départ du roulement, avant que le montant bouge, et revient à
+  l'arrivée avec la date de la valeur sourcée. Seules les valeurs sourcées
+  s'affichent avec leur date.
+
+**Éléments adressables dans `revelations`** :
+
+| Élément | Type | Remarque |
+|---|---|---|
+| `depart` | surgissement (0,6 s) | Le montant et sa date entrent, à l'état de départ. Première donnée (R5). |
+| `etape_k` | tracé | Le montant défile et **atteint sa valeur sur son mot** ; il part au plus tôt à la fin de l'étape précédente, 6 s avant son mot au plus. |
+
+**Le texte.** Trois ancres, aucune autre (pas d'encart) :
+`etiquette` (sous la date, **trois mots au plus**), `titre_haut`
+(**facultatif** : il prend des mots à l'étiquette, R11), `bas` (la source).
+`make check` refuse une autre ancre, une seconde étiquette, un montant ou une
+date qui sortirait de l'image (à 0,15 du bord, pour la valeur la plus
+longue).
+
+**Ce que vérifie `make check`** : R6 (chaque défilement compte ; entre deux,
+rien ne bouge), le code de sens (le montant de chaque étape dans la couleur
+de sa nature), R11, les ancres, le modèle.
+
+Validée à l'écran le 12/12/2026 sur le plan d'essai
+`video/outils/essais/compteur_frais.json`, puis corrigée (modèle déclaré,
+date effacée pendant un défilement continu, alignement centré) ; figé
+**pas encore vu à l'écran** après correction.
+
+**Exemple exemplaire** — des frais qui rongent une épargne. **C'est celui-ci
+qu'il faut imiter.** Le taux est un modèle (1,4 % par an, composé) : le
+compteur défile année par année ; 10 000 × 0,986²⁰ = 7 543. Les `t_rel_s`
+sont des estimations que le recalage remplacera.
+
+```json
+{
+  "vo_fr": "Dix mille euros qui deviennent sept mille cinq cent quarante-trois euros en vingt ans de frais.",
+  "type_visuel": "manim",
+  "manim_brief": {
+    "composant": "Compteur",
+    "format": "euro",
+    "depart": {"valeur": 10000, "temps": 0},
+    "etapes": [{"valeur": 7543, "temps": 20, "nature": "perte"}],
+    "temps": {"mode": "duree"},
+    "modele": {"formule": "composee", "taux": -0.014},
+    "revelations": [
+      {"element": "depart", "t_rel_s": 0.4, "declencheur": "Dix mille euros"},
+      {"element": "etape_1", "t_rel_s": 3.6, "declencheur": "sept mille cinq cent quarante-trois"}
+    ]
+  },
+  "overlay_texte": [
+    {"ancre": "etiquette", "t_rel_s": 1.2, "texte_fr": "1,4 % de frais"},
+    {"ancre": "bas", "t_rel_s": 0.6, "texte_fr": "Calcul : 10 000 € à 1,4 % de frais par an, hors gains de la Bourse"}
+  ]
+}
+```
+
+Ce que ça donne : « 10 000 € » et « 0 an » entrent sur « Dix mille euros » ;
+le montant vire au `NEG` et défile année par année, « 1 an », « 2 ans »…,
+jusqu'à « 7 543 € » et « 20 ans » sur son mot ; l'étiquette reste dessous.
+Sans `modele` (des cours observés, par exemple), la date s'effacerait pendant
+le roulement et reviendrait à l'arrivée.
+
 ### Pas encore disponible — ne pas utiliser
 
 Tant qu'une famille ne figure pas dans la section *Disponibles*, un segment
@@ -2548,3 +2647,7 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
 17. Trois mots au plus à l'écran à chaque instant, titre et encarts
     compris, dans tout plan et en typographie (R11) ; la typographie tient
     un quart de l'épisode au plus.
+18. Un `Compteur` : un seul montant, 1 à 4 étapes dont le temps avance, une
+    étiquette de trois mots au plus ; un défilement par année seulement avec
+    un `modele` qui retrouve chaque valeur sourcée et figure dans
+    `recherche.md`.
