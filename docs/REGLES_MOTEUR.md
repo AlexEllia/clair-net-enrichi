@@ -800,6 +800,41 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   l'image tenue pour animée par une voie `Porte` (sinon Cairo la fige).
   Essai figé « pas encore vu à l'écran » : `image_bourse` (Bourse de New
   York, 1920, Library of Congress, domaine public).
+- **Budget de texte, R11** (12/12/2026, étape 4 d'Alexandre après l'EP003
+  jugé saturé de texte ; `fautes_budget_texte`, `mots_ecran`, `part_typo`,
+  `TEXTE_MOTS_MAX` = 3, `TYPO_PART_MAX` = 0,25, build.py) :
+  - **Trois mots au plus à l'écran au même instant, titre compris**, dans
+    toutes les familles et en `typo_cinetique`. Hors compte : ce qu'écrit un
+    graphique chiffré (valeurs du moteur, titres d'axes, légendes, noms
+    d'éléments : `option_k`, `noeud_k`, `lien_k`, colonnes, groupes,
+    pertes) et la source (`bas`, `source_g`) partout. Comptent : titre et
+    encarts `centre` d'un graphique ; tout texte d'une typographie, d'un
+    fond animé, d'un b-roll, d'une `Scene`, d'une `Image` (leurs règles de
+    trois mots, déjà là, restent).
+  - Jugé sans rendu, au calendrier du plan (`collisions`, donc aussi
+    `controle.py` et chaque plan d'un segment à deux plans) : un texte
+    compte de son arrivée à la fin de sa sortie en fondu, ou à la fin du
+    plan ; un texte que le moteur ne marque pas (centre d'un fond animé ou
+    d'un b-roll, flèche, valeurs successives) compte de son instant à la
+    fin du plan. Le refus donne le pire instant, le nombre et les textes.
+  - Comptage (`mots_ecran`) : un nombre groupé ou décimal est un mot
+    (« 1 249 », « 0,12 »), une élision ou un trait d'union aussi ; un signe
+    seul n'en est pas (€, %, +, =, →, ·).
+  - Refus pour un script au catalogue actuel et un plan d'essai, remarque
+    pour un script antérieur (`noter_t`) : l'EP003 passe le check (29 plans
+    signalés sur 29, de 4 à 17 mots).
+  - **Part de la typographie** : `make check` l'écrit toujours et la
+    signale (`[ATTENTION]`, non bloquant) au-delà d'un quart de la durée
+    de l'épisode, au montage. EP003 : 285,4 s sur 549,0 s, 52,0 %.
+  - Exemples du catalogue raccourcis. Plans d'essai figés : leurs textes ne
+    changent pas (rien ne change au rendu ; calendriers identiques), mais
+    `controle.py` en refuse désormais 28 sur 35 sur ce point (passent : les
+    cinq `Scene`, `image_bourse`, `manque_grille_icones`). **Conséquence** :
+    `--nouvelle-version` d'un de ces plans est refusée par `_essai_refus`
+    tant que son texte n'est pas raccourci (ou qu'il n'entre pas dans
+    `REFUS_ANCIENS`) — à décider avant le prochain changement de rendu.
+  *Pourquoi* : l'EP003 montrait jusqu'à 17 mots à la fois, et sa
+  typographie tenait plus de la moitié de l'épisode.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

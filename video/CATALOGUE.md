@@ -191,6 +191,42 @@ une perte : un lien tracé en `NEG` sans `nature` est refusé lui aussi (dans un
 script écrit contre une version antérieure du catalogue, il est seulement
 signalé).
 
+**R11 — Trois mots à l'écran, pas plus** (règle du 12/12/2026). À aucun
+instant l'écran ne montre plus de **trois mots** à lire, **titre compris**,
+dans toutes les familles et en typographie (`typo_cinetique`).
+
+- **Ne comptent pas** : ce qu'écrit un graphique chiffré — les valeurs que
+  le moteur pose, les titres d'axes, les légendes, les noms de ses éléments
+  (`option_k`, `noeud_k`, `lien_k`, colonnes, groupes, pertes) — et la source
+  (`bas`, `source_g`), nulle part.
+- **Comptent** : le `titre_haut` et les encarts `centre` d'un graphique ;
+  tout texte d'une typographie, d'un fond animé, d'un b-roll, d'une `Scene`,
+  d'une `Image`.
+- **Les textes se cumulent tant qu'ils sont à l'écran** : dans un plan
+  `manim`, titre et encarts restent tout le plan ; en typographie, chaque
+  texte reste jusqu'à ce qu'un quatrième prenne sa place. Un titre de trois
+  mots ne laisse donc la place à aucun encart ; un titre d'un mot en laisse
+  un de deux.
+- **Comptage** : un nombre est un mot (« 1 249 », « 0,12 »), une élision ou
+  un trait d'union aussi (« l'étalement », « États-Unis », « 2007-2009 ») ;
+  un signe seul n'en est pas (€, %, +, =, →, ·, ?).
+- Ce que la voix dit n'a pas à s'écrire : les sous-titres le font. Une idée
+  sans chiffre se montre par une `Scene` ou une `Image`, pas par une phrase.
+
+`make check` refuse au-delà, en donnant le pire instant, le nombre de mots et
+les textes alors à l'écran (pour un script écrit contre une version
+antérieure du catalogue, il le signale seulement : un épisode publié se
+re-rend toujours).
+
+**La typographie, un quart de l'épisode au plus.** `make check` donne la part
+de `typo_cinetique` dans la durée de l'épisode et la signale au-delà d'un
+quart, sans bloquer (EP003 : 52 %).
+
+Les exemples de ce catalogue ont été raccourcis le 12/12/2026 ; leurs plans
+d'essai figés gardent leurs anciens textes (figés au pixel près) et sont
+refusés par `video/outils/controle.py` sur ce point : pour le texte, ce ne
+sont plus des modèles.
+
 ### Tenir une fin de plan : souligner, pas meubler
 
 Après la dernière valeur, la voix conclut souvent pendant 4 à 12 s. Ces
@@ -344,7 +380,7 @@ Plan d'essai figé : `video/outils/essais/deux_plans.json`.
           {"element": "accent_1", "t_rel_s": 6.3, "declencheur": "le premier chiffre"}
         ],
         "overlay_texte": [
-          {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "Un départ chaque mois depuis 1871"},
+          {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "Depuis 1871"},
           {"ancre": "groupe_1", "t_rel_s": 2.0, "texte_fr": "Tout de suite devant"},
           {"ancre": "groupe_2", "t_rel_s": 4.2, "texte_fr": "Étalé devant"}
         ]
@@ -360,10 +396,10 @@ Plan d'essai figé : `video/outils/essais/deux_plans.json`.
           {"element": "accent_1", "t_rel_s": 14.3, "declencheur": "le prix de la tranquillité"}
         ],
         "overlay_texte": [
-          {"ancre": "titre_haut", "t_rel_s": 8.4, "texte_fr": "Ce que coûte l'étalement"},
+          {"ancre": "titre_haut", "t_rel_s": 8.4, "texte_fr": "L'étalement"},
           {"ancre": "option_1", "t_rel_s": 8.4, "texte_fr": "Tout d'un coup"},
           {"ancre": "option_2", "t_rel_s": 9.0, "texte_fr": "Étalé sur 1 an"},
-          {"ancre": "centre", "t_rel_s": 13.2, "texte_fr": "Capital final, 20 ans après"}
+          {"ancre": "centre", "t_rel_s": 13.2, "texte_fr": "Capital final"}
         ]
       }
     ]
@@ -477,7 +513,9 @@ unique quand leur instant dépend de la voix.
 - **Tout plan `manim` a un titre** (`titre_haut`, un seul), posé **dans la
   première seconde** (`t_rel_s` ≤ 1,0, sans `declencheur` qui le retarde) ; il
   reste affiché tout le plan. `make check` refuse un plan `manim` sans titre
-  ou dont le titre arrive plus tard.
+  ou dont le titre arrive plus tard. **Trois mots au plus, encarts compris**
+  (R11) : « Deux rendements », « Depuis 1871 », pas « Ce que coûte
+  l'étalement ».
 - Une légende : poser juste après la première révélation de sa série.
   `{"ancre": "legende", "serie": 2, …}` dit quelle série elle nomme (règle du
   17/11/2026) ; `make check` refuse plus de légendes que de séries, deux
@@ -529,7 +567,8 @@ x = 1,7 n'est pas touché). Un plan sans encart garde toute la largeur.
 répètent pas la voix** (règle du 16/11/2026).
 
 - **Deux encarts `centre` au plus par plan**, titre et source non compris.
-  `make check` refuse le troisième.
+  `make check` refuse le troisième. Et le titre et les encarts ensemble ne
+  dépassent pas trois mots (R11) : un encart se paie en mots du titre.
 - **Rien ne tourne** : un encart posé reste affiché jusqu'à la fin du plan.
   Le titre (`titre_haut`, un seul par plan, obligatoire) aussi : posé dans
   la première seconde, il reste tout le plan.
@@ -541,8 +580,9 @@ répètent pas la voix** (règle du 16/11/2026).
   sous-titre : des fragments de phrase qui défilent à côté du graphique se
   lisent comme un doublon raté des sous-titres. Un encart dit **ce que la
   voix ne dit pas** : une hypothèse (« Dividendes réinvestis »), une unité ou
-  un périmètre (« Capital final, 20 ans après »), une réserve (« Moyenne sur
-  1 590 essais »). S'il n'y a rien de tel à dire, n'écris pas d'encart.
+  un périmètre (« Capital final »), une réserve (« 1 590 essais »), en deux
+  mots au plus puisque le titre en prend au moins un (R11). S'il n'y a rien
+  de tel à dire, n'écris pas d'encart.
 - **Ce n'est plus aux encarts de tenir l'écran** (R6). C'est le graphique qui
   vit : un tracé en cours (courbe, barre ou jauge qui avance jusqu'à 6 s avant
   son mot, points qui tombent, argent qui circule) compte comme du nouveau à
@@ -561,10 +601,14 @@ le moteur rend encore ses encarts comme avant (trois emplacements, le
 quatrième remplace le plus ancien), pour que les épisodes publiés se
 re-rendent à l'identique. N'écris plus de plan ainsi.
 
-**En typographie (`typo_cinetique`), rien ne change.** Les textes `centre` sont
+**En typographie (`typo_cinetique`).** Les textes `centre` sont
 écrits en grand au milieu de l'image, sur trois emplacements espacés de
 2,05 unités entre le titre et la source ; le quatrième prend la place du plus
-ancien, qui sort en fondu, et ainsi de suite. Un plan à deux textes les
+ancien, qui sort en fondu, et ainsi de suite. **Trois mots au plus à l'écran
+au même instant, titre compris** (R11, 12/12/2026) : les textes restent
+jusqu'à ce qu'un quatrième les chasse, donc ils se cumulent — trois
+mots-clés d'un mot, ou un titre d'un mot et deux mots-clés, jamais une
+phrase. Et la typographie ne dépasse pas un quart de l'épisode. Un plan à deux textes les
 écarte du même pas, autour du centre ; un texte seul reste au centre. Un texte
 plus haut que 1,90 unité est réduit pour tenir dans son emplacement. `make
 check` y applique le contrôle de placement et sa marge minimale de 0,15 unité :
@@ -755,7 +799,7 @@ tracé occupe l'attente, mais rien de chiffré ne se montre avant 7 s.
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Deux rendements, même durée"},
+    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Deux rendements"},
     {"ancre": "axe_x", "t_rel_s": 0.6, "texte_fr": "Années"},
     {"ancre": "axe_y", "t_rel_s": 0.6, "texte_fr": "Gain en pourcentage"},
     {"ancre": "legende", "t_rel_s": 7.34, "texte_fr": "Cinq pour cent par an"},
@@ -793,7 +837,7 @@ le recalage remplacera.
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Deux rendements, même durée"},
+    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Deux rendements"},
     {"ancre": "axe_x", "t_rel_s": 0.6, "texte_fr": "Années"},
     {"ancre": "axe_y", "t_rel_s": 0.6, "texte_fr": "Gain en pourcentage"},
     {"ancre": "legende", "t_rel_s": 3.67, "texte_fr": "Cinq pour cent par an"},
@@ -904,10 +948,10 @@ placé en janvier 1871, dividendes réinvestis. Plan d'essai figé :
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "Un essai lancé chaque mois, 20 ans chacun"},
+    {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "1871-2023"},
     {"ancre": "axe_x", "t_rel_s": 0.5, "texte_fr": "Années"},
     {"ancre": "axe_y", "t_rel_s": 0.5, "texte_fr": "Valeur de 1 $ placé en janvier 1871"},
-    {"ancre": "centre", "t_rel_s": 3.9, "texte_fr": "Départs : janv. 1871 à juin 2003"}
+    {"ancre": "centre", "t_rel_s": 3.9, "texte_fr": "Échelle logarithmique"}
   ]
 }
 ```
@@ -1038,7 +1082,7 @@ même phrase, si bien que la barre 2 monte pendant qu'on l'explique. Les
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Année de bascule selon le rendement"},
+    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Année de bascule"},
     {"ancre": "axe_x", "t_rel_s": 0.6, "texte_fr": "Rendement net annuel"},
     {"ancre": "axe_y", "t_rel_s": 0.6, "texte_fr": "Année de bascule"}
   ]
@@ -1138,7 +1182,7 @@ qui l'énonce ; la source vient à la fin. Les `t_rel_s` sont des estimations
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Dispersion des performances selon la durée"},
+    {"ancre": "titre_haut", "t_rel_s": 0.6, "texte_fr": "Dispersion des performances"},
     {"ancre": "axe_x", "t_rel_s": 0.6, "texte_fr": "Durée de détention"},
     {"ancre": "axe_y", "t_rel_s": 0.6, "texte_fr": "Performance réelle annualisée"},
     {"ancre": "bas", "t_rel_s": 16.36, "texte_fr": "Source : AMF, décembre 2021", "declencheur": "C'est la mesure"}
@@ -1245,10 +1289,10 @@ pas. Plan d'essai figé : `video/outils/essais/comparaison_reference.json`.
     ]
   },
   "overlay_texte": [
-    {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "Ce que coûte l'étalement"},
+    {"ancre": "titre_haut", "t_rel_s": 0.5, "texte_fr": "L'étalement"},
     {"ancre": "option_1", "t_rel_s": 1.0, "texte_fr": "Tout d'un coup"},
     {"ancre": "option_2", "t_rel_s": 2.0, "texte_fr": "Étalé sur 1 an"},
-    {"ancre": "centre", "t_rel_s": 5.5, "texte_fr": "Capital final, 20 ans après"},
+    {"ancre": "centre", "t_rel_s": 5.5, "texte_fr": "Capital final"},
     {"ancre": "bas", "t_rel_s": 0.5, "texte_fr": "Calcul Clair net enrichi, données Shiller (Yale), 1871-2023"}
   ]
 }
@@ -2500,3 +2544,6 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
     qui ne montre aucun bord vide, une zone au moins toutes les 8 s, trois
     mots au plus (légende et titre compris), pas de crédit dans
     `overlay_texte`.
+17. Trois mots au plus à l'écran à chaque instant, titre et encarts
+    compris, dans tout plan et en typographie (R11) ; la typographie tient
+    un quart de l'épisode au plus.

@@ -779,6 +779,110 @@ def fautes_encarts(seg):
     return out
 
 
+TEXTE_MOTS_MAX = 3     # mots a l'ecran au meme instant, titre compris (12/12/2026)
+TYPO_PART_MAX = 0.25   # part de typo_cinetique dans la duree d'un episode, au-dela : signalee
+
+
+def mots_ecran(texte):
+    """Les mots d'un texte affiche, comptes comme le spectateur les lit : un
+    nombre groupe ou decimal (« 1 249 », « 0,12 ») est un mot, une elision ou un trait
+    d'union (« l'ETF », « hit-parade », « S&P ») aussi ; les signes seuls
+    (+, −, =, →, €, %, ·, ?) n'en sont pas."""
+    import re
+    s = re.sub(r"(?<=\d)[    ](?=\d{3}(?!\d))", "", str(texte))
+    s = re.sub(r"(?<=\d)[,.](?=\d)", "", s)
+    return re.findall(r"[^\W_]+(?:['’&-][^\W_]+)*", s)
+
+
+def _ancre_texte(m):
+    """(ancre, texte) d'un overlay marque par scenes._marque, ou None."""
+    nom = str(getattr(m, "nom", "") or "")
+    if " « " not in nom or not nom.endswith(" »"):
+        return None
+    a, t = nom.split(" « ", 1)
+    return (a, t[:-2]) if " " not in a else None
+
+
+def fautes_budget_texte(seg, cues, objets, dur):
+    """Budget de texte (regle du 12/12/2026) : pas plus de TEXTE_MOTS_MAX mots
+    a l'ecran au meme instant, titre compris, dans toutes les familles et en
+    typographie. Ne comptent pas, dans un graphique chiffre (plan manim hors
+    Scene et Image) : les valeurs que le moteur ecrit, les titres d'axes, les
+    legendes, les noms des elements du graphique (options, noeuds, liens,
+    colonnes) ; la source (`bas`, `source_g`) ne compte nulle part. Comptent
+    donc : le titre et les encarts d'un graphique ; tout texte d'une
+    typographie, d'un fond anime, d'un b-roll, d'une Scene, d'une Image.
+    Juge au calendrier : un texte compte de son arrivee a la fin de sa sortie
+    en fondu, ou a la fin du plan. Renvoie [message] (le pire instant)."""
+    import re
+    from scenes import Efface, SPLIT_DOT
+    visual = seg.get("type_visuel")
+    comp = (seg.get("manim_brief") or {}).get("composant")
+    graphe = visual == "manim" and comp not in ("Scene", "Image")
+
+    def compte(ancre):
+        if re.fullmatch(r"bas|source_\d+", ancre):
+            return False
+        return not graphe or ancre in ("titre_haut", "centre")
+
+    fins = {}
+    for t, anims, rt in cues.items:
+        for a in anims:
+            for y in _deplier(a):
+                if isinstance(y, Efface):
+                    k = id(y.mobject)
+                    fins[k] = min(fins.get(k, float("inf")), t + rt)
+    textes, vus, trouves = [], set(), []
+    for m, t, a in objets:
+        if id(m) in vus or isinstance(a, Efface):
+            continue
+        at = _ancre_texte(m)
+        if not at:
+            continue
+        vus.add(id(m))
+        trouves.append(at)
+        if compte(at[0]) and mots_ecran(at[1]):
+            textes.append((t, fins.get(id(m), dur), at[1]))
+    # Textes que le moteur pose sans les marquer (centre d'un fond anime ou
+    # d'un b-roll, fleche ou valeurs successives d'une typographie) : comptes
+    # de leur instant a la fin du plan, ce qui est leur presence reelle (ils
+    # s'empilent) ; des valeurs successives (« a · b · c »), une a la fois.
+    ov = seg.get("overlay_texte") or []
+    ctr = [o for o in ov if o.get("ancre") == "centre"]
+    for o in ov:
+        cle = (o.get("ancre", ""), o.get("texte_fr", ""))
+        if cle in trouves:
+            trouves.remove(cle)
+            continue
+        if not compte(cle[0]) or not mots_ecran(cle[1]):
+            continue
+        texte = cle[1]
+        if (cle[0] == "centre" and len(ctr) == 1 and SPLIT_DOT in texte
+                and visual in ("typo_cinetique", "fond_anime", "broll")):
+            texte = max((p.strip() for p in texte.split(SPLIT_DOT)),
+                        key=lambda p: len(mots_ecran(p)))
+        textes.append((float(o.get("t_rel_s") or 0.0), dur, texte))
+    pire = (0, None, [])
+    for s in sorted({t for t, _, _ in textes}):
+        la = [(t, x) for t, f, x in textes if t <= s + 1e-6 and f > s + 1e-6]
+        n = sum(len(mots_ecran(x)) for _, x in la)
+        if n > pire[0]:
+            pire = (n, s, [x for _, x in sorted(la, key=lambda c: c[0])])
+    if pire[0] <= TEXTE_MOTS_MAX:
+        return []
+    return [f"{pire[0]} mots a l'ecran a {pire[1]:.2f} s ("
+            + " + ".join(f"« {x} »" for x in pire[2])
+            + f") : {TEXTE_MOTS_MAX} au plus au meme instant, titre compris (hors graphique "
+              f"chiffre : valeurs, axes, legendes, noms des elements ; source non comprise)"]
+
+
+def part_typo(segments, tl):
+    """(duree en typo_cinetique, duree totale) de l'episode, au montage."""
+    typo = {s["id"] for s in segments if s.get("type_visuel") == "typo_cinetique"}
+    d = sum(r["fin_s"] - r["debut_s"] for r in tl["segments"] if r["id"] in typo)
+    return d, float(tl["duree_totale_s"])
+
+
 # Fichier de police de chaque (famille, graisse) que le moteur emploie :
 # style.POLICES_FICHIERS (Fraunces, Inter, Inter Display, dans assets/polices),
 # plus les polices Windows encore admises. Une police absente de ces tables est
@@ -1254,6 +1358,10 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     # Encarts d'un plan manim : deux au plus, aucun ne reprend la voix.
     for x in fautes_encarts(seg):
         noter_t(x)
+    # Budget de texte (12/12/2026) : trois mots au plus au meme instant, titre
+    # compris, toutes familles et typographie.
+    for x in fautes_budget_texte(seg, cues, objets, dur):
+        noter_t(x)
     # Scene : trois mots au plus, objets dans l'image et ecartes, camera
     # legere (famille_scene.fautes_scene).
     scene_ = (seg.get("manim_brief") or {}).get("composant") == "Scene"
@@ -1637,6 +1745,16 @@ def main():
         print("\n  sens : une perte en NEG avec son signe moins, un gain en ambre avec son "
               "signe plus (bloquant)")
         print("\n".join(lignes_s))
+        # Part de la typographie (12/12/2026) : signalee au-dela d'un quart de
+        # la duree de l'episode, sans bloquer.
+        d_typo, d_tot = part_typo(segments, tl)
+        part = d_typo / d_tot if d_tot else 0.0
+        print(f"\n  typographie : {d_typo:.1f} s sur {d_tot:.1f} s, soit "
+              f"{100 * part:.1f} % de l'episode (signalee au-dela de "
+              f"{100 * TYPO_PART_MAX:.0f} %)".replace(".", ","))
+        if part > TYPO_PART_MAX:
+            print(f"[ATTENTION] typo_cinetique : {100 * part:.1f} % de la duree de l'episode, "
+                  f"plus d'un quart".replace(".", ","), file=sys.stderr)
         refus = []
         for f, refuser in ((fautes, refuser_nouveaute), (fautes_p, refuser_placement),
                            (fautes_s, refuser_sens)):
