@@ -30,4 +30,5 @@ dossier.
 | `sprout.svg` | croissance, intérêts |
 | `trending-up.svg` | hausse |
 | `user.svg` | épargnant |
+| `vault.svg` | coffre-fort, dépositaire (distinct de `landmark`, la Bourse), ajouté le 13/12/2026 |
 | `wallet.svg` | portefeuille, enveloppe |

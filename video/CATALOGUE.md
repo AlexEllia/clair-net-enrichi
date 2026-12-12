@@ -1349,8 +1349,10 @@ décide. Cela ne dispense pas de R5 : une première valeur tôt reste la règle.
 **Pictogrammes disponibles** (Lucide, licence ISC, `video/pictos/lucide/`) :
 `banknote`, `building-2`, `calendar`, `coins`, `flag`, `hand-coins`, `hotel`,
 `hourglass`, `house`, `landmark`, `percent`, `piggy-bank`, `sprout`,
-`trending-up`, `user`, `wallet`. Aucun autre : un nom absent de cette liste
-est refusé.
+`trending-up`, `user`, `vault`, `wallet`. Aucun autre : un nom absent de
+cette liste est refusé. `vault` (coffre-fort) figure un dépositaire, une
+garde ; `landmark` (bâtiment à colonnes), une banque ou une institution,
+comme la Bourse : ne pas les employer l'un pour l'autre.
 
 **Exemple réel** — le plan pilote S02 de l'EP001c, validé à l'écran le
 17/10/2026, puis dans sa version 2 le 18/10/2026 (structure construite
