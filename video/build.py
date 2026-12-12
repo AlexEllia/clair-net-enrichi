@@ -135,10 +135,23 @@ def _render_un(seg, dur, out_dir, media_dir, width, height):
         fautes, lignes = fautes_contraste(seg, dur, dest)
         print(f"{seg['id']} : contraste des textes, mesure au rendu", flush=True)
         for x in lignes:
-            print(x, flush=True)
+            print(_ascii(x), flush=True)
         if fautes:
-            raise SystemExit(f"{seg['id']} : REFUS - " + " ; ".join(fautes))
+            raise SystemExit(_ascii(f"{seg['id']} : REFUS - " + " ; ".join(fautes)))
     return dest
+
+
+def _ascii(s):
+    """Une ligne de journal en ASCII, comme les autres messages du moteur : les
+    textes cites (« New York », « donnee ») s'y ecrivent sans accent ni
+    guillemet francais, lisibles quel que soit l'encodage du lecteur
+    (PowerShell 5.1 lit un journal sans BOM en cp1252)."""
+    import unicodedata
+    s = str(s).replace("\u00ab ", '"').replace(" \u00bb", '"').replace("\u00ab", '"').replace("\u00bb", '"').replace("\u2019", "'")
+    s = s.replace("\u202f", " ").replace("\u00a0", " ").replace("\u2192", "->")
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c)).encode(
+        "ascii", "replace").decode("ascii")
 
 
 def conform(src, d, dest, frames):

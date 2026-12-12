@@ -1,6 +1,6 @@
 {
  "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
- "courante": 1,
+ "courante": 2,
  "versions": [
   {
    "version": 1,
@@ -16,6 +16,192 @@
     "largeur": 960,
     "hauteur": 540,
     "md5": "5e33fb2093cbb7366d8b8f5b027b10b5"
+   },
+   "segment": {
+    "id": "essai_scene_sablier",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Scene",
+     "objets": [
+      {
+       "forme": "hourglass",
+       "position": [
+        -2.2,
+        -1.75
+       ],
+       "taille": 2.8
+      },
+      {
+       "forme": "calendar",
+       "position": [
+        2.6,
+        -1.75
+       ],
+       "taille": 1.8
+      }
+     ],
+     "actions": [
+      {
+       "action": "apparaitre",
+       "objet": 1
+      },
+      {
+       "action": "s_ecouler",
+       "objet": 1,
+       "jusqu_a": 0.33
+      },
+      {
+       "action": "apparaitre",
+       "objet": 2
+      },
+      {
+       "action": "s_effeuiller",
+       "objet": 2,
+       "pages": 4
+      },
+      {
+       "action": "s_ecouler",
+       "objet": 1,
+       "jusqu_a": 0.7
+      },
+      {
+       "action": "s_ecouler",
+       "objet": 1,
+       "jusqu_a": 1.0
+      },
+      {
+       "action": "s_allumer",
+       "objet": 1,
+       "nature": "gain"
+      }
+     ],
+     "camera": {
+      "zoom": 1.08,
+      "vers": 1,
+      "duree": 3.0
+     },
+     "revelations": [
+      {
+       "element": "action_1",
+       "t_rel_s": 0.4,
+       "declencheur": "Le temps"
+      },
+      {
+       "element": "action_2",
+       "t_rel_s": 1.4,
+       "declencheur": "temps"
+      },
+      {
+       "element": "action_3",
+       "t_rel_s": 5.2,
+       "declencheur": "Mois"
+      },
+      {
+       "element": "action_4",
+       "t_rel_s": 6.3,
+       "declencheur": "apres mois"
+      },
+      {
+       "element": "action_5",
+       "t_rel_s": 6.3,
+       "declencheur": "apres mois"
+      },
+      {
+       "element": "action_6",
+       "t_rel_s": 10.2,
+       "declencheur": "Vingt ans"
+      },
+      {
+       "element": "camera",
+       "t_rel_s": 10.2,
+       "declencheur": "Vingt ans"
+      },
+      {
+       "element": "action_7",
+       "t_rel_s": 12.6,
+       "declencheur": "grandi"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "objet_1",
+      "t_rel_s": 10.4,
+      "declencheur": "Vingt ans",
+      "texte_fr": "20 ans"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.8,
+     "Geste"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.4,
+     3.6,
+     "Geste"
+    ],
+    [
+     5.2,
+     0.9,
+     "Geste"
+    ],
+    [
+     6.3,
+     3.7,
+     "Geste"
+    ],
+    [
+     6.3,
+     3.7,
+     "GesteEphemere+GesteEphemere+GesteEphemere+GesteEphemere"
+    ],
+    [
+     10.2,
+     2.2,
+     "Geste"
+    ],
+    [
+     10.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     12.6,
+     1.5,
+     "Geste"
+    ]
+   ],
+   "archivee_le": "12/12/2026",
+   "archivee_pour": "Scene du 12/12/2026 : s_allumer neutre en vert d'eau (plus d'ambre), eclairage sans recoloration du remplissage ; pas encore vue a l'ecran"
+  },
+  {
+   "version": 2,
+   "validee_le": "12/12/2026",
+   "motif": "Scene du 12/12/2026 : s_allumer neutre en vert d'eau (plus d'ambre), eclairage sans recoloration du remplissage ; pas encore vue a l'ecran",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 14.5,
+   "images": 435,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "8ea4618cae2b747e89813b01a707d41a"
    },
    "segment": {
     "id": "essai_scene_sablier",
