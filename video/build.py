@@ -1745,17 +1745,22 @@ def main():
         print("\n  sens : une perte en NEG avec son signe moins, un gain en ambre avec son "
               "signe plus (bloquant)")
         print("\n".join(lignes_s))
-        # Part de la typographie (12/12/2026) : signalee au-dela d'un quart de
-        # la duree de l'episode, sans bloquer.
+        # Part de la typographie (12/12/2026) : un quart de la duree de
+        # l'episode au plus ; refus pour un script au catalogue actuel,
+        # remarque pour un script anterieur (decision d'Alexandre).
         d_typo, d_tot = part_typo(segments, tl)
         part = d_typo / d_tot if d_tot else 0.0
         print(f"\n  typographie : {d_typo:.1f} s sur {d_tot:.1f} s, soit "
-              f"{100 * part:.1f} % de l'episode (signalee au-dela de "
-              f"{100 * TYPO_PART_MAX:.0f} %)".replace(".", ","))
-        if part > TYPO_PART_MAX:
-            print(f"[ATTENTION] typo_cinetique : {100 * part:.1f} % de la duree de l'episode, "
-                  f"plus d'un quart".replace(".", ","), file=sys.stderr)
+              f"{100 * part:.1f} % de l'episode ({100 * TYPO_PART_MAX:.0f} % au plus, "
+              f"{'bloquant' if actuel else 'remarque : script anterieur'})".replace(".", ","))
         refus = []
+        if part > TYPO_PART_MAX:
+            msg = (f"typo_cinetique : {100 * part:.1f} % de la duree de l'episode "
+                   f"({d_typo:.1f} s sur {d_tot:.1f} s), plus d'un quart".replace(".", ","))
+            if actuel:
+                refus.append(f"REFUS - {msg}")
+            else:
+                print(f"       remarque : {msg}")
         for f, refuser in ((fautes, refuser_nouveaute), (fautes_p, refuser_placement),
                            (fautes_s, refuser_sens)):
             if f:

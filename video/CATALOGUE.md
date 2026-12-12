@@ -219,8 +219,9 @@ antérieure du catalogue, il le signale seulement : un épisode publié se
 re-rend toujours).
 
 **La typographie, un quart de l'épisode au plus.** `make check` donne la part
-de `typo_cinetique` dans la durée de l'épisode et la signale au-delà d'un
-quart, sans bloquer (EP003 : 52 %).
+de `typo_cinetique` dans la durée de l'épisode et refuse au-delà d'un quart
+(pour un script écrit contre une version antérieure du catalogue, il le
+signale seulement ; EP003 : 52 %).
 
 Les exemples de ce catalogue ont été raccourcis le 12/12/2026 ; leurs plans
 d'essai figés gardent leurs anciens textes (figés au pixel près) et sont

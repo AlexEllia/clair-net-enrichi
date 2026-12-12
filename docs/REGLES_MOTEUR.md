@@ -823,16 +823,20 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   - Refus pour un script au catalogue actuel et un plan d'essai, remarque
     pour un script antérieur (`noter_t`) : l'EP003 passe le check (29 plans
     signalés sur 29, de 4 à 17 mots).
-  - **Part de la typographie** : `make check` l'écrit toujours et la
-    signale (`[ATTENTION]`, non bloquant) au-delà d'un quart de la durée
-    de l'épisode, au montage. EP003 : 285,4 s sur 549,0 s, 52,0 %.
+  - **Part de la typographie** : `make check` l'écrit toujours ; au-delà
+    d'un quart de la durée de l'épisode, au montage, refus pour un script
+    au catalogue actuel, remarque pour un script antérieur (décision
+    d'Alexandre du 12/12/2026). EP003 : 285,4 s sur 549,0 s, 52,0 %,
+    remarque ; vérifié en refus sur une copie temporaire de l'EP003 marquée
+    au catalogue actuel.
   - Exemples du catalogue raccourcis. Plans d'essai figés : leurs textes ne
     changent pas (rien ne change au rendu ; calendriers identiques), mais
     `controle.py` en refuse désormais 28 sur 35 sur ce point (passent : les
     cinq `Scene`, `image_bourse`, `manque_grille_icones`). **Conséquence** :
     `--nouvelle-version` d'un de ces plans est refusée par `_essai_refus`
-    tant que son texte n'est pas raccourci (ou qu'il n'entre pas dans
-    `REFUS_ANCIENS`) — à décider avant le prochain changement de rendu.
+    tant que son texte n'est pas raccourci. **Décision d'Alexandre
+    (12/12/2026)** : on raccourcit leurs textes lors de leur prochaine
+    version ; aucun n'entre dans `REFUS_ANCIENS`.
   *Pourquoi* : l'EP003 montrait jusqu'à 17 mots à la fois, et sa
   typographie tenait plus de la moitié de l'épisode.
 
