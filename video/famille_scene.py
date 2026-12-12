@@ -686,7 +686,9 @@ def Scene(seg, cues):
                 b["niv"] = min(cible, a0["niv"])
                 anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(
                     a0, b, rate_functions.smooth(min(u / 0.45, 1.0)))))
-                eph, lieu, flaques = _pieces_qui_fondent(o, a0, npc)
+                autres = [x.boite(dict(x.etat, op=1.0), halo=True) for x in objets
+                          if x is not o and x.k in entres]
+                eph, lieu, flaques = _pieces_qui_fondent(o, a0, npc, autres)
                 anims += [GesteEphemere(x) for x in eph]
                 infos["sens"].append((key, "perte", flaques))
                 infos.setdefault("flaques", []).append((f"{key} (pieces qui fondent)",
@@ -1097,15 +1099,50 @@ def _pieces_dans(o, e, npc, rt, couleur):
     return out
 
 
-def _pieces_qui_fondent(o, e, npc):
-    """Des pieces sortent de la tirelire, tombent a cote et fondent (NEG)."""
+FLAQUE_LARG = 1.35      # une piece fondue s'etale (largeur) ...
+FLAQUE_HAUT = 0.32      # ... et s'affaisse (hauteur)
+
+
+def _flaque(r, x, sol):
+    """La flaque d'une piece fondue, telle que le dessin la laisse."""
+    return Circle(radius=r, stroke_width=0, fill_color=NEG, fill_opacity=1) \
+        .move_to([x, sol + r, 0]) \
+        .stretch(FLAQUE_HAUT, 1, about_point=[x, sol, 0]) \
+        .stretch(FLAQUE_LARG, 0, about_point=[x, sol, 0])
+
+
+def _places_flaques(o, e, npc, r, cote):
+    """Les x des flaques d'un cote de l'objet (1 a droite, -1 a gauche) et
+    leur boite (x0, x1, y0, y1)."""
+    x_bord = e["x"] + cote * (o.largeur() * e["s"] / 2 + 0.5)
+    xs = [x_bord + cote * j * (2.6 * r) for j in range(npc)]
+    sol = e["y"]
+    demi = FLAQUE_LARG * r
+    return xs, (min(xs) - demi, max(xs) + demi, sol, sol + 2 * r * FLAQUE_HAUT)
+
+
+def _pieces_qui_fondent(o, e, npc, autres=()):
+    """Des pieces sortent de la tirelire, tombent a cote et fondent (NEG).
+
+    Elles tombent du cote ou il y a la place (decision d'Alexandre du
+    12/12/2026) : a droite si les flaques y restent dans l'image, a la marge
+    pres, et loin des autres objets (halos compris) ; sinon a gauche. Si
+    aucun cote ne convient, a droite, et `make check` refuse."""
+    from components import MARGE_ENCART as m
     fente = _fente(o, e)
     r = 0.24 * o.h / HAUTEUR
     sol = e["y"]
-    x_bord = e["x"] + o.largeur() * e["s"] / 2 + 0.5
+
+    def libre(b):
+        if b[0] < -FW / 2 + m or b[1] > FW / 2 - m:
+            return False
+        return not any(max(b[0], a[0]) - min(b[1], a[1]) < m and
+                       max(b[2], a[2]) - min(b[3], a[3]) < m for a in autres)
+    xs = next((xs for xs, b in (_places_flaques(o, e, npc, r, c) for c in (1, -1))
+               if libre(b)), _places_flaques(o, e, npc, r, 1)[0])
     eph, flaques, boites = [], [], []
     for j in range(npc):
-        x_fin = x_bord + j * (2.6 * r)
+        x_fin = xs[j]
         d0 = j * 0.10
 
         def dessin(u, j=j, x_fin=x_fin, d0=d0):
@@ -1128,8 +1165,7 @@ def _pieces_qui_fondent(o, e, npc):
             # La flaque reste visible : la perte ne disparait pas de l'image.
             return _alpha(p, 1.0 - 0.4 * rate_functions.smooth(max(0.0, (m - 0.5) / 0.5)))
         eph.append(Ephemere(dessin))
-        rouge = Circle(radius=r, stroke_width=0, fill_color=NEG,
-                       fill_opacity=1).move_to([x_fin, sol + r, 0])
+        rouge = _flaque(r, x_fin, sol)
         flaques.append(rouge)
         boites.append(rouge)
     g = VGroup(*boites)
@@ -1204,6 +1240,12 @@ def fautes_scene(seg, cues):
         if b[0] < lim[0] or b[1] > lim[1] or b[2] < lim[2] or b[3] > lim[3]:
             fautes.append(f"objet_{k} sort de l'image ou en serre le bord de moins de "
                           f"{m:.2f}".replace(".", ","))
+    # Les flaques d'un `fondre` restent visibles jusqu'a la fin : comme un
+    # objet, a la marge du bord au moins (decision du 12/12/2026).
+    for nom, b in infos.get("flaques", []):
+        if b[0] < lim[0] or b[1] > lim[1] or b[2] < lim[2] or b[3] > lim[3]:
+            fautes.append(f"{nom} : les flaques sortent de l'image ou en serrent le bord de "
+                          f"moins de {m:.2f}".replace(".", ","))
     ks = sorted(env)
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
@@ -1248,6 +1290,7 @@ def fautes_scene(seg, cues):
             return ((b[0] - cx) * z, (b[1] - cx) * z, (b[2] - cy) * z, (b[3] - cy) * z)
         fixes = [(l, t) for l, t in _libelles_t(cues) if _fixe(l)]
         mobiles = [(f"objet_{k}", ecran(v), m) for k, v in env.items()] + \
+            [(f"{nom} (flaques)", ecran(v), m) for nom, v in infos.get("flaques", [])] + \
             [(getattr(l, "nom", "libelle"), ecran(_b(l)), 0.0)
              for l, _ in _libelles_t(cues) if not _fixe(l)]
         for nom, b, mm in mobiles:

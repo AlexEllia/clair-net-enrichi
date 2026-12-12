@@ -3068,6 +3068,8 @@ def Comparaison(seg, cues):
 
     base = VGroup(*[Line([X[k] - half, y0, 0], [X[k] + half, y0, 0], stroke_color=RULE,
                          stroke_width=2.4) for k in (1, 2)])
+    for ligne in base:
+        ligne.ligne_base = True     # un cadre d'accent ne passe pas dessous
     divider = DashedLine([x_mid, y0 - 0.1, 0], [x_mid, y_name + 0.2, 0], dash_length=0.10,
                          stroke_color=RULE, stroke_width=1.6)
 
@@ -4979,6 +4981,7 @@ def _accents(seg, cues):
         cadre = SurroundingRectangle(VGroup(*(visibles or membres)),
                                      color=ACCENT_COULEURS[nature], buff=0.16,
                                      stroke_width=2.2, corner_radius=0.08)
+        cadre = _sur_la_base(cues, cadre, ACCENT_COULEURS[nature])
         cadre.nom = f"cadre de {nom} ({cle})"
         garde = pieces | {p for d in deja for p in d}
         anims = []
@@ -5022,6 +5025,59 @@ def _accents(seg, cues):
                 for m in cues.parties.get(c2, []):
                     if m is not None:
                         origines[id(m)] = m.copy()
+
+
+def _lignes_base(cues):
+    """Les lignes de base du plan (barres, jauges) : (x0, x1, y)."""
+    vus, out = set(), []
+    mobs = list(cues.static) + [getattr(a, "mobject", None) for _, anims, _ in cues.items
+                                for a in anims]
+    for m in mobs:
+        if m is None:
+            continue
+        for sm in m.get_family():
+            if getattr(sm, "ligne_base", False) and id(sm) not in vus:
+                vus.add(id(sm))
+                out.append((float(sm.get_left()[0]), float(sm.get_right()[0]),
+                            float(sm.get_center()[1])))
+    return out
+
+
+def _base_sous(cues, b):
+    """La ligne de base sur laquelle repose la boite b (x0, x1, y0, y1) : la plus
+    haute des lignes qu'elle chevauche en x et qui ne sont pas au-dessus de son
+    bas (a 0,05 pres). None s'il n'y en a pas."""
+    ys = [y for x0, x1, y in _lignes_base(cues)
+          if min(x1, b[1]) - max(x0, b[0]) > 1e-6 and y <= b[2] + 0.05]
+    return max(ys) if ys else None
+
+
+def _sur_la_base(cues, cadre, couleur):
+    """Un cadre d'accent ne descend jamais sous la ligne de base des barres
+    (decision d'Alexandre du 12/12/2026, vu sur EP003 S14) : il s'arrete sur
+    elle."""
+    b = (float(cadre.get_left()[0]), float(cadre.get_right()[0]),
+         float(cadre.get_bottom()[1]), float(cadre.get_top()[1]))
+    y = _base_sous(cues, (b[0], b[1], b[2] + 0.16, b[3]))
+    if y is None or b[2] >= y - 1e-6:
+        return cadre
+    neuf = RoundedRectangle(width=b[1] - b[0], height=b[3] - y, corner_radius=0.08,
+                            stroke_color=couleur, stroke_width=2.2, fill_opacity=0)
+    return neuf.move_to([(b[0] + b[1]) / 2, (b[3] + y) / 2, 0])
+
+
+def fautes_cadres_base(cues):
+    """Refus : un cadre d'accent qui passe sous la ligne de base sur laquelle
+    repose son element (12/12/2026)."""
+    out = []
+    for nom, cle, cadre, _ in getattr(cues, "accents", []):
+        b = (float(cadre.get_left()[0]), float(cadre.get_right()[0]),
+             float(cadre.get_bottom()[1]), float(cadre.get_top()[1]))
+        y = _base_sous(cues, (b[0], b[1], b[2] + 0.16, b[3]))
+        if y is not None and b[2] < y - 0.01:
+            out.append(f"cadre de {nom} ({cle}) : il descend de {y - b[2]:.2f} sous la ligne "
+                       f"de base - un cadre d'accent s'arrete sur elle".replace(".", ","))
+    return out
 
 
 def _avec_accents(composant, nom):

@@ -41,8 +41,10 @@ class Frame:
     # -- habillage ------------------------------------------------------------
 
     def baseline(self):
-        return Line(self.pt(self.x0, self.y0), self.pt(self.x1, self.y0),
-                    stroke_color=RULE, stroke_width=2.4)
+        ligne = Line(self.pt(self.x0, self.y0), self.pt(self.x1, self.y0),
+                     stroke_color=RULE, stroke_width=2.4)
+        ligne.ligne_base = True     # un cadre d'accent ne passe pas dessous
+        return ligne
 
     def gridlines(self, values, fmt=None, side=LEFT):
         """Filets horizontaux + libelles de valeur, en gris tres retenu."""

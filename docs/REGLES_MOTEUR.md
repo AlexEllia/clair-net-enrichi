@@ -921,6 +921,23 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
   de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
   restent en typographie dans le script actuel.
+- **Flaques et cadres d'accent** (12/12/2026, après les rendus de S10 et
+  S14 de l'EP003 ; décision d'Alexandre) :
+  - **Flaques** (`famille_scene._pieces_qui_fondent`) : les pièces d'un
+    `fondre` tombent à droite de l'objet si les flaques y restent dans
+    l'image (0,15 du bord) et loin des autres objets entrés (halos compris,
+    0,15) ; sinon à gauche ; sinon à droite, et `make check` refuse. La boîte
+    d'une flaque est celle de son dessin (pièce étalée de 1,35 en largeur,
+    affaissée à 0,32). `make check` refuse des flaques à moins de 0,15 du
+    bord, au repos et au zoom de la caméra. Vu sur S10 (plan b) : flaques à
+    0,05 du bord droit, coupées par la caméra ; elles tombent maintenant à
+    gauche de la tirelire, sans réécriture.
+  - **Cadre d'accent** (`components._sur_la_base`) : il ne descend jamais
+    sous la ligne de base sur laquelle repose son élément (lignes marquées
+    `ligne_base` : `Frame.baseline`, bases de `Comparaison`) ; il s'arrête
+    sur elle. `make check` refuse le contraire
+    (`components.fautes_cadres_base`). Vu sur S14 (plan b) : le cadre de
+    « 100 » descendait de 0,16 sous la base.
 - **Images d'un épisode** (12/12/2026, décision d'Alexandre ;
   `famille_image.dossier_images`) : pour un segment d'épisode, le moteur
   cherche l'image dans `episodes/EPxxx/images/` de cet épisode, **et

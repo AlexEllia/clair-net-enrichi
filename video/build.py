@@ -1382,6 +1382,9 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     # compris, toutes familles et typographie.
     for x in fautes_budget_texte(seg, cues, objets, dur):
         noter_t(x)
+    # Un cadre d'accent ne passe pas sous la ligne de base (12/12/2026).
+    from components import fautes_cadres_base
+    fautes += fautes_cadres_base(cues)
     # Scene : trois mots au plus, objets dans l'image et ecartes, camera
     # legere (famille_scene.fautes_scene).
     scene_ = (seg.get("manim_brief") or {}).get("composant") == "Scene"

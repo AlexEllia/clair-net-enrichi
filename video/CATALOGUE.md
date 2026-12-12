@@ -287,7 +287,9 @@ souligne au même mot. Chaque famille a les siennes :
   dans la couleur de sa nature** (ambre pour un gain, `NEG` pour une perte,
   `MANQUE` pour un manque à gagner, clair pour un élément neutre). Cet état
   **dure jusqu'à la fin du plan**. Au second accent, le premier élément et son
-  cadre restent présents.
+  cadre restent présents. **Le cadre ne descend jamais sous la ligne de base**
+  sur laquelle repose une barre ou une jauge : il s'arrête sur elle ; `make
+  check` refuse le contraire.
 - `accent_k` est une **révélation** (R4, R6) : écris-lui un `declencheur`, sur
   le mot de la conclusion qui désigne l'élément. **Deux accents au plus par
   plan** ; `make check` refuse le troisième, et vérifie la couleur du cadre
@@ -2150,7 +2152,7 @@ overlay.
 | `se_remplir` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0,85), `pieces` | Le niveau monte jusqu'à `niveau` ; avec `pieces`, autant de pièces tombent dans la fente pendant ce temps. |
 | `se_vider` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0) | Le niveau descend. |
 | `grandir`, `retrecir` | ponctuelle (0,9 s) | tout objet | `facteur` (1,25 ; 0,75) | L'objet change de taille, posé sur sa base. |
-| `fondre` | ponctuelle (2,4 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. |
+| `fondre` | ponctuelle (2,4 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. Les pièces tombent à droite, ou **à gauche si la place manque à droite** (flaques dans l'image à 0,15 du bord, loin des autres objets, halos compris). `make check` refuse des flaques à moins de 0,15 du bord, comme un objet, et au zoom de la caméra. |
 | `glisser_vers` | ponctuelle (1,2 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. Vers un objet, il s'arrête à 0,6 de lui et **à plus de 0,15 halos compris** ; une action écrite après (l'un grandit) peut encore les rapprocher : `make check` le refuse. |
 | `s_ecouler` | continue (6 s au plus) | `hourglass` | `jusqu_a` : part du sable passée en bas, de 0 à 1 | Le sable coule, avec son filet, jusqu'à `jusqu_a`. Sur trois phrases : trois actions, 0,33, 0,7, 1. |
 | `s_effeuiller` | continue (6 s au plus) | `calendar` | `pages` (3) | Les feuilles se détachent une à une et s'envolent. |
@@ -2194,6 +2196,7 @@ la place de l'étiquette. Pas d'encart `centre`, pas de légende, pas de bulle.
 **Ce que vérifie `make check`** : 1 à 3 objets ; chaque objet dans l'image
 et à 0,15 au moins du bord et des autres objets, dans **tous** les états
 qu'il prend (une tirelire qui grandit compte à sa plus grande taille) ;
+les flaques d'un `fondre`, à 0,15 du bord au moins ;
 entre deux objets, **halos compris** (un objet allumé compte avec son
 halo) ; un objet allumé garde un niveau lisible ;
 l'étiquette ne recouvre aucune partie d'un objet, ni rien de ce qui bouge
