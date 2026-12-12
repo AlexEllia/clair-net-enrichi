@@ -921,6 +921,17 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
   de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
   restent en typographie dans le script actuel.
+- **Plan b : élément pendant le fondu d'entrée** (12/12/2026, décision
+  d'Alexandre ; `briefs.sous_plans`, `build.collisions`) : une révélation du
+  plan b dont le mot tombe entre le début du fondu et sa fin (0,4 s) est
+  posée à la fin du fondu (`FONDU_PLANS`), au lieu d'être refusée ; le plan
+  garde la trace sous `_recales`. Refus seulement si elle n'arrive plus avant
+  la révélation suivante. Les overlays (titre, noms, source) ne sont pas
+  touchés : ils entrent avec le plan (`essai_deux_plans` les pose dans le
+  fondu). *Pourquoi* : le décalage écrit à la main sur S20 (image à 12,9 s
+  au lieu de 12,86 s, sur son mot) serait annulé par un nouveau recalage sur
+  l'audio. La règle du 17/11/2026 (premier tracé après le titre et les axes)
+  reste.
 - **Flaques et cadres d'accent** (12/12/2026, après les rendus de S10 et
   S14 de l'EP003 ; décision d'Alexandre) :
   - **Flaques** (`famille_scene._pieces_qui_fondent`) : les pièces d'un

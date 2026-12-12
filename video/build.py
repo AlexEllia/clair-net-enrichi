@@ -1428,6 +1428,20 @@ def collisions(seg, dur, ep_dir=None, strict=True):
         elif min(t_titre) > TITRE_AVANT + 1e-6:
             noter_t(f"titre pose a {min(t_titre):.2f} s : un titre de plan manim apparait dans "
                     f"la premiere seconde ({TITRE_AVANT:.0f} s au plus) et reste tout le plan")
+    # Plan b : un element dont le mot tombait pendant le fondu d'entree est pose
+    # a la fin du fondu (briefs.sous_plans, 12/12/2026) ; refuse seulement s'il
+    # n'arrive plus avant l'element suivant.
+    if seg.get("_recales"):
+        from briefs import FONDU_PLANS
+        revs = [(r["element"], float(r["t_rel_s"]))
+                for r in (seg.get("manim_brief") or {}).get("revelations") or []]
+        for el, t_mot in seg["_recales"]:
+            suivants = [(t, e) for e, t in revs if e != el and t > t_mot + 1e-6]
+            if suivants and min(suivants)[0] <= FONDU_PLANS + 1e-6:
+                t_s, e_s = min(suivants)
+                noter_t(f"{el} : son mot tombe pendant le fondu d'entree ({t_mot:.2f} s apres "
+                        f"son debut) ; pose a la fin du fondu ({FONDU_PLANS:.2f} s), il "
+                        f"n'arrive plus avant {e_s} ({t_s:.2f} s)")
     # Second plan d'un segment : aucun trace ne commence avant que le plan soit
     # entre - fondu enchaine fini, titre et axes en place (regle du 17/11/2026).
     if seg.get("_plan") == "b" and cues.meta.get("first_data") is not None:

@@ -352,6 +352,12 @@ parlé : même identifiant, même audio, même `vo_fr`.
   son mot, une vague de `Grille` sur son mot : laisse donc ce temps entre le
   `declencheur` du plan et sa première valeur. `make check` refuse sinon, en
   donnant les instants.
+- **Un élément dont le mot tombe pendant le fondu d'entrée** (une révélation
+  du plan b entre son début et 0,4 s) **est posé à la fin du fondu**, quand
+  le plan est en place : écris son mot tel que la voix le dit, le recalage
+  sur l'audio peut le garder. `make check` ne refuse que s'il n'arrive plus
+  avant l'élément suivant (deux révélations dans le fondu). Les textes
+  (titre, noms, source) restent à leur instant : ils entrent avec le plan.
 - **Chaque plan est jugé comme un plan entier** : placement, sens, encarts
   (deux au plus par plan), **son titre** (`titre_haut`, dans la première
   seconde *du plan* : pour le plan b, dans la seconde qui suit le début du
@@ -2300,8 +2306,8 @@ et monte vers lui.
 
 Le plan b reprend la tirelire au niveau 0,6 et allumée, comme le plan a la
 laisse (son `se_remplir` monte à 0,6, son `s_allumer` est neutre) ; même
-`position`, même `taille`, même plafond. La première action du plan b vient
-**après le fondu enchaîné** (0,4 s après son déclencheur au moins).
+`position`, même `taille`, même plafond. Une action dont le mot tombe
+pendant le fondu enchaîné est posée à sa fin (0,4 s).
 Validé à l'écran le 12/12/2026 sur cet essai.
 
 Validée à l'écran le 11/12/2026 sur ses plans d'essai

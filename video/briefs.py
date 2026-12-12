@@ -355,15 +355,29 @@ def sous_plans(seg, dur):
         overlays = brief.pop("overlay_texte", None) or []
         for k in _CLES_PLAN:
             brief.pop(k, None)
+        recales = []
         for r in (brief.get("revelations") or []) + overlays:
             t = float(r["t_rel_s"]) - t0
             if t < -1e-6:
                 avant.append(r.get("element") or f"{r.get('ancre')} « {r.get('texte_fr')} »")
-            r["t_rel_s"] = round(max(t, 0.0), 3)
+            t = max(t, 0.0)
+            # Plan b : un element dont le mot tombe pendant le fondu d'entree
+            # se pose quand le plan est en place, a la fin du fondu (decision
+            # d'Alexandre du 12/12/2026 : un decalage ecrit a la main serait
+            # annule par le recalage sur l'audio). Le controle refuse s'il
+            # n'arrive plus avant l'element suivant (build.collisions).
+            # Les textes (titre, noms, source) entrent avec le plan, pendant le
+            # fondu : ils restent a leur instant.
+            if suffixe == "b" and r.get("element") and t < FONDU_PLANS - 1e-6:
+                recales.append((r["element"], round(t, 3)))
+                t = FONDU_PLANS
+            r["t_rel_s"] = round(t, 3)
         plan = {k: v for k, v in seg.items() if k not in ("manim_brief", "overlay_texte",
                                                            "_voix")}
         plan.update(id=f"{sid}{suffixe}", manim_brief=brief, overlay_texte=overlays,
                     _plan=suffixe, _plan_debut=t0)
+        if recales:
+            plan["_recales"] = recales
         if voix:
             v = dict(voix)
             for k in ("character_start_times_seconds", "character_end_times_seconds"):
