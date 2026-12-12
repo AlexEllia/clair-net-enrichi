@@ -782,8 +782,7 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   0,04/s au plus ; centre à 0,45 unité/s au plus ; jamais de bord vide,
   `cadre_utile` écarte les marges d'un scan). Désigner = assombrir doucement
   le reste (`zone_k`, 58 %, bord doux), sans bulle ni flèche. Licence :
-  l'image et sa ligne dans le `credits.md` de son dossier (`images/`, ou
-  `video/outils/essais/images/` pour les essais), domaine public, CC0 ou
+  l'image et sa ligne dans le `credits.md` de son dossier, domaine public, CC0 ou
   fourni par l'utilisateur, sinon le build s'arrête ; crédit automatique en
   pied à droite. **R6** : le mouvement fait vivre l'écran, mais 8 s au plus
   sans zone nouvelle. **Titre facultatif** ; légende facultative de lieu et
@@ -922,6 +921,16 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
   de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
   restent en typographie dans le script actuel.
+- **Images d'un épisode** (12/12/2026, décision d'Alexandre ;
+  `famille_image.dossier_images`) : pour un segment d'épisode, le moteur
+  cherche l'image dans `episodes/EPxxx/images/` de cet épisode, **et
+  seulement là**, avec le `credits.md` de ce dossier. Le segment porte son
+  dossier d'épisode sous `_ep` (posé par `briefs.with_voice`, propagé aux
+  plans a et b). `video/outils/essais/images/` reste réservé aux plans
+  d'essai (`"role": "essai"`, ou un identifiant `essai_…`, comme les
+  références figées). Plus de dossier `images/` à la racine, ni de variable
+  `CNE_IMAGES`. Un segment sans épisode ni rôle d'essai n'a pas d'images : le
+  build s'arrête.
 - **Scene, scène continue d'un plan à l'autre** (12/12/2026, demande
   d'Alexandre, point 3 ; pilote, puis **validé à l'écran le 12/12/2026** sur
   `scene_suite` et sorti du verrou : `_pilote` n'est plus exigé, fiche au

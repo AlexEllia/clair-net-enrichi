@@ -2359,9 +2359,11 @@ départ à un cadrage d'arrivée (zoom et centre), du début à la fin du plan.
 Pour désigner une zone, le reste de l'image **s'assombrit doucement**, sans
 bulle ni flèche. Le crédit s'écrit en petit en pied d'image.
 
-**L'image et sa licence.** Le fichier est dans `images/` (épisodes) ou
-`video/outils/essais/images/` (plans d'essai du moteur), avec sa ligne dans
-le `credits.md` **du même dossier** :
+**L'image et sa licence.** Pour un segment d'épisode, le fichier est dans
+`episodes/EPxxx/images/` **de son épisode, et seulement là**, avec sa ligne
+dans le `credits.md` **de ce dossier**. `video/outils/essais/images/` est
+réservé aux plans d'essai du moteur. Il n'y a pas de dossier `images/` à la
+racine :
 
 | Fichier | Titre | Auteur | Source | Licence | (liens…) |
 |---|---|---|---|---|---|
@@ -2378,7 +2380,7 @@ Les colonnes de liens sont libres (Library of Congress, Wikimedia Commons…).
 
 | Paramètre | Obligatoire | Valeurs admises | Effet |
 |---|---|---|---|
-| `image` | **oui** | nom d'un fichier | L'image, cherchée dans `images/` puis `video/outils/essais/images/`. |
+| `image` | **oui** | nom d'un fichier | L'image, cherchée dans `episodes/EPxxx/images/` de l'épisode, et seulement là. |
 | `ken_burns` | **oui** | `{"depart": {"zoom": z, "centre": [u, v]}, "arrivee": {…}}` | Les deux cadrages. `centre` : le point de l'image mis au centre de l'écran, en part de la largeur et de la hauteur du fichier, depuis le coin haut gauche (`[0.5, 0.5]` : le milieu). `zoom` : de **1** (la partie utile couvre juste l'écran) à **1,35**. Le mouvement suit une courbe douce de l'entrée de l'image à la fin du plan. |
 | `cadre_utile` | non | `[u0, v0, u1, v1]` | La part du fichier qui est la photo, sans les marges d'un tirage ou d'un scan (tout le fichier par défaut). Le cadrage n'en sort jamais. |
 | `zones` | non | `[{"rect": [u0, v0, u1, v1]}]` | Les zones à désigner, dans l'ordre, mesurées sur le fichier entier. Sur `zone_k`, le reste de l'image s'assombrit (58 %, bord doux) en 0,9 s ; la zone suivante prend la place de la précédente en glissant. |

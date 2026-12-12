@@ -1,7 +1,8 @@
 """Famille Image : une image fixe en Ken Burns (essai depuis le 11/12/2026).
 
-Une image du dossier `images/` (ou, pour les plans d'essai du moteur,
-`video/outils/essais/images/`), inscrite au `credits.md` de son dossier sous
+Une image du dossier `images/` de son episode (`episodes/EPxxx/images/`) ou,
+pour un plan d'essai du moteur, de `video/outils/essais/images/`, et de lui
+seul (12/12/2026), inscrite au `credits.md` de ce dossier sous
 une licence admise (domaine public, CC0, fourni par l'utilisateur). Elle couvre
 l'image entiere et se deplace lentement d'un cadrage de depart a un cadrage
 d'arrivee (zoom et centre), sur toute la duree du plan. Pour designer une
@@ -15,7 +16,6 @@ ImageMobject deplace par la camera Cairo. L'assombrissement et les degrades
 de lisibilite (bandeau de pied, degrade du titre) sont composes dans le meme
 tableau.
 """
-import os
 import re
 import unicodedata
 from functools import lru_cache
@@ -27,23 +27,34 @@ from manim import LEFT, Animation, ImageMobject, VectorizedPoint, config, rate_f
 from style import BG, INK, INK_SOFT, FW, FH, txt
 
 RACINE = Path(__file__).resolve().parent.parent
-IMAGES = RACINE / "images"
 ESSAIS = RACINE / "video" / "outils" / "essais" / "images"
-CREDITS = IMAGES / "credits.md"
 
 
-def dossiers():
-    """Ou chercher une image, dans l'ordre. CNE_IMAGES : un autre dossier
-    (tests du moteur)."""
-    autre = os.environ.get("CNE_IMAGES")
-    return ([Path(autre)] if autre else []) + [IMAGES, ESSAIS]
+def dossier_images(seg):
+    """Le seul dossier ou chercher les images d'un segment (decision
+    d'Alexandre du 12/12/2026) : `images/` de son episode pour un segment
+    d'episode (`_ep`, pose par briefs.with_voice), video/outils/essais/images/
+    pour un plan d'essai (`"role": "essai"`, ou un identifiant `essai_...` :
+    les references figees gardent leur segment d'origine) ; None sinon. Pas
+    de dossier images/ a la racine."""
+    if seg.get("_ep"):
+        return Path(seg["_ep"]) / "images"
+    if seg.get("role") == "essai" or str(seg.get("id", "")).startswith("essai_"):
+        return ESSAIS
+    return None
 
 
-def trouver(nom):
-    """Le chemin de l'image, ou None."""
-    for d in dossiers():
-        if nom and (d / nom).is_file():
-            return d / nom
+def _lieu(dossier):
+    try:
+        return dossier.relative_to(RACINE).as_posix() + "/"
+    except ValueError:
+        return dossier.as_posix() + "/"
+
+
+def trouver(nom, dossier):
+    """Le chemin de l'image dans `dossier`, ou None."""
+    if nom and dossier is not None and (dossier / nom).is_file():
+        return dossier / nom
     return None
 LICENCES = ("domaine public", "cc0", "fourni par l'utilisateur")
 
@@ -73,11 +84,11 @@ def _plat(s):
     return re.sub(r"\s+", " ", s.replace("’", "'")).strip().lower()
 
 
-def lire_credits(chemin=None):
+def lire_credits(chemin):
     """{fichier: {colonne: valeur}} lu dans le tableau d'un `credits.md`,
     colonnes nommees par l'en-tete (au moins Fichier, Auteur, Source,
     Licence ; d'autres, comme les liens, sont gardees telles quelles)."""
-    chemin = Path(chemin or CREDITS)
+    chemin = Path(chemin)
     out, tete = {}, None
     if not chemin.exists():
         return out
@@ -98,9 +109,9 @@ def lire_credits(chemin=None):
     return out
 
 
-def credits_de(nom):
+def credits_de(nom, dossier):
     """La ligne de credits de l'image, lue dans le credits.md de son dossier."""
-    p = trouver(nom)
+    p = trouver(nom, dossier)
     return lire_credits(p.parent / "credits.md").get(nom) if p else None
 
 
@@ -108,17 +119,20 @@ def licence_admise(lic):
     return _plat(lic) in LICENCES
 
 
-def verifier_image(nom):
+def verifier_image(nom, dossier):
     """Fautes d'une image : absente du dossier, absente des credits, licence
     non admise. [] si elle peut etre montree."""
     fautes = []
+    if dossier is None:
+        return ["image d'un segment sans episode ni role d'essai : aucun dossier d'images "
+                "(episodes/EPxxx/images/, ou video/outils/essais/images/ pour un essai)"]
     if not nom:
-        return ["`image` manque : le nom d'un fichier du dossier images/"]
-    p = trouver(nom)
+        return [f"`image` manque : le nom d'un fichier de {_lieu(dossier)}"]
+    p = trouver(nom, dossier)
     if p is None:
-        return [f"{nom} introuvable (images/, video/outils/essais/images/)"]
-    lieu = f"{p.parent.name}/credits.md"
-    cr = credits_de(nom)
+        return [f"{nom} introuvable dans {_lieu(dossier)}"]
+    lieu = f"{_lieu(dossier)}credits.md"
+    cr = credits_de(nom, dossier)
     if cr is None:
         fautes.append(f"{nom} absente de {lieu} : une image n'est montree qu'avec son "
                       f"auteur, sa source et sa licence")
@@ -275,8 +289,9 @@ def _rgb(h):
 
 def Image(seg, cues):
     """Parametres du brief :
-      image      nom d'un fichier du dossier images/, inscrit a
-                 images/credits.md (domaine public, CC0, fourni par
+      image      nom d'un fichier du dossier images/ de l'episode (pour un
+                 plan d'essai : video/outils/essais/images/), inscrit au
+                 credits.md de ce dossier (domaine public, CC0, fourni par
                  l'utilisateur).
       cadre_utile [u0, v0, u1, v1] : la part de l'image qui est la photo,
                  sans les marges du tirage ou du scan (toute l'image par
@@ -299,7 +314,8 @@ def Image(seg, cues):
     sid = seg.get("id", "?")
     mb = seg["manim_brief"]
     nom = mb.get("image")
-    fautes = verifier_image(nom)
+    dossier = dossier_images(seg)
+    fautes = verifier_image(nom, dossier)
     if fautes:
         _faute(sid, " ; ".join(fautes))
     kb = mb.get("ken_burns") or {}
@@ -316,7 +332,7 @@ def Image(seg, cues):
     cues.meta["first_data"] = t_img
 
     from PIL import Image as PImage
-    chemin = trouver(nom)
+    chemin = trouver(nom, dossier)
     utile = [float(x) for x in mb.get("cadre_utile", [0.0, 0.0, 1.0, 1.0])]
     if len(utile) != 4 or not (0 <= utile[0] < utile[2] <= 1 and 0 <= utile[1] < utile[3] <= 1):
         _faute(sid, "`cadre_utile` attend [u0, v0, u1, v1], des parts de l'image entre 0 et 1")
@@ -341,7 +357,7 @@ def Image(seg, cues):
     # Credit, en petit en pied d'image, a droite ; au-dessus de la source
     # quand il y en a une.
     bas = any(ov.get("ancre") == "bas" for ov in seg.get("overlay_texte") or [])
-    cr = credits_de(nom)
+    cr = credits_de(nom, dossier)
     auteur = cr["auteur"][:1].upper() + cr["auteur"][1:]
     texte = f"{auteur}, {cr['source']}, {_licence_affichee(cr['licence'])}"
     credit = txt(texte, size=SZ_CREDIT, color=INK_SOFT)

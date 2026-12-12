@@ -422,7 +422,7 @@ def composer(seg, dur, ep_dir=None):
     if isinstance((seg.get("manim_brief") or {}).get("plans"), list):
         raise SystemExit(f"{seg.get('id')} : segment a deux plans - chaque plan se compose "
                          f"seul (build.plans_du_segment)")
-    if ep_dir is not None and "_voix" not in seg:
+    if ep_dir is not None and "_ep" not in seg:
         seg = with_voice(seg, ep_dir)
     visual = seg["type_visuel"]
     cues = Cues(dur)
@@ -446,7 +446,7 @@ def plans_du_segment(seg, dur, ep_dir=None):
     from briefs import sous_plans, with_voice
     if not isinstance((seg.get("manim_brief") or {}).get("plans"), list):
         return None
-    if ep_dir is not None and "_voix" not in seg:
+    if ep_dir is not None and "_ep" not in seg:
         seg = with_voice(seg, ep_dir)
     return sous_plans(seg, dur)
 

@@ -47,11 +47,15 @@ def with_voice(seg, ep_dir):
     existe (audio/alignments/Sxx.json). Ce qui se cale sur la voix elle-meme -
     les plans de chaine (mention, ecran_fin), les fins de phrase de Bars - le
     lit la ; sans lui, un instant par defaut ou une estimation depuis les
-    t_rel_s."""
+    t_rel_s.
+
+    Il porte aussi, sous `_ep`, le dossier de son episode : une `Image` y
+    cherche son fichier (images/ de l'episode, et lui seul ; 12/12/2026)."""
+    seg = dict(seg)
+    seg["_ep"] = str(Path(ep_dir))
     p = Path(ep_dir) / "audio" / "alignments" / f"{seg['id']}.json"
     if not p.exists():
         return seg
-    seg = dict(seg)
     seg["_voix"] = json.loads(p.read_text(encoding="utf-8"))
     return seg
 
