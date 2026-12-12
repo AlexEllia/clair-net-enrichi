@@ -1070,6 +1070,9 @@ def collisions(seg, dur, ep_dir=None, strict=True):
             fautes += [f"plan {plan['_plan']} : {x}" for x in f]
             remarques += [f"plan {plan['_plan']} : {x}" for x in r]
             n_e, n_l = n_e + e, n_l + l
+        # Scene continuee d'un plan a l'autre (pilote du 12/12/2026).
+        (pa, _, da), (pb, _, db) = sp[0]
+        fautes += [f"plan b : {x}" for x in fautes_suite(pa, da, pb, db, "plan a", "plan b")]
         return fautes, n_e, n_l, remarques
     cues = composer(seg, dur, ep_dir)
     objets = _objets(cues)
@@ -1444,6 +1447,54 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     return fautes, len(encarts), len(libelles), remarques
 
 
+def fautes_suite(avant, d_avant, apres, d_apres, nom_avant, nom_apres):
+    """Continuite d'une scene (pilote du 12/12/2026) : si `apres` est une Scene
+    qui declare `"suite": true`, elle commence exactement ou `avant` s'arrete
+    (famille_scene.fautes_continuite). [] sinon."""
+    mb = apres.get("manim_brief") or {}
+    if not mb.get("suite"):
+        return []
+    if mb.get("composant") != "Scene":
+        return ["`suite` ne vaut que pour une Scene"]
+    if not apres.get("_pilote"):
+        return ["`suite` est une fonction pilote (12/12/2026), hors catalogue jusqu'a sa "
+                "validation a l'ecran"]
+    if (avant.get("manim_brief") or {}).get("composant") != "Scene" \
+            or avant.get("type_visuel") != "manim":
+        return [f"`suite` : {nom_avant} n'est pas une Scene, il n'y a rien a continuer"]
+    from famille_scene import etat_fin, etat_debut, fautes_continuite
+    try:
+        return fautes_continuite(etat_fin(avant, d_avant), etat_debut(apres, d_apres),
+                                 nom_avant, nom_apres)
+    except SystemExit as e:
+        return [f"continuite non jugee : {e}"]
+
+
+def _bouts_du_segment(seg, dur, ep_dir):
+    """(premier plan, sa duree), (dernier plan, sa duree) d'un segment."""
+    sp = plans_du_segment(seg, dur, ep_dir)
+    if sp:
+        (pa, _, da), (pb, _, db) = sp[0]
+        return (pa, da), (pb, db)
+    return (seg, dur), (seg, dur)
+
+
+def fautes_suites(segments, durations, ep_dir):
+    """Une scene qui continue celle du segment precedent (`suite` dans son
+    premier plan) : continuite jugee entre la fin du precedent et son debut."""
+    out = []
+    for prec, s in zip(segments, segments[1:]):
+        if s.get("type_visuel") != "manim":
+            continue
+        (premier, d1), _ = _bouts_du_segment(s, durations[s["id"]].audio, ep_dir)
+        if not (premier.get("manim_brief") or {}).get("suite"):
+            continue
+        _, (dernier, d0) = _bouts_du_segment(prec, durations[prec["id"]].audio, ep_dir)
+        out += [f"{s['id']} : {x}" for x in fautes_suite(dernier, d0, premier, d1,
+                                                           prec["id"], s["id"])]
+    return out
+
+
 def check_placement(segments, durations, ep_dir, strict=True):
     """Controle bloquant : aucun encart ni libelle ne recouvre quoi que ce
     soit ni ne sort de l'image, a aucun instant (voir `collisions`). Les plans
@@ -1467,6 +1518,11 @@ def check_placement(segments, durations, ep_dir, strict=True):
                       + (f"   << REFUS ({len(f)})" if f else ""))
         lignes += [f"       remarque : {x}" for x in rq]
         fautes += [f"{sid} ({kind}) : {x}" for x in f]
+    # Scene continuee d'un segment a l'autre (pilote du 12/12/2026) : bloquant
+    # quel que soit l'age du script (la fonction est nouvelle).
+    suites = fautes_suites(segments, durations, ep_dir)
+    lignes += [f"  continuite : {x}   << REFUS" for x in suites]
+    fautes += suites
     return lignes, fautes
 
 

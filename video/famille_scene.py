@@ -34,7 +34,7 @@ from manim import (VGroup, VMobject, Circle, Dot, Line, Polygon, Rectangle, Roun
                    rate_functions)
 
 from style import (BG, BG_LIFT, INK, INK_SOFT, MUTED, RULE, CONTRIB, INTEREST, TEAL, NEG,
-                   MANQUE, WHITE_DIM, FW, FH)
+                   MANQUE, WHITE_DIM, FW, FH, SZ_LABEL)
 
 PICTOS = Path(__file__).resolve().parent / "pictos" / "lucide"
 
@@ -69,6 +69,14 @@ ACTIONS = {
 }
 CONTINUOUS_MAX = 6.0
 PUNCTUAL_MAX = 1.5
+# Pilote du 12/12/2026 (sous `_pilote` jusqu'a sa validation a l'ecran) :
+# objets presents des 0 s dans un etat donne, suite d'une scene d'un plan a
+# l'autre, decor `plafond`.
+CLES_ETAT = ("niveau", "allume", "facteur", "sable")
+PLAFOND_RT = 1.0        # le plafond se trace, s'il n'est pas present des 0 s
+PLAFOND_X = FW / 2 - 0.8
+PLAFOND_Y = (-1.2, 2.4)  # au-dessus du sol, sous le titre
+SUITE_TOL = 0.02        # continuite : ecart admis entre fin et debut, en unites
 ECART_HALO = 0.2        # glisser_vers : halos a plus de la marge de 0,15
 NIVEAU_LISIBLE = 0.30   # ecart de couleur minimal entre le niveau et l'eclairage
 # Ce que chaque action demande de son objet.
@@ -416,6 +424,13 @@ class Objet:
     def appliquer(self, e):
         # Les pieces du dessin remplacent celles de l'image precedente (pas de
         # `become`, qui aligne les familles et y laisse des points vides).
+        # Les pieces remplacees deviennent invisibles : Cairo garde la liste
+        # des pieces relevee au depart du jeu, et y redessinerait a chaque
+        # image le dessin de depart d'un objet present des 0 s (un fantome
+        # sous ses gestes ; pilote du 12/12/2026). Chaque dessin est neuf
+        # (pictogrammes copies), rien n'est partage entre deux images.
+        for sm in self.mob.family_members_with_points():
+            sm.set_stroke(opacity=0).set_fill(opacity=0)
         self.mob.submobjects = list(self.rendu(e).submobjects)
 
     def boite(self, e=None, halo=False):
@@ -438,7 +453,11 @@ class Geste(Animation):
 
     def __init__(self, objet, etat, **kw):
         self.objet, self.etat = objet, etat
-        super().__init__(objet.mob, rate_func=linear, introducer=True, **kw)
+        # Un objet present des 0 s (pilote du 12/12/2026) est deja dans la
+        # scene : un geste introducteur l'y rajouterait a son depart, et Cairo
+        # laisserait a l'ecran le dessin d'avant le geste (un fantome).
+        intro = not getattr(objet, "present", False)
+        super().__init__(objet.mob, rate_func=linear, introducer=intro, **kw)
 
     def interpolate_mobject(self, alpha):
         self.objet.appliquer(self.etat(float(alpha)))
@@ -529,11 +548,31 @@ def Scene(seg, cues):
             o.etat["y"] = bal.etat["y"] + p[1] + 0.02 * bal.h
         else:
             o.sur = None
+    # Pilote : un objet present des 0 s, sans animation d'entree, dans l'etat
+    # que donne `etat` (une scene qui continue d'un plan a l'autre).
+    pilote = seg.get("_pilote")
+    presents = set()
+    sens_etat = []
     for o in objets:
         o.repos = dict(o.etat)
+        if o.spec.get("etat") is not None and not o.spec.get("present"):
+            _faute(sid, f"objet_{o.k} : `etat` ne vaut que pour un objet `present` des 0 s")
+        if o.spec.get("present"):
+            if not pilote:
+                _faute(sid, f"objet_{o.k} : `present` est une fonction pilote (12/12/2026), "
+                            f"hors catalogue jusqu'a sa validation a l'ecran")
+            nat = _etat_depart(sid, o, o.spec.get("etat") or {})
+            presents.add(o.k)
+            if nat in ("gain", "perte"):
+                sens_etat.append((f"objet_{o.k}", nat, [_eclairage(o, o.etat)]))
         o.etats = [dict(o.etat)]       # chaque etat tenu, pour les enveloppes
         o.appliquer(o.etat)
         cues.add(o.mob)
+    plafond = _plafond(sid, mb, pilote)
+    # Un objet present des 0 s (pilote du 12/12/2026) est deja dans la
+    # scene : ses gestes ne l'y reintroduisent pas (voir Geste).
+    for o in objets:
+        o.present = o.k in presents
 
     acts = mb.get("actions") or []
     if not acts:
@@ -558,11 +597,15 @@ def Scene(seg, cues):
 
     keys = [f"action_{i}" for i in range(1, len(acts) + 1)]
     cam = mb.get("camera")
-    rev = Reveal(seg, cues, keys, t0=0.6, rt=PUNCTUAL_MAX, margin=0.6)
+    extras = ["plafond"] if plafond and not plafond["present"] else []
+    rev = Reveal(seg, cues, keys, extras=extras, t0=0.6, rt=PUNCTUAL_MAX, margin=0.6)
     cues.meta["frame_end"] = 0.0
     cues.meta["first_data"] = rev.t(keys[0])
-    entres = set()
-    infos = {"objets": objets, "actions": [], "sens": []}
+    entres = set(presents)
+    infos = {"objets": objets, "actions": [], "sens": list(sens_etat), "presents": presents,
+             "plafond": plafond}
+    if plafond:
+        _poser_plafond(seg, cues, rev, plafond)
 
     def boite_etat(o, e):
         return o.boite(e)
@@ -578,6 +621,8 @@ def Scene(seg, cues):
             max(min(rev.caps[key], plafond), MIN_RT)
         rt = min(rt, max(cues.dur - t, MIN_RT))
         if genre == "entree":
+            if o.k in presents:
+                _faute(sid, f"{key} : objet_{o.k} est present des 0 s, il n'entre pas ({nom})")
             if o.k in entres:
                 _faute(sid, f"{key} : objet_{o.k} est deja entre en scene")
             entres.add(o.k)
@@ -771,7 +816,8 @@ def Scene(seg, cues):
                 if part.width > 1e-6 or part.height > 1e-6:
                     cues.obstacles.append((f"objet_{o.k}", _b(part)))
         c = ((x0 + x1) / 2, y0, (x1 - x0) / 2, (y1 - y0) / 2)
-        t_entree = next((x["t"] for x in infos["actions"] if x["objet"] == o.k), 0.0)
+        t_entree = 0.0 if o.k in presents else \
+            next((x["t"] for x in infos["actions"] if x["objet"] == o.k), 0.0)
         # Pose sur un plateau : l'etiquette d'abord du cote exterieur, loin du
         # fleau et des fils.
         ordre = {1: ("gauche", "bas", "haut", "droite"),
@@ -807,6 +853,172 @@ def Scene(seg, cues):
                           "montant": None, "motif": []})
     cues.meta["scene"] = infos
     return VGroup(*[o.mob for o in objets])
+
+
+def _etat_depart(sid, o, etat):
+    """Applique a `o.etat` l'etat de depart d'un objet present des 0 s.
+    Renvoie la nature de son eclairage (None s'il n'est pas allume)."""
+    inconnues = sorted(set(etat) - set(CLES_ETAT))
+    if inconnues:
+        _faute(sid, f"objet_{o.k} : `etat` ne connait que {', '.join(CLES_ETAT)} "
+                    f"(pas {', '.join(inconnues)})")
+    e = o.etat
+    e["op"] = 1.0
+    if "niveau" in etat:
+        if o.forme not in POUR["se_remplir"]:
+            _faute(sid, f"objet_{o.k} : `niveau` ne vaut que pour {', '.join(POUR['se_remplir'])}")
+        niv = float(etat["niveau"])
+        if not 0 <= niv <= 1:
+            _faute(sid, f"objet_{o.k} : niveau {niv:g}, de 0 a 1")
+        e["niv"] = niv
+    if "facteur" in etat:
+        f = float(etat["facteur"])
+        if not 0.3 <= f <= 2.5:
+            _faute(sid, f"objet_{o.k} : facteur {f:g}, de 0,3 a 2,5")
+        e["s"] = e["s"] * f
+    if "sable" in etat:
+        if o.forme != "hourglass":
+            _faute(sid, f"objet_{o.k} : `sable` ne vaut que pour hourglass")
+        r = float(etat["sable"])
+        if not 0 <= r <= 1:
+            _faute(sid, f"objet_{o.k} : sable {r:g} (part passee en bas), de 0 a 1")
+        e["sab"] = 1.0 - r
+    nat = etat.get("allume")
+    if nat in (None, False):
+        return None
+    if nat is True:
+        nat = "neutre"
+    if nat not in NATURES_SCENE:
+        _faute(sid, f"objet_{o.k} : allume {nat!r} ({', '.join(NATURES_SCENE)}, ou true : "
+                    f"neutre)")
+    e["lum"] = 1.0
+    e["lumc"] = ManimColor(COULEUR_NATURE[nat])
+    return nat
+
+
+def _plafond(sid, mb, pilote):
+    """Le decor `plafond` du brief, verifie : {"y", "present", "couleur"}, ou
+    None."""
+    p = mb.get("plafond")
+    if p is None:
+        return None
+    if not pilote:
+        _faute(sid, "`plafond` est une fonction pilote (12/12/2026), hors catalogue jusqu'a "
+                    "sa validation a l'ecran")
+    if not isinstance(p, dict) or not isinstance(p.get("y"), (int, float)):
+        _faute(sid, "`plafond` attend {\"y\": hauteur} (et `present`, `couleur`)")
+    y = float(p["y"])
+    if not PLAFOND_Y[0] <= y <= PLAFOND_Y[1]:
+        _faute(sid, f"plafond a y = {y:g} : de {PLAFOND_Y[0]:g} a {PLAFOND_Y[1]:g} (au-dessus "
+                    f"du sol, sous le titre)".replace(".", ","))
+    return {"y": y, "present": bool(p.get("present", True)),
+            "couleur": _couleur(p.get("couleur"), INK_SOFT)}
+
+
+def _poser_plafond(seg, cues, rev, p):
+    """Une ligne horizontale en tirets, d'un bord a l'autre : presente des
+    0 s, ou tracee de gauche a droite sur la revelation `plafond`. Son
+    libelle (ancre `plafond`) se pose au-dessus de son bout droit. Rien ne
+    l'ecrit dessus (obstacle des libelles)."""
+    from manim import DashedLine, Create, RIGHT
+    y = p["y"]
+    ligne = DashedLine([-PLAFOND_X, y, 0], [PLAFOND_X, y, 0], dash_length=0.18,
+                       dashed_ratio=0.55, stroke_color=p["couleur"], stroke_width=3)
+    if p["present"]:
+        cues.add(ligne)
+    else:
+        if "plafond" not in rev.fixed:
+            _faute(seg.get("id", "?"), "plafond trace (`present`: false) : il attend sa "
+                                       "revelation `plafond`, sur son mot")
+        cues.at(rev.t("plafond"), Create(ligne), rt=PLAFOND_RT)
+    cues.obstacles.append(("plafond", (-PLAFOND_X, PLAFOND_X, y - 0.02, y + 0.02)))
+    cues.point("plafond", (PLAFOND_X, y + 0.40))
+    cues.anchor_align["plafond"] = RIGHT
+    cues.anchor_widths["plafond"] = 4.0
+    cues.anchor_colors["plafond"] = p["couleur"]
+    cues.anchor_times["plafond"] = 0.0 if p["present"] else rev.t("plafond")
+    cues.meta.setdefault("tailles", {})["plafond"] = SZ_LABEL
+    p["ligne"] = ligne
+
+
+def etat_fin(seg, dur):
+    """Ce qu'une scene laisse a l'ecran a la fin du plan, pour la continuite :
+    {"objets": {k: (forme, etat, boite halo compris)}, "plafond": y ou None,
+    "zoom": zoom de la camera}. Construit le plan sans rendu."""
+    from components import Cues
+    cues = Cues(dur)
+    Scene(seg, cues)
+    infos = cues.meta.get("scene") or {}
+    out = {}
+    for o in infos.get("objets", []):
+        e = o.etats[-1]
+        if e.get("op", 0) > 1e-3:
+            out[o.k] = (o.forme, dict(e), o.boite(dict(e, op=1.0)))   # halo exclu : l'eclairage se juge a part
+    pl = infos.get("plafond")
+    cam = cues.meta.get("camera")
+    return {"objets": out, "plafond": pl["y"] if pl else None,
+            "zoom": cam["zoom"] if cam else 1.0}
+
+
+def etat_debut(seg, dur):
+    """Ce qu'une scene montre a 0 s : ses objets presents, son plafond present."""
+    from components import Cues
+    cues = Cues(dur)
+    Scene(seg, cues)
+    infos = cues.meta.get("scene") or {}
+    out = {}
+    for o in infos.get("objets", []):
+        if o.k in infos.get("presents", set()):
+            e = o.etats[0]
+            out[o.k] = (o.forme, dict(e), o.boite(dict(e, op=1.0)))   # halo exclu : l'eclairage se juge a part
+    pl = infos.get("plafond")
+    return {"objets": out, "plafond": pl["y"] if pl and pl["present"] else None, "zoom": 1.0}
+
+
+def fautes_continuite(avant, apres, nom_avant, nom_apres):
+    """Regle du pilote du 12/12/2026 : un plan qui continue une scene
+    (`"suite": true`) commence exactement ou la precedente s'arrete - chaque
+    objet visible a la fin est present des 0 s au meme endroit, a la meme
+    taille, dans le meme etat ; le plafond aussi ; la camera revient a 1
+    avant la coupe. Les objets se correspondent par leur numero."""
+    f = []
+    for k, (forme, e, b) in avant["objets"].items():
+        if k not in apres["objets"]:
+            f.append(f"objet_{k} ({forme}) visible a la fin de {nom_avant} n'est pas `present` "
+                     f"au debut de {nom_apres} : il disparaitrait a la coupe")
+            continue
+        forme2, e2, b2 = apres["objets"][k]
+        if forme2 != forme:
+            f.append(f"objet_{k} : {forme} a la fin de {nom_avant}, {forme2} au debut de "
+                     f"{nom_apres}")
+            continue
+        ecart = max(abs(x - y) for x, y in zip(b, b2))
+        if ecart > SUITE_TOL:
+            f.append(f"objet_{k} ({forme}) : place ou taille differente a la coupe (ecart "
+                     f"{ecart:.2f})".replace(".", ","))
+        for cle, quoi in (("niv", "niveau"), ("lum", "eclairage"), ("sab", "sable")):
+            if abs(float(e.get(cle, 0)) - float(e2.get(cle, 0))) > 0.01:
+                f.append(f"objet_{k} ({forme}) : {quoi} {float(e.get(cle, 0)):g} a la fin de "
+                         f"{nom_avant}, {float(e2.get(cle, 0)):g} au debut de "
+                         f"{nom_apres}".replace(".", ","))
+        for cle, quoi in (("lumc", "couleur d'eclairage"), ("col", "couleur"),
+                          ("fond", "remplissage")):
+            if e.get("lum", 1) <= 1e-3 and cle == "lumc":
+                continue
+            if _ecart_couleurs(e[cle], e2[cle]) > 0.02:
+                f.append(f"objet_{k} ({forme}) : {quoi} differente a la coupe")
+    for k in apres["objets"]:
+        if k not in avant["objets"]:
+            f.append(f"objet_{k} `present` au debut de {nom_apres} n'etait pas visible a la fin "
+                     f"de {nom_avant} : il surgirait a la coupe (apparaitre, sur son mot)")
+    if avant["plafond"] != apres["plafond"]:
+        ecrit = lambda y: "absent" if y is None else f"a y = {y:g}".replace(".", ",")
+        f.append(f"plafond {ecrit(avant['plafond'])} a la fin de {nom_avant}, "
+                 f"{ecrit(apres['plafond'])} au debut de {nom_apres}")
+    if abs(avant["zoom"] - 1.0) > 1e-6:
+        f.append(f"camera : {nom_avant} finit au zoom {avant['zoom']:g} : la coupe "
+                 f"sauterait (pas de camera dans un plan que la scene continue)")
+    return f
 
 
 def _sans_lisere(m):
@@ -975,6 +1187,11 @@ def fautes_scene(seg, cues):
         if a == "bas":
             continue
         import re
+        if a == "plafond":
+            if not (mb.get("plafond")):
+                fautes.append("overlay sur l'ancre 'plafond' sans decor `plafond`")
+            n_mots += len(mots(ov.get("texte_fr", "")))
+            continue
         if a not in ancres_ok and not re.fullmatch(r"(objet|action)_\d+", a):
             fautes.append(f"overlay sur l'ancre {a!r} : une scene ne porte qu'une etiquette "
                           f"(objet_k ou action_k), et au plus un titre")

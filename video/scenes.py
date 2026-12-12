@@ -405,6 +405,33 @@ def series_des_legendes(legs, ordre, n):
 
 
 def add_overlays(seg, cues, visual):
+    """Depose les `overlay_texte` selon leur ancre et le type visuel du plan.
+
+    Une Scene qui continue la precedente (`suite`, pilote du 12/12/2026) :
+    les textes poses avant la fin du fondu enchaine (titre, source, deja a
+    l'ecran dans le plan qui precede) y sont deja, sans fondu d'entree - la
+    coupe ne se voit pas."""
+    from briefs import FONDU_PLANS
+    out = _add_overlays(seg, cues, visual)
+    if (seg.get("manim_brief") or {}).get("suite"):
+        garder = []
+        for t, anims, rt in cues.items:
+            if t <= FONDU_PLANS + 1e-3:
+                restent = []
+                for a in anims:
+                    m = getattr(a, "mobject", None)
+                    if m is not None and getattr(m, "role", None) == "libelle":
+                        cues.static.append(m)
+                    else:
+                        restent.append(a)
+                anims = restent
+            if anims:
+                garder.append((t, anims, rt))
+        cues.items[:] = garder
+    return out
+
+
+def _add_overlays(seg, cues, visual):
     """Depose les `overlay_texte` selon leur ancre et le type visuel du plan."""
     items = seg.get("overlay_texte") or []
     if not items:

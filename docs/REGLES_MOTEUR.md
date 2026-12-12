@@ -922,6 +922,36 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   1,5 s aussi. Cas réels : EP003 S05 (1 249 entreprises) et S13 (plafond
   de 150 000 €), essais figés **pas encore vus à l'écran** ; S05 et S13
   restent en typographie dans le script actuel.
+- **Scene, scène continue d'un plan à l'autre — PILOTE** (12/12/2026,
+  demande d'Alexandre, point 3 ; hors catalogue tant qu'il n'est pas validé
+  à l'écran ; `"_pilote": true` exigé) :
+  - **`"present": true`** sur un objet : à l'écran dès 0 s, sans entrée
+    (une action d'entrée sur lui est refusée), dans l'état que donne
+    **`"etat"`** : `niveau` (0 à 1), `allume` (`true` = neutre, ou une
+    nature), `facteur` (0,3 à 2,5), `sable` (part passée en bas, sablier).
+    Une autre clé arrête le build ; `etat` sans `present` aussi. Allumé en
+    gain ou perte, il entre dans le code de sens dès 0 s.
+  - **Décor `plafond`** (`{"y": …}`, de -1,2 à 2,4) : une ligne pointillée
+    horizontale, présente dès 0 s ou tracée sur la révélation `plafond`.
+    Obstacle pour les étiquettes ; son libellé se pose sur l'ancre
+    `plafond` (au-dessus de la ligne, à droite) et compte au budget R11.
+  - **Contrôle de continuité** (`build.fautes_suite`) : un plan marqué
+    `"suite": true` (plan b d'un segment, ou segment qui suit un autre)
+    commence exactement où le précédent s'arrête. Chaque objet visible à la
+    fin est `present` au même numéro, même forme, même place et taille (à
+    0,02, halo exclu), même niveau, éclairage (et sa couleur), sable ; le
+    plafond à la même hauteur ; pas de caméra dans le plan qui précède.
+    Refus vérifiés : niveau différent, objet absent, déplacé, éteint,
+    plafond absent, caméra, entrée d'un objet présent, sans `_pilote`.
+  - À la coupe, les textes du plan `suite` posés avant la fin du fondu
+    enchaîné (titre, source) sont déjà là, sans fondu d'entrée.
+  - Correction du rendu : les pièces remplacées d'un dessin deviennent
+    invisibles (`Objet.appliquer`). Cairo garde la liste des pièces relevée
+    au départ du jeu ; un objet présent dès 0 s y laissait son dessin de
+    départ, fantôme sous ses gestes (vu sur la planche).
+  Essai : `video/outils/essais/scene_suite.json` (tirelire, plafond,
+  `grandir` puis `se_remplir` après la coupe), **pas encore vu à l'écran**,
+  non figé en référence tant qu'il est pilote.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

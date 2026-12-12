@@ -1,0 +1,59 @@
+{
+ "_role": "Plan d'essai, hors episode : Scene, pilote du 12/12/2026. Une scene continuee d'un plan a l'autre : plan a, la tirelire entre, se remplit et s'allume sous un plafond ; plan b (`suite`), la meme tirelire est presente des 0 s dans le meme etat (niveau 0,6, allumee en neutre), puis grandit et se remplit vers le plafond. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 10.0,
+ "segment": {
+  "id": "essai_scene_suite",
+  "role": "essai",
+  "_pilote": true,
+  "vo_fr": "Chaque mois, la tirelire se remplit. Elle grossit, elle approche du plafond, et bientot elle le touche.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "plans": [
+    {
+     "composant": "Scene",
+     "objets": [
+      {"forme": "piggy-bank", "position": [0.0, -1.55], "taille": 2.0, "remplissage": "CONTRIB", "niveau": 0.15}
+     ],
+     "plafond": {"y": 1.9},
+     "actions": [
+      {"action": "apparaitre", "objet": 1},
+      {"action": "se_remplir", "objet": 1, "niveau": 0.6},
+      {"action": "s_allumer", "objet": 1, "nature": "neutre"}
+     ],
+     "revelations": [
+      {"element": "action_1", "t_rel_s": 0.4},
+      {"element": "action_2", "t_rel_s": 1.4},
+      {"element": "action_3", "t_rel_s": 3.6}
+     ],
+     "overlay_texte": [
+      {"ancre": "plafond", "t_rel_s": 0.6, "texte_fr": "Plafond"},
+      {"ancre": "bas", "t_rel_s": 0.4, "texte_fr": "Plan d'essai du moteur, sans donnée"}
+     ]
+    },
+    {
+     "composant": "Scene",
+     "declencheur": "Elle grossit",
+     "t_rel_s": 5.0,
+     "suite": true,
+     "objets": [
+      {"forme": "piggy-bank", "position": [0.0, -1.55], "taille": 2.0, "remplissage": "CONTRIB",
+       "present": true, "etat": {"niveau": 0.6, "allume": "neutre"}}
+     ],
+     "plafond": {"y": 1.9},
+     "actions": [
+      {"action": "grandir", "objet": 1, "facteur": 1.35, "nature": "neutre"},
+      {"action": "se_remplir", "objet": 1, "niveau": 0.95}
+     ],
+     "revelations": [
+      {"element": "action_1", "t_rel_s": 5.6},
+      {"element": "action_2", "t_rel_s": 7.0}
+     ],
+     "overlay_texte": [
+      {"ancre": "plafond", "t_rel_s": 5.0, "texte_fr": "Plafond"},
+      {"ancre": "bas", "t_rel_s": 5.0, "texte_fr": "Plan d'essai du moteur, sans donnée"}
+     ]
+    }
+   ]
+  }
+ }
+}
