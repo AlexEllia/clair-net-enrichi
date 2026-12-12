@@ -69,7 +69,7 @@ ACTIONS = {
 }
 CONTINUOUS_MAX = 6.0
 PUNCTUAL_MAX = 1.5
-# Pilote du 12/12/2026 (sous `_pilote` jusqu'a sa validation a l'ecran) :
+# Scene continue (pilote du 12/12/2026, valide a l'ecran le 12/12/2026) :
 # objets presents des 0 s dans un etat donne, suite d'une scene d'un plan a
 # l'autre, decor `plafond`.
 CLES_ETAT = ("niveau", "allume", "facteur", "sable")
@@ -548,9 +548,8 @@ def Scene(seg, cues):
             o.etat["y"] = bal.etat["y"] + p[1] + 0.02 * bal.h
         else:
             o.sur = None
-    # Pilote : un objet present des 0 s, sans animation d'entree, dans l'etat
-    # que donne `etat` (une scene qui continue d'un plan a l'autre).
-    pilote = seg.get("_pilote")
+    # Un objet present des 0 s, sans animation d'entree, dans l'etat que
+    # donne `etat` (une scene qui continue d'un plan a l'autre).
     presents = set()
     sens_etat = []
     for o in objets:
@@ -558,9 +557,6 @@ def Scene(seg, cues):
         if o.spec.get("etat") is not None and not o.spec.get("present"):
             _faute(sid, f"objet_{o.k} : `etat` ne vaut que pour un objet `present` des 0 s")
         if o.spec.get("present"):
-            if not pilote:
-                _faute(sid, f"objet_{o.k} : `present` est une fonction pilote (12/12/2026), "
-                            f"hors catalogue jusqu'a sa validation a l'ecran")
             nat = _etat_depart(sid, o, o.spec.get("etat") or {})
             presents.add(o.k)
             if nat in ("gain", "perte"):
@@ -568,9 +564,8 @@ def Scene(seg, cues):
         o.etats = [dict(o.etat)]       # chaque etat tenu, pour les enveloppes
         o.appliquer(o.etat)
         cues.add(o.mob)
-    plafond = _plafond(sid, mb, pilote)
-    # Un objet present des 0 s (pilote du 12/12/2026) est deja dans la
-    # scene : ses gestes ne l'y reintroduisent pas (voir Geste).
+    plafond = _plafond(sid, mb)
+    # Un objet present des 0 s est deja dans la scene : ses gestes ne l'y reintroduisent pas (voir Geste).
     for o in objets:
         o.present = o.k in presents
 
@@ -896,15 +891,12 @@ def _etat_depart(sid, o, etat):
     return nat
 
 
-def _plafond(sid, mb, pilote):
+def _plafond(sid, mb):
     """Le decor `plafond` du brief, verifie : {"y", "present", "couleur"}, ou
     None."""
     p = mb.get("plafond")
     if p is None:
         return None
-    if not pilote:
-        _faute(sid, "`plafond` est une fonction pilote (12/12/2026), hors catalogue jusqu'a "
-                    "sa validation a l'ecran")
     if not isinstance(p, dict) or not isinstance(p.get("y"), (int, float)):
         _faute(sid, "`plafond` attend {\"y\": hauteur} (et `present`, `couleur`)")
     y = float(p["y"])
@@ -976,7 +968,7 @@ def etat_debut(seg, dur):
 
 
 def fautes_continuite(avant, apres, nom_avant, nom_apres):
-    """Regle du pilote du 12/12/2026 : un plan qui continue une scene
+    """Regle du 12/12/2026 : un plan qui continue une scene
     (`"suite": true`) commence exactement ou la precedente s'arrete - chaque
     objet visible a la fin est present des 0 s au meme endroit, a la meme
     taille, dans le meme etat ; le plafond aussi ; la camera revient a 1

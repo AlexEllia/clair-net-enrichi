@@ -407,7 +407,7 @@ def series_des_legendes(legs, ordre, n):
 def add_overlays(seg, cues, visual):
     """Depose les `overlay_texte` selon leur ancre et le type visuel du plan.
 
-    Une Scene qui continue la precedente (`suite`, pilote du 12/12/2026) :
+    Une Scene qui continue la precedente (`suite`, 12/12/2026) :
     les textes poses avant la fin du fondu enchaine (titre, source, deja a
     l'ecran dans le plan qui precede) y sont deja, sans fondu d'entree - la
     coupe ne se voit pas."""

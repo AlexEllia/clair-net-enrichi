@@ -1,0 +1,194 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "12/12/2026",
+   "motif": "Scene continue d'un plan a l'autre (present, etat, plafond, suite), sortie du verrou pilote le 12/12/2026",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 10.0,
+   "images": 300,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "ff5f811add5511336e88e43f61037226"
+   },
+   "segment": {
+    "id": "essai_scene_suite",
+    "role": "essai",
+    "vo_fr": "Chaque mois, la tirelire se remplit. Elle grossit, elle approche du plafond, et bientot elle le touche.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "plans": [
+      {
+       "composant": "Scene",
+       "objets": [
+        {
+         "forme": "piggy-bank",
+         "position": [
+          0.0,
+          -1.55
+         ],
+         "taille": 2.0,
+         "remplissage": "CONTRIB",
+         "niveau": 0.15
+        }
+       ],
+       "plafond": {
+        "y": 1.9
+       },
+       "actions": [
+        {
+         "action": "apparaitre",
+         "objet": 1
+        },
+        {
+         "action": "se_remplir",
+         "objet": 1,
+         "niveau": 0.6
+        },
+        {
+         "action": "s_allumer",
+         "objet": 1,
+         "nature": "neutre"
+        }
+       ],
+       "revelations": [
+        {
+         "element": "action_1",
+         "t_rel_s": 0.4
+        },
+        {
+         "element": "action_2",
+         "t_rel_s": 1.4
+        },
+        {
+         "element": "action_3",
+         "t_rel_s": 3.6
+        }
+       ],
+       "overlay_texte": [
+        {
+         "ancre": "plafond",
+         "t_rel_s": 0.6,
+         "texte_fr": "Plafond"
+        },
+        {
+         "ancre": "bas",
+         "t_rel_s": 0.4,
+         "texte_fr": "Plan d'essai du moteur, sans donnée"
+        }
+       ]
+      },
+      {
+       "composant": "Scene",
+       "declencheur": "Elle grossit",
+       "t_rel_s": 5.0,
+       "suite": true,
+       "objets": [
+        {
+         "forme": "piggy-bank",
+         "position": [
+          0.0,
+          -1.55
+         ],
+         "taille": 2.0,
+         "remplissage": "CONTRIB",
+         "present": true,
+         "etat": {
+          "niveau": 0.6,
+          "allume": "neutre"
+         }
+        }
+       ],
+       "plafond": {
+        "y": 1.9
+       },
+       "actions": [
+        {
+         "action": "grandir",
+         "objet": 1,
+         "facteur": 1.35,
+         "nature": "neutre"
+        },
+        {
+         "action": "se_remplir",
+         "objet": 1,
+         "niveau": 0.95
+        }
+       ],
+       "revelations": [
+        {
+         "element": "action_1",
+         "t_rel_s": 5.6
+        },
+        {
+         "element": "action_2",
+         "t_rel_s": 7.0
+        }
+       ],
+       "overlay_texte": [
+        {
+         "ancre": "plafond",
+         "t_rel_s": 5.0,
+         "texte_fr": "Plafond"
+        },
+        {
+         "ancre": "bas",
+         "t_rel_s": 5.0,
+         "texte_fr": "Plan d'essai du moteur, sans donnée"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "calendrier": [
+    [
+     0.0,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.4,
+     0.8,
+     "Geste"
+    ],
+    [
+     1.4,
+     2.0,
+     "Geste"
+    ],
+    [
+     3.6,
+     1.4,
+     "Geste"
+    ],
+    [
+     4.6,
+     0.4,
+     "FonduEnchaine"
+    ],
+    [
+     5.6,
+     1.2,
+     "Geste"
+    ],
+    [
+     7.0,
+     3.0,
+     "Geste"
+    ]
+   ]
+  }
+ ]
+}

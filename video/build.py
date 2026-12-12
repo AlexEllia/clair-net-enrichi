@@ -1070,7 +1070,7 @@ def collisions(seg, dur, ep_dir=None, strict=True):
             fautes += [f"plan {plan['_plan']} : {x}" for x in f]
             remarques += [f"plan {plan['_plan']} : {x}" for x in r]
             n_e, n_l = n_e + e, n_l + l
-        # Scene continuee d'un plan a l'autre (pilote du 12/12/2026).
+        # Scene continuee d'un plan a l'autre (12/12/2026).
         (pa, _, da), (pb, _, db) = sp[0]
         fautes += [f"plan b : {x}" for x in fautes_suite(pa, da, pb, db, "plan a", "plan b")]
         return fautes, n_e, n_l, remarques
@@ -1448,7 +1448,7 @@ def collisions(seg, dur, ep_dir=None, strict=True):
 
 
 def fautes_suite(avant, d_avant, apres, d_apres, nom_avant, nom_apres):
-    """Continuite d'une scene (pilote du 12/12/2026) : si `apres` est une Scene
+    """Continuite d'une scene (12/12/2026) : si `apres` est une Scene
     qui declare `"suite": true`, elle commence exactement ou `avant` s'arrete
     (famille_scene.fautes_continuite). [] sinon."""
     mb = apres.get("manim_brief") or {}
@@ -1456,9 +1456,6 @@ def fautes_suite(avant, d_avant, apres, d_apres, nom_avant, nom_apres):
         return []
     if mb.get("composant") != "Scene":
         return ["`suite` ne vaut que pour une Scene"]
-    if not apres.get("_pilote"):
-        return ["`suite` est une fonction pilote (12/12/2026), hors catalogue jusqu'a sa "
-                "validation a l'ecran"]
     if (avant.get("manim_brief") or {}).get("composant") != "Scene" \
             or avant.get("type_visuel") != "manim":
         return [f"`suite` : {nom_avant} n'est pas une Scene, il n'y a rien a continuer"]
@@ -1518,7 +1515,7 @@ def check_placement(segments, durations, ep_dir, strict=True):
                       + (f"   << REFUS ({len(f)})" if f else ""))
         lignes += [f"       remarque : {x}" for x in rq]
         fautes += [f"{sid} ({kind}) : {x}" for x in f]
-    # Scene continuee d'un segment a l'autre (pilote du 12/12/2026) : bloquant
+    # Scene continuee d'un segment a l'autre (12/12/2026) : bloquant
     # quel que soit l'age du script (la fonction est nouvelle).
     suites = fautes_suites(segments, durations, ep_dir)
     lignes += [f"  continuite : {x}   << REFUS" for x in suites]

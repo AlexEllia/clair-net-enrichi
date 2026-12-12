@@ -2136,6 +2136,8 @@ overlay.
 |---|---|---|---|
 | `objets` | **oui** | `[{"forme": f, "position": [x, y], "taille": h, "couleur": c, "remplissage": c, "niveau": n, "nombre": k, "pose": p}]`, 1 à 3 | `forme` : un pictogramme du catalogue (`piggy-bank`, `hourglass`, `calendar`, `coins`, `wallet`, `house`…), ou une forme dessinée : `piece`, `pieces` (une pile de `nombre` pièces, 4 par défaut), `personnage` (`pose` : `"neutre"`, `"montre"`, `"pense"`). `position` : le milieu de la **base** de l'objet (x de −5,5 à 5,5 ; sol par défaut à −1,55) ; sans elle, les objets se répartissent sur le sol. `taille` : la hauteur (2,2 par défaut). `couleur` : le trait (blanc par défaut) ; `remplissage` : ce qui remplit une tirelire (`CONTRIB` par défaut : ce que vous versez) ou le sable d'un sablier (vert d'eau). `niveau` : remplissage de départ, de 0 à 1. |
 | `actions` | **oui** | `[{"action": a, "objet": k, …}]` | Une action par mot déclencheur, dans l'ordre de la voix (tableau ci-dessous). `nature` : `"neutre"` (défaut), `"gain"` (ambre) ou `"perte"` (`NEG`). |
+| `plafond` | non | `{"y": h, "present": true, "couleur": c}` | Une ligne horizontale en tirets d'un bord à l'autre, à la hauteur `y` (de −1,2 à 2,4). `present` : à l'écran dès 0 s (défaut), ou `false` : tracée de gauche à droite sur la révélation `plafond`. `couleur` : blanc adouci par défaut. Voir « Une scène qui continue ». |
+| `suite` | non | `true` | Ce plan continue la scène du plan précédent : voir « Une scène qui continue ». |
 | `camera` | non | `{"zoom": z, "vers": k ou [x, y], "duree": s}` | Un zoom léger, de 1 à **1,12** au plus, vers l'objet k ou un point, en `duree` secondes (3 par défaut). Il agit sur les objets et leur étiquette ; **le titre et la source restent fixes à l'écran**. |
 
 **Les actions** :
@@ -2176,12 +2178,13 @@ une `Grille`.
 | Élément | Type | Remarque |
 |---|---|---|
 | `action_k` | selon l'action | La k-ième action de `actions`, sur son mot. Première donnée du plan (R5) : `action_1`. |
+| `plafond` | décor | Le tracé du plafond, s'il n'est pas `present` (1 s). |
 | `camera` | décor | Le départ du zoom. Ce n'est pas un élément nouveau (R6) et il ne borne aucune action : une action continue court jusqu'à la révélation suivante sans tenir compte de la caméra. Il part après le titre et la source. |
 
 **Ancres d'overlay** (R7) : `objet_k`, sous l'objet k (d'abord dessous, puis
 au-dessus, à droite, à gauche, à la première place libre) ; `action_k`, là
 où l'action k a lieu (pour `fondre` avec des pièces, sous les flaques), dans
-la couleur de sa nature.
+la couleur de sa nature ; `plafond`, au-dessus du bout droit du plafond.
 
 **Trois mots au plus.** Une seule étiquette, et **trois mots au plus à
 l'écran, titre compris**, source non comprise ; `make check` refuse
@@ -2205,6 +2208,98 @@ soient refaites. Pour deux options face à face, prends une `Comparaison`.
 **Personnage récurrent** (`"forme": "personnage"`) : une silhouette pleine,
 tête ronde sans visage, sans marque de genre ; trois poses. Gardé pour les
 pilotes de l'EP003, à rediscuter ensuite : ne l'écris pas ailleurs.
+
+**Une scène qui continue : `present`, `etat`, `plafond`, `suite`.** Quand
+la voix poursuit la même image sur un nouveau sujet (deux plans dans un
+segment, ou le segment suivant), la scène continue : le plan b reprend les
+mêmes objets **là où le plan a les a laissés**, et la coupe ne se voit pas.
+
+- **`"present": true`** sur un objet : il est à l'écran dès 0 s, sans
+  animation d'entrée. Une action d'entrée sur lui (`apparaitre`, `tomber`,
+  `s_empiler`) **arrête le build**.
+- **`"etat"`** (seulement avec `present`) : l'état où il commence.
+
+  | Clé | Valeurs | Pour |
+  |---|---|---|
+  | `niveau` | de 0 à 1 | `piggy-bank`, `wallet`, `house` |
+  | `allume` | `true` (neutre), `"neutre"`, `"gain"`, `"perte"` | tout objet |
+  | `facteur` | de 0,3 à 2,5 (la taille, relative à `taille`) | tout objet |
+  | `sable` | de 0 à 1 (part passée en bas) | `hourglass` |
+
+  Une autre clé arrête le build. Allumé en gain ou en perte, l'objet entre
+  dans le code de sens dès 0 s.
+- **`plafond`** (paramètre du brief, ci-dessus) : une limite à atteindre
+  ou à ne pas dépasser. Rien ne s'écrit dessus ; son libellé se pose sur
+  l'ancre `plafond` et compte dans les trois mots.
+- **`"suite": true`** sur le plan qui continue (le second de `plans`, ou le
+  premier plan du segment qui suit) : `make check` vérifie que ce plan
+  **commence exactement où le précédent s'arrête**. Chaque objet visible à
+  la fin du précédent est `present`, sous le **même numéro**, de même
+  forme, à la même place et à la même taille (à 0,02 près, halo exclu),
+  avec le même niveau, le même éclairage et sa couleur, le même sable ; le
+  plafond est à la même hauteur ; le plan précédent n'a pas de `camera`
+  (la coupe sauterait). Tout écart est un refus. `suite` ne vaut que d'une
+  `Scene` vers une `Scene`.
+- À la coupe, les textes du plan `suite` posés avant la fin du fondu
+  enchaîné (titre, source, libellé du plafond) **sont déjà là**, sans fondu
+  d'entrée : récris-les à l'identique, au `t_rel_s` du déclencheur.
+
+Exemple (`video/outils/essais/scene_suite.json`) : un segment en deux plans,
+la tirelire se remplit sous un plafond, puis, sur « Elle grossit », grandit
+et monte vers lui.
+
+```json
+"manim_brief": {
+  "plans": [
+    {
+      "composant": "Scene",
+      "objets": [{"forme": "piggy-bank", "position": [0.0, -1.55], "taille": 2.0,
+                  "remplissage": "CONTRIB", "niveau": 0.15}],
+      "plafond": {"y": 1.9},
+      "actions": [
+        {"action": "apparaitre", "objet": 1},
+        {"action": "se_remplir", "objet": 1, "niveau": 0.6},
+        {"action": "s_allumer", "objet": 1, "nature": "neutre"}
+      ],
+      "revelations": [
+        {"element": "action_1", "t_rel_s": 0.4},
+        {"element": "action_2", "t_rel_s": 1.4},
+        {"element": "action_3", "t_rel_s": 3.6}
+      ],
+      "overlay_texte": [
+        {"ancre": "plafond", "t_rel_s": 0.6, "texte_fr": "Plafond"}
+      ]
+    },
+    {
+      "composant": "Scene",
+      "declencheur": "Elle grossit",
+      "t_rel_s": 5.0,
+      "suite": true,
+      "objets": [{"forme": "piggy-bank", "position": [0.0, -1.55], "taille": 2.0,
+                  "remplissage": "CONTRIB", "present": true,
+                  "etat": {"niveau": 0.6, "allume": "neutre"}}],
+      "plafond": {"y": 1.9},
+      "actions": [
+        {"action": "grandir", "objet": 1, "facteur": 1.35, "nature": "neutre"},
+        {"action": "se_remplir", "objet": 1, "niveau": 0.95}
+      ],
+      "revelations": [
+        {"element": "action_1", "t_rel_s": 5.6},
+        {"element": "action_2", "t_rel_s": 7.0}
+      ],
+      "overlay_texte": [
+        {"ancre": "plafond", "t_rel_s": 5.0, "texte_fr": "Plafond"}
+      ]
+    }
+  ]
+}
+```
+
+Le plan b reprend la tirelire au niveau 0,6 et allumée, comme le plan a la
+laisse (son `se_remplir` monte à 0,6, son `s_allumer` est neutre) ; même
+`position`, même `taille`, même plafond. La première action du plan b vient
+**après le fondu enchaîné** (0,4 s après son déclencheur au moins).
+Validé à l'écran le 12/12/2026 sur cet essai.
 
 Validée à l'écran le 11/12/2026 sur ses plans d'essai
 `video/outils/essais/scene_tirelire.json`, `scene_sablier.json`,
@@ -2777,7 +2872,8 @@ convention 9A de `recherche.md`, et tout nombre affiché présent dans
 15. Une `Scene` : aucun nombre dans la voix du segment, 1 à 3 objets, une
     action par mot déclencheur, chaque objet entré avant d'agir, une seule
     étiquette et trois mots au plus à l'écran (titre compris). Pas de
-    balance.
+    balance. Un plan `suite` reprend chaque objet visible `present`, au
+    même numéro, même place, même taille, même état, même plafond.
 16. Une `Image` : le fichier et sa ligne dans le `credits.md` de son dossier
     (domaine public, CC0 ou fourni par l'utilisateur), un Ken Burns lent
     qui ne montre aucun bord vide, une zone au moins toutes les 8 s, trois

@@ -4,7 +4,6 @@
  "segment": {
   "id": "essai_scene_suite",
   "role": "essai",
-  "_pilote": true,
   "vo_fr": "Chaque mois, la tirelire se remplit. Elle grossit, elle approche du plafond, et bientot elle le touche.",
   "type_visuel": "manim",
   "manim_brief": {
