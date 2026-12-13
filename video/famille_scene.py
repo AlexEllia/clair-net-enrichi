@@ -562,6 +562,7 @@ def Scene(seg, cues):
             if nat in ("gain", "perte"):
                 sens_etat.append((f"objet_{o.k}", nat, [_eclairage(o, o.etat)]))
         o.etats = [dict(o.etat)]       # chaque etat tenu, pour les enveloppes
+        o.plages = []                  # (debut, duree, etat de depart, etat d'arrivee) de chaque geste
         o.appliquer(o.etat)
         cues.add(o.mob)
     plafond = _plafond(sid, mb)
@@ -749,6 +750,7 @@ def Scene(seg, cues):
                     d = p1[plat - 1] - p0[plat - 1]
                     return dict(s0, x=s0["x"] + d[0], y=s0["y"] + d[1])
                 anims.append(Geste(s, suit))
+                s.plages.append((t, rt, dict(s0), suit(1.0)))
                 s.etat = suit(1.0)
         elif nom == "s_ecouler":
             r = float(a.get("jusqu_a", 1.0))
@@ -787,6 +789,7 @@ def Scene(seg, cues):
         for s_, _ in o.supports:
             s_.etats.append(dict(s_.etat))
         cues.at(t, *anims, rt=rt)
+        o.plages.append((t, rt, dict(a0), dict(o.etat)))
         bx = boite_etat(o, o.etat) if o.etat["op"] > 0 else boite_etat(o, a0)
         if lieu is None:
             lieu = ((bx[0] + bx[1]) / 2, bx[2], (bx[1] - bx[0]) / 2, (bx[3] - bx[2]) / 2)
@@ -798,13 +801,10 @@ def Scene(seg, cues):
     # Ancres des objets, enveloppes (toutes les places tenues) et obstacles.
     cues.obstacles = []
     env = {}
-    env_halo = {}
     for o in objets:
         bs = [o.boite(dict(e, op=1.0)) for e in o.etats]
         env[o.k] = (min(b[0] for b in bs), max(b[1] for b in bs),
                     min(b[2] for b in bs), max(b[3] for b in bs))
-        # Pour le contact entre objets : chaque etat tenu, halo compris.
-        env_halo[o.k] = [o.boite(dict(e, op=1.0), halo=True) for e in o.etats]
         x0, x1, y0, y1 = env[o.k]
         # Ce qu'une etiquette ne recouvre pas : chaque partie de l'objet, dans
         # chaque etat tenu (une balance n'est pas sa boite entiere).
@@ -824,7 +824,8 @@ def Scene(seg, cues):
     for x in infos.get("flaques", []):
         cues.obstacles.append(x)
     infos["enveloppes"] = env
-    infos["etats_halo"] = env_halo
+    # Contact entre objets : ce que chacun occupe, et quand.
+    infos["occupations"] = {o.k: _occupations(o, cues.dur, o.k in presents) for o in objets}
 
     if cam:
         z = float(cam.get("zoom", 1.06))
@@ -935,13 +936,28 @@ def _poser_plafond(seg, cues, rev, p):
     p["ligne"] = ligne
 
 
+def _construit(seg, dur):
+    """Le plan construit sans rendu, ses revelations appliquees
+    (`briefs.resolve`, comme au rendu et dans `build.collisions`) : un
+    plafond trace sur son mot y trouve sa revelation (13/12/2026 ; avant,
+    la continuite construisait le brief brut et s'arretait sur EP003 S20)."""
+    import contextlib
+    import io
+    from briefs import resolve
+    from components import Cues
+    with contextlib.redirect_stderr(io.StringIO()):
+        cible, _ = resolve(seg, dur, log=False)
+        cues = Cues(dur)
+        Scene(cible, cues)
+    return cues
+
+
 def etat_fin(seg, dur):
     """Ce qu'une scene laisse a l'ecran a la fin du plan, pour la continuite :
     {"objets": {k: (forme, etat, boite halo compris)}, "plafond": y ou None,
-    "zoom": zoom de la camera}. Construit le plan sans rendu."""
-    from components import Cues
-    cues = Cues(dur)
-    Scene(seg, cues)
+    "zoom": zoom de la camera}. Construit le plan sans rendu, comme le
+    rendu le construit (`_construit`)."""
+    cues = _construit(seg, dur)
     infos = cues.meta.get("scene") or {}
     out = {}
     for o in infos.get("objets", []):
@@ -956,9 +972,7 @@ def etat_fin(seg, dur):
 
 def etat_debut(seg, dur):
     """Ce qu'une scene montre a 0 s : ses objets presents, son plafond present."""
-    from components import Cues
-    cues = Cues(dur)
-    Scene(seg, cues)
+    cues = _construit(seg, dur)
     infos = cues.meta.get("scene") or {}
     out = {}
     for o in infos.get("objets", []):
@@ -1194,6 +1208,51 @@ def _feuilles(o, e, npg, rt):
     return out
 
 
+def _union(a, b):
+    return (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))
+
+
+def _occupations(o, dur, present):
+    """Ou l'objet est, et quand : [(debut, fin, boite, boite halo compris)].
+    Un etat tenu occupe sa boite de la fin d'un geste au debut du suivant ;
+    pendant un geste, l'objet occupe l'union de ses boites de depart et
+    d'arrivee (glissement, croissance, eclairage qui monte). Rien avant son
+    entree, rien apres un `fondre` qui l'efface. Sert au contact entre
+    objets (13/12/2026) : deux objets ne se jugent que sur ce qu'ils
+    occupent au meme instant."""
+    out = []
+    cur, visible, t_prec = dict(o.etats[0]), present, 0.0
+    for t, rt, a0, b in sorted(o.plages, key=lambda x: x[0]):
+        if visible and t > t_prec:
+            out.append((t_prec, t, o.boite(dict(cur, op=1.0)),
+                        o.boite(dict(cur, op=1.0), halo=True)))
+        out.append((t, t + rt,
+                    _union(o.boite(dict(a0, op=1.0)), o.boite(dict(b, op=1.0))),
+                    _union(o.boite(dict(a0, op=1.0), halo=True),
+                           o.boite(dict(b, op=1.0), halo=True))))
+        cur, visible, t_prec = dict(b), b.get("op", 1.0) > 1e-3, max(t_prec, t + rt)
+    if visible and dur > t_prec:
+        out.append((t_prec, dur, o.boite(dict(cur, op=1.0)),
+                    o.boite(dict(cur, op=1.0), halo=True)))
+    return out
+
+
+def _contact(occ_a, occ_b, m, halo):
+    """Plus petit ecart entre deux objets a un meme instant (boites, halos
+    compris ou non), ou None s'ils ne coexistent jamais. Un ecart negatif
+    est un recouvrement."""
+    i = 3 if halo else 2
+    pire = None
+    for x in occ_a:
+        for y in occ_b:
+            if max(x[0], y[0]) > min(x[1], y[1]):
+                continue                      # jamais au meme instant
+            A, B = x[i], y[i]
+            e = max(max(A[0], B[0]) - min(A[1], B[1]), max(A[2], B[2]) - min(A[3], B[3]))
+            pire = e if pire is None else min(pire, e)
+    return pire
+
+
 # --- Controles propres a la famille (appeles par build.collisions) ----------------
 
 def mots(texte):
@@ -1253,16 +1312,20 @@ def fautes_scene(seg, cues):
             lies = (oa.sur and oa.sur[0] is ob) or (ob.sur and ob.sur[0] is oa)
             if lies:
                 continue
-            A, B = env[a], env[b]
-            if (max(A[0], B[0]) - min(A[1], B[1]) < m and max(A[2], B[2]) - min(A[3], B[3]) < m):
+            # Seulement ce qui coexiste a l'ecran au meme instant, gestes
+            # compris (decision d'Alexandre du 13/12/2026) : avant, chaque
+            # etat tenu de l'un etait compare a chaque etat tenu de l'autre,
+            # et EP003 S20b etait refuse pour le personnage allume contre la
+            # main a une place qu'elle avait deja quittee.
+            occ = infos.get("occupations", {})
+            e = _contact(occ.get(a, []), occ.get(b, []), m, halo=False)
+            if e is not None and e < m:
                 fautes.append(f"objet_{a} et objet_{b} se touchent ou s'approchent a moins de "
                               f"{m:.2f}".replace(".", ","))
                 continue
-            # Halos compris (reglage d'Alexandre du 12/12/2026) : chaque etat
-            # tenu de l'un contre chaque etat tenu de l'autre.
-            eh = infos.get("etats_halo", {})
-            if any(max(A[0], B[0]) - min(A[1], B[1]) < m and max(A[2], B[2]) - min(A[3], B[3]) < m
-                   for A in eh.get(a, []) for B in eh.get(b, [])):
+            # Halos compris (reglage d'Alexandre du 12/12/2026).
+            e = _contact(occ.get(a, []), occ.get(b, []), m, halo=True)
+            if e is not None and e < m:
                 fautes.append(f"objet_{a} et objet_{b} : leurs halos se touchent ou "
                               f"s'approchent a moins de {m:.2f}".replace(".", ","))
     # Un objet allume garde un niveau lisible (reglage du 12/12/2026) : son

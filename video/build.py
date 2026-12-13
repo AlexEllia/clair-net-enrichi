@@ -1490,6 +1490,10 @@ def _bouts_du_segment(seg, dur, ep_dir):
     if sp:
         (pa, _, da), (pb, _, db) = sp[0]
         return (pa, da), (pb, db)
+    # Segment ordinaire : la voix reelle, comme pour un segment a deux plans.
+    if ep_dir is not None and "_ep" not in seg:
+        from briefs import with_voice
+        seg = with_voice(seg, ep_dir)
     return (seg, dur), (seg, dur)
 
 

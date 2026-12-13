@@ -2202,11 +2202,16 @@ au-delà. Le titre n'est **pas obligatoire** dans une scène : il prendrait
 la place de l'étiquette. Pas d'encart `centre`, pas de légende, pas de bulle.
 
 **Ce que vérifie `make check`** : 1 à 3 objets ; chaque objet dans l'image
-et à 0,15 au moins du bord et des autres objets, dans **tous** les états
-qu'il prend (une tirelire qui grandit compte à sa plus grande taille) ;
-les flaques d'un `fondre`, à 0,15 du bord au moins ;
-entre deux objets, **halos compris** (un objet allumé compte avec son
-halo) ; un objet allumé garde un niveau lisible ;
+et à 0,15 au moins du bord, dans **tous** les états qu'il prend (une
+tirelire qui grandit compte à sa plus grande taille) ; les flaques d'un
+`fondre`, à 0,15 du bord au moins ; entre deux objets, 0,15 au moins,
+**halos compris** (un objet allumé compte avec son halo), jugé sur ce que
+les deux occupent **au même instant** : chaque état tenu, et pendant un
+geste toute la place qu'il balaie (départ et arrivée d'un glissement, d'une
+croissance). Deux états qui ne sont jamais à l'écran ensemble ne se jugent
+pas l'un contre l'autre (un personnage qui s'allume après le départ de la
+main ne touche pas la place qu'elle a quittée) ; un objet allumé garde un
+niveau lisible ;
 l'étiquette ne recouvre aucune partie d'un objet, ni rien de ce qui bouge
 pendant qu'elle est là ; avec la caméra, au zoom atteint, objets et
 étiquette restent dans l'image et à 0,15 du titre et de la source ; le code
@@ -2250,7 +2255,10 @@ mêmes objets **là où le plan a les a laissés**, et la coupe ne se voit pas.
   avec le même niveau, le même éclairage et sa couleur, le même sable ; le
   plafond est à la même hauteur ; le plan précédent n'a pas de `camera`
   (la coupe sauterait). Tout écart est un refus. `suite` ne vaut que d'une
-  `Scene` vers une `Scene`.
+  `Scene` vers une `Scene`. Les deux plans sont jugés tels qu'ils seront
+  rendus, révélations appliquées : un plafond tracé sur son mot dans le
+  plan précédent (`"present": false`) se continue par un plafond
+  `"present": true` à la même hauteur.
 - À la coupe, les textes du plan `suite` posés avant la fin du fondu
   enchaîné (titre, source, libellé du plafond) **sont déjà là**, sans fondu
   d'entrée : récris-les à l'identique, au `t_rel_s` du déclencheur.

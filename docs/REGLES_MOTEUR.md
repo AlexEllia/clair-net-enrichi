@@ -1004,6 +1004,31 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   ne se voit pas »), non-régression complète passée
   (`build/non_regression_suite.log`, `CODE_FIN=0`) ; figé en référence
   avec la mention **pas encore vue à l'écran**, à sa demande.
+- **Scene : contact au même instant, continuité révélations appliquées**
+  (13/12/2026, décisions d'Alexandre après le contrôle strict de l'EP003 ;
+  `famille_scene._occupations`, `_contact`, `_construit`) :
+  - **Contact entre objets** : jugé seulement sur ce que deux objets occupent
+    au même instant. Chaque objet a ses plages : un état tenu occupe sa
+    boîte de la fin d'un geste au début du suivant, un geste occupe l'union
+    de ses boîtes de départ et d'arrivée (glissement, croissance, éclairage
+    qui monte, chute) ; rien avant l'entrée, rien après un `fondre` qui
+    efface. Marge de 0,15, sans halo puis halos compris, comme avant. Avant,
+    chaque état tenu de l'un était comparé à chaque état tenu de l'autre
+    (et, sans halo, l'enveloppe de tous ses états). *Pourquoi* : EP003 S20b,
+    le personnage allumé sur « est acheté » était jugé contre la main à une
+    place qu'elle avait quittée sur « neuf heures » ; ces deux états ne
+    coexistent jamais. Les vrais contacts restent refusés : S20 tel quel
+    (main à 0,11 du personnage, sans halo) l'est dans ses deux plans ; sur
+    une copie, la main arrêtée à x = −0,05 est refusée halos compris, à
+    x = +0,10 acceptée (l'ancien code la refusait pour le plan b).
+  - **Continuité** (`etat_fin`, `etat_debut`) : chaque plan est construit
+    comme au rendu, ses révélations appliquées (`briefs.resolve`), et un
+    segment ordinaire avec la voix réelle (`_bouts_du_segment`). Avant, le
+    brief brut était construit : un plafond tracé sur son mot
+    (`"present": false`) arrêtait le contrôle (« continuité non jugée »,
+    EP003 S20). S20 est maintenant jugé : la continuité tient.
+  Effet sur l'EP003 (`make check`) : S20 passe de trois refus à deux (les
+  deux contacts réels) ; rien d'autre ne change.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne
