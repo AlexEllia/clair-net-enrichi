@@ -1029,6 +1029,42 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
     EP003 S20). S20 est maintenant jugé : la continuité tient.
   Effet sur l'EP003 (`make check`) : S20 passe de trois refus à deux (les
   deux contacts réels) ; rien d'autre ne change.
+- **Scene : gestes brefs, `barrer`, on éclaire sans repeindre** (13/12/2026,
+  décisions d'Alexandre après les rendus de S10 et S20 de l'EP003, jugés
+  lents ; `famille_scene.py`) :
+  - **Gestes brefs** : durées par défaut de l'ordre de 0,4 s (`ACTIONS` :
+    apparaître, grandir, rétrécir, glisser, s'allumer, barrer 0,4 s ; tomber
+    0,5 ; empiler 0,8 ; fondre 0,9 ; actions continues 1 s), sur une courbe
+    franche (`FRANCHE` = `ease_out_cubic`, au lieu de `smooth` et
+    `ease_in_out_cubic`). Surtout, un geste ne s'étire plus jusqu'au mot
+    suivant : avant, toute révélation calée donnait au geste l'intervalle
+    entier (1,5 s au plus, 6 s pour une action continue) et sa durée par
+    défaut ne servait jamais dans un script. `"duree": s` sur une action
+    quand le sens l'exige (0,2 à 1,5 s, 6 s pour une continue ; refus
+    sinon), bornée par la révélation suivante.
+  - **`barrer`** : une croix franche, une branche puis l'autre, sur l'objet
+    qui reste visible dessous, jusqu'à la fin du plan. Neutre par défaut
+    (`INK_SOFT`) ; `perte` en `NEG`, jugée par le code de sens ; un gain
+    arrête le build ; un objet ne se barre qu'une fois. `etat` d'un objet
+    présent : `"barre"` ; la continuité compare la croix et sa couleur.
+  - **On éclaire, on ne repeint pas** : le `personnage` allumé garde sa
+    couleur, seul son halo s'éclaire (avant : la silhouette entière virait
+    au vert d'eau). `make check` refuse tout objet allumé dont une surface
+    pleine change de couleur (`_surfaces_repeintes` : dessin allumé contre
+    dessin éteint ; ni halo, ni point du tracé, ni croix). Vérifié : l'ancien
+    dessin est refusé sur `essai_scene_personnage` et EP003 S20b, le nouveau
+    accepté.
+  - **Couleurs de passage** : un objet éteint prend d'emblée la couleur de
+    son éclairage (elle partait de l'ambre par défaut : le contour passait
+    par un blanc crème, mesuré à (215, 220, 193) sur S10 et S20) ; les pièces
+    qui fondent restent bleues en vol et passent au `NEG` en touchant le
+    sol (avant, un mauve entre les deux).
+  Effets : les cinq essais `Scene` figés changent de calendrier (durées des
+  gestes seulement), à refiger par `--nouvelle-version` ;
+  `essai_scene_tirelire` porte `"duree": 4.0` sur son remplissage
+  (« lentement »), sans quoi R6 le refusait (5,6 s figées). Nouvel essai,
+  non figé : `essai_scene_barrer`. EP003 : S10, S14 et S20 passent en
+  strict (plus long intervalle 3,09 s, S20).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

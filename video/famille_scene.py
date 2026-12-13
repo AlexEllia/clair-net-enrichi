@@ -50,29 +50,39 @@ PALETTE = {"CONTRIB": CONTRIB, "INTEREST": INTEREST, "TEAL": TEAL, "NEG": NEG, "
            "INK": INK, "INK_SOFT": INK_SOFT, "MUTED": MUTED, "WHITE_DIM": WHITE_DIM}
 
 # Les actions, leur duree par defaut et leur nature : "entree" (l'objet
-# arrive), "ponctuelle" (1,5 s au plus), "continue" (6 s au plus, remplit son
-# intervalle jusqu'a la revelation suivante).
+# arrive), "ponctuelle" (1,5 s au plus), "continue" (6 s au plus).
+# Gestes brefs (decision d'Alexandre du 13/12/2026, apres S10 et S20 de
+# l'EP003 juges lents) : de l'ordre de 0,4 s, sur une courbe franche
+# (`FRANCHE`). Un geste ne s'etire plus jusqu'au mot suivant : sa duree est
+# son defaut, ou la `duree` que le brief lui donne quand le sens l'exige (le
+# sable qui s'ecoule), bornee par la revelation suivante.
 ACTIONS = {
-    "apparaitre": ("entree", 0.7),
-    "tomber": ("entree", 0.9),
-    "s_empiler": ("entree", 1.5),
-    "se_remplir": ("continue", 3.0),
-    "se_vider": ("continue", 2.0),
-    "grandir": ("ponctuelle", 0.9),
-    "retrecir": ("ponctuelle", 0.9),
-    "fondre": ("ponctuelle", 2.4),
-    "glisser_vers": ("ponctuelle", 1.2),
-    "pencher": ("ponctuelle", 1.3),
-    "s_ecouler": ("continue", 4.0),
-    "s_effeuiller": ("continue", 2.4),
-    "s_allumer": ("ponctuelle", 0.8),
+    "apparaitre": ("entree", 0.4),
+    "tomber": ("entree", 0.5),
+    "s_empiler": ("entree", 0.8),
+    "se_remplir": ("continue", 1.0),
+    "se_vider": ("continue", 1.0),
+    "grandir": ("ponctuelle", 0.4),
+    "retrecir": ("ponctuelle", 0.4),
+    "fondre": ("ponctuelle", 0.9),
+    "glisser_vers": ("ponctuelle", 0.4),
+    "pencher": ("ponctuelle", 0.6),
+    "s_ecouler": ("continue", 1.0),
+    "s_effeuiller": ("continue", 1.0),
+    "s_allumer": ("ponctuelle", 0.4),
+    "barrer": ("ponctuelle", 0.4),
 }
 CONTINUOUS_MAX = 6.0
 PUNCTUAL_MAX = 1.5
+DUREE_MIN = 0.2         # `duree` d'une action, au plus PUNCTUAL_MAX ou CONTINUOUS_MAX
+FRANCHE = rate_functions.ease_out_cubic   # depart vif, arret net (avant : smooth)
+BARRE_LARG = 7.0        # trait de la croix de `barrer`, en pixels par unite de hauteur
+BARRE_MARGE = 0.08      # la croix rentre de 8 % dans la boite de l'objet
+COULEUR_BARRE = {"neutre": INK_SOFT, "perte": NEG}   # une croix ne dit pas un gain
 # Scene continue (pilote du 12/12/2026, valide a l'ecran le 12/12/2026) :
 # objets presents des 0 s dans un etat donne, suite d'une scene d'un plan a
 # l'autre, decor `plafond`.
-CLES_ETAT = ("niveau", "allume", "facteur", "sable")
+CLES_ETAT = ("niveau", "allume", "facteur", "sable", "barre")
 PLAFOND_RT = 1.0        # le plafond se trace, s'il n'est pas present des 0 s
 PLAFOND_X = FW / 2 - 0.8
 PLAFOND_Y = (-1.2, 2.4)  # au-dessus du sol, sous le titre
@@ -156,8 +166,9 @@ def _lucide(nom, couleur, k):
     larg = max(4.5 * 20 * k, 1.6)
     for sm in m.family_members_with_points():
         if max(sm.width, sm.height) < 2 * k * 0.6:
-            out.add(Dot(sm.get_center(), radius=k, color=couleur, fill_opacity=1,
-                        stroke_width=0))
+            d = Dot(sm.get_center(), radius=k, color=couleur, fill_opacity=1, stroke_width=0)
+            d.trait = True           # un point du trace, pas une surface
+            out.add(d)
         else:
             sm.set_fill(opacity=0).set_stroke(couleur, width=larg, opacity=1)
             out.add(sm)
@@ -233,7 +244,8 @@ class Objet:
         self.etat = {"x": 0.0, "y": 0.0, "s": 1.0, "sy": 1.0, "op": 0.0,
                      "col": self.couleur, "fond": self.remplissage, "lum": 0.0,
                      "lumc": ManimColor(INTEREST), "niv": float(spec.get("niveau", 0.0)),
-                     "sab": 1.0, "ang": 0.0, "pile": float(self.n)}
+                     "sab": 1.0, "ang": 0.0, "pile": float(self.n),
+                     "barre": 0.0, "barc": ManimColor(INK_SOFT)}
         self.mob = VGroup()
         self.supports = []           # objets poses sur un plateau de cette balance
 
@@ -298,7 +310,9 @@ class Objet:
             demi = 0.80 * H
             fleau = Line(pivot - demi * np.array([np.cos(a), np.sin(a), 0]),
                          pivot + demi * np.array([np.cos(a), np.sin(a), 0]))
-            g.add(pied, fleau, Dot(pivot, radius=0.07 * H, color=col))
+            pv = Dot(pivot, radius=0.07 * H, color=col)
+            pv.trait = True
+            g.add(pied, fleau, pv)
             for p in plats:
                 haut = p + np.array([0, 0.46 * H, 0])
                 fils = VGroup(Line(haut, p + np.array([-0.30 * H, 0, 0])),
@@ -324,7 +338,9 @@ class Objet:
             g.add(piece(self.h / 2, e["col"], eclat=e["lumc"], lum=e["lum"]).move_to(
                 [0, self.h / 2, 0]))
         elif f == "personnage":
-            g.add(personnage(self.spec.get("pose", "neutre"), col, self.h))
+            # Une silhouette pleine : l'eclairage ne la repeint pas, seul le
+            # halo l'eclaire (decision d'Alexandre du 13/12/2026).
+            g.add(personnage(self.spec.get("pose", "neutre"), e["col"], self.h))
         else:
             k = self.kg
             ic = _lucide(f, col, k)
@@ -346,8 +362,38 @@ class Objet:
             halo = VGroup(*[Circle(radius=r * q, stroke_width=0, fill_color=e["lumc"],
                                    fill_opacity=0.10 * e["lum"]).move_to(c)
                             for q in (1.0, 0.82)])
+            for h_ in halo:
+                h_.halo = True
             g.add_to_back(halo)
+        if e.get("barre", 0.0) > 1e-3:
+            g.add(self._croix(g, e))
         return g
+
+    def _croix(self, g, e):
+        """La croix de `barrer`, tracee sur le dessin (halo exclu) : la
+        premiere branche sur la premiere moitie du geste, la seconde ensuite.
+        L'objet reste visible dessous."""
+        pts = [sm for sm in g.family_members_with_points() if not getattr(sm, "halo", False)]
+        x0 = min(sm.get_left()[0] for sm in pts)
+        x1 = max(sm.get_right()[0] for sm in pts)
+        y0 = min(sm.get_bottom()[1] for sm in pts)
+        y1 = max(sm.get_top()[1] for sm in pts)
+        dx, dy = (x1 - x0) * BARRE_MARGE, (y1 - y0) * BARRE_MARGE
+        x0, x1, y0, y1 = x0 + dx, x1 - dx, y0 + dy, y1 - dy
+        u = float(np.clip(e["barre"], 0.0, 1.0))
+        out = VGroup()
+        for (a, b), (w0, w1) in ((([x0, y1, 0], [x1, y0, 0]), (0.0, 0.5)),
+                                 (([x1, y1, 0], [x0, y0, 0]), (0.5, 1.0))):
+            w = float(np.clip((u - w0) / (w1 - w0), 0.0, 1.0))
+            if w <= 1e-3:
+                continue
+            a, b = np.array(a, float), np.array(b, float)
+            trait = Line(a, a + (b - a) * w, stroke_color=e["barc"],
+                         stroke_width=max(BARRE_LARG * self.h, 2.0), stroke_opacity=1)
+            trait.set_cap_style(CapStyleType.ROUND)
+            trait.croix = True
+            out.add(trait)
+        return out
 
     def _corps(self, ic):
         """Le contour ferme le plus grand du pictogramme (le corps de la tirelire)."""
@@ -396,8 +442,10 @@ class Objet:
         g = VGroup()
         for i in range(3):
             for j in range(4):
-                g.add(Dot(_g(k, 6.6 + j * 3.6, 12.6 + i * 3.0) + decal, radius=0.55 * k,
-                          color=col, fill_opacity=0.75))
+                d = Dot(_g(k, 6.6 + j * 3.6, 12.6 + i * 3.0) + decal, radius=0.55 * k,
+                        color=col, fill_opacity=0.75)
+                d.trait = True
+                g.add(d)
         return g
 
     def page(self, e):
@@ -503,8 +551,11 @@ def Scene(seg, cues):
                (`facteur`), fondre (`pieces`, `niveau`), glisser_vers
                (`vers` : un objet ou [x, y]), pencher (`vers` : plateau 1
                ou 2, `angle`), s_ecouler (`jusqu_a` : part du sable passee),
-               s_effeuiller (`pages`), s_allumer. `nature` : "neutre",
-               "gain" (ambre) ou "perte" (NEG) ; fondre est une perte.
+               s_effeuiller (`pages`), s_allumer, barrer (une croix sur
+               l'objet ; neutre ou perte). `nature` : "neutre", "gain"
+               (ambre) ou "perte" (NEG) ; fondre est une perte. `duree` :
+               la duree du geste quand le sens l'exige (defaut : ACTIONS,
+               de l'ordre de 0,4 s).
       camera   {"zoom": 1.06, "vers": k ou [x, y]} : zoom leger (1,12 au
                plus), sur la revelation `camera`.
     Revelations : action_k (dans l'ordre de `actions`), camera.
@@ -590,6 +641,19 @@ def Scene(seg, cues):
                         f"il se montre par une Comparaison, des Bars, une Grille")
         if nom == "fondre" and nat != "perte":
             _faute(sid, f"action_{i} : fondre est une perte (nature \"perte\", en NEG)")
+        if nom == "barrer" and nat not in COULEUR_BARRE:
+            _faute(sid, f"action_{i} : barrer est neutre (defaut, blanc adouci) ou une perte "
+                        f"(NEG) ; une croix ne dit pas un gain")
+        if a.get("duree") is not None:
+            genre_ = ACTIONS[nom][0]
+            haut_ = CONTINUOUS_MAX if genre_ == "continue" else PUNCTUAL_MAX
+            try:
+                du_ = float(a["duree"])
+            except (TypeError, ValueError):
+                du_ = -1.0
+            if not DUREE_MIN <= du_ <= haut_:
+                _faute(sid, f"action_{i} : duree {a['duree']!r} - de {DUREE_MIN:g} a "
+                            f"{haut_:g} s pour {nom} ({genre_})".replace(".", ","))
 
     keys = [f"action_{i}" for i in range(1, len(acts) + 1)]
     cam = mb.get("camera")
@@ -613,8 +677,13 @@ def Scene(seg, cues):
         nat = a.get("nature", "perte" if nom == "fondre" else "neutre")
         t = rev.t(key)
         plafond = CONTINUOUS_MAX if genre == "continue" else max(PUNCTUAL_MAX, rt_def)
-        rt = rev.run_time(key, rt_def) if key not in rev.caps else \
-            max(min(rev.caps[key], plafond), MIN_RT)
+        # Sa duree, jamais etiree jusqu'au mot suivant (13/12/2026 ; avant,
+        # une revelation calee donnait au geste tout l'intervalle, 1,5 s au
+        # plus) : son defaut ou la `duree` du brief, bornee par la suite.
+        voulu = float(a["duree"]) if a.get("duree") is not None else rt_def
+        rt = min(voulu, plafond)
+        if key in rev.caps:
+            rt = max(min(rt, rev.caps[key]), MIN_RT)
         rt = min(rt, max(cues.dur - t, MIN_RT))
         if genre == "entree":
             if o.k in presents:
@@ -633,7 +702,7 @@ def Scene(seg, cues):
         if nom == "apparaitre":
             a0.update(op=0.0, s=o.repos["s"] * 0.7)
             b.update(op=1.0, s=o.repos["s"])
-            ease = rate_functions.smooth
+            ease = FRANCHE
             anims.append(Geste(o, lambda u, a0=a0, b=b, f=ease: _melange(a0, b, f(u))))
         elif nom == "tomber":
             haut = min(3.6 - o.hauteur(), o.etat["y"] + 3.2)
@@ -678,8 +747,7 @@ def Scene(seg, cues):
             b["s"] = a0["s"] * fac
             if coul_nat:
                 b["col"] = ManimColor(coul_nat)
-            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(
-                a0, b, rate_functions.smooth(u))))
+            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(a0, b, FRANCHE(u))))
         elif nom == "fondre":
             npc = int(a.get("pieces", 0))
             if npc:
@@ -728,8 +796,7 @@ def Scene(seg, cues):
                 b["x"], b["y"] = float(v[0]), float(v[1])
             else:
                 _faute(sid, f"{key} : glisser_vers attend `vers` (un objet ou [x, y])")
-            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(
-                a0, b, rate_functions.ease_in_out_cubic(u))))
+            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(a0, b, FRANCHE(u))))
         elif nom == "pencher":
             cote = int(a.get("vers", 1))
             if cote not in (1, 2):
@@ -773,10 +840,29 @@ def Scene(seg, cues):
             # (reglage d'Alexandre du 12/12/2026).
             b["lum"] = 1.0
             b["lumc"] = ManimColor(COULEUR_NATURE[nat])
-            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(
-                a0, b, rate_functions.smooth(u))))
+            # Un objet eteint prend tout de suite la couleur de son
+            # eclairage : seule sa force monte. Avant, la couleur partait de
+            # l'ambre par defaut et le contour passait par un blanc creme
+            # (vu sur EP003 S10 et S20, 13/12/2026).
+            if a0["lum"] <= 1e-3:
+                a0["lumc"] = b["lumc"]
+            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(a0, b, FRANCHE(u))))
             if nat in ("gain", "perte"):
                 infos["sens"].append((key, nat, [_eclairage(o, b)]))
+        elif nom == "barrer":
+            # Une croix franche se trace sur l'objet, qui reste visible
+            # dessous (demande d'Alexandre du 13/12/2026) : faire faillite,
+            # fermer, supprimer. Neutre par defaut (blanc adouci) : une
+            # faillite n'est pas forcement une perte pour le spectateur.
+            if a0.get("barre", 0.0) > 1e-3:
+                _faute(sid, f"{key} : objet_{o.k} est deja barre")
+            b["barre"] = 1.0
+            b["barc"] = ManimColor(COULEUR_BARRE[nat])
+            a0["barc"] = b["barc"]
+            anims.append(Geste(o, lambda u, a0=a0, b=b: _melange(a0, b, FRANCHE(u))))
+            if nat == "perte":
+                croix = o._croix(o.dessiner(dict(b, op=1.0)), b)
+                infos["sens"].append((key, nat, [o._placer(croix, dict(b, op=1.0))]))
         if nat in ("gain", "perte") and nom in ("grandir", "retrecir", "se_remplir", "se_vider"):
             infos["sens"].append((key, nat, [o.rendu(dict(b, op=1.0, niv=0.0)
                                                       if nom in ("grandir", "retrecir")
@@ -881,6 +967,13 @@ def _etat_depart(sid, o, etat):
         if not 0 <= r <= 1:
             _faute(sid, f"objet_{o.k} : sable {r:g} (part passee en bas), de 0 a 1")
         e["sab"] = 1.0 - r
+    bar = etat.get("barre")
+    if bar not in (None, False):
+        bar = "neutre" if bar is True else bar
+        if bar not in COULEUR_BARRE:
+            _faute(sid, f"objet_{o.k} : barre {bar!r} (true : neutre, \"neutre\" ou \"perte\")")
+        e["barre"] = 1.0
+        e["barc"] = ManimColor(COULEUR_BARRE[bar])
     nat = etat.get("allume")
     if nat in (None, False):
         return None
@@ -1004,11 +1097,14 @@ def fautes_continuite(avant, apres, nom_avant, nom_apres):
         if ecart > SUITE_TOL:
             f.append(f"objet_{k} ({forme}) : place ou taille differente a la coupe (ecart "
                      f"{ecart:.2f})".replace(".", ","))
-        for cle, quoi in (("niv", "niveau"), ("lum", "eclairage"), ("sab", "sable")):
+        for cle, quoi in (("niv", "niveau"), ("lum", "eclairage"), ("sab", "sable"),
+                          ("barre", "croix (barrer)")):
             if abs(float(e.get(cle, 0)) - float(e2.get(cle, 0))) > 0.01:
                 f.append(f"objet_{k} ({forme}) : {quoi} {float(e.get(cle, 0)):g} a la fin de "
                          f"{nom_avant}, {float(e2.get(cle, 0)):g} au debut de "
                          f"{nom_apres}".replace(".", ","))
+        if e.get("barre", 0) > 1e-3 and _ecart_couleurs(e["barc"], e2.get("barc", e["barc"])) > 0.02:
+            f.append(f"objet_{k} ({forme}) : couleur de la croix differente a la coupe")
         for cle, quoi in (("lumc", "couleur d'eclairage"), ("col", "couleur"),
                           ("fond", "remplissage")):
             if e.get("lum", 1) <= 1e-3 and cle == "lumc":
@@ -1057,6 +1153,25 @@ def _eclairage(o, e):
         if trait or plein:
             out.add(sm.copy())
     return out
+
+
+def _surfaces(m):
+    """Les surfaces pleines d'un dessin : ni halo, ni point du trace, ni
+    croix de `barrer`."""
+    return [sm for sm in m.family_members_with_points()
+            if sm.get_fill_opacity() > 0.05 and not getattr(sm, "halo", False)
+            and not getattr(sm, "trait", False) and not getattr(sm, "croix", False)]
+
+
+def _surfaces_repeintes(o, e):
+    """Combien de surfaces pleines de l'objet changent de couleur quand il
+    s'allume (dessin allume contre le meme dessin eteint)."""
+    allume = _surfaces(o.dessiner(dict(e, op=1.0)))
+    eteint = _surfaces(o.dessiner(dict(e, op=1.0, lum=0.0)))
+    if len(allume) != len(eteint):
+        return abs(len(allume) - len(eteint)) or 1
+    return sum(1 for a, b in zip(allume, eteint)
+               if _ecart_couleurs(a.get_fill_color(), b.get_fill_color()) > 0.02)
 
 
 def _ecart_couleurs(a, b):
@@ -1160,8 +1275,9 @@ def _pieces_qui_fondent(o, e, npc, autres=()):
         d0 = j * 0.10
 
         def dessin(u, j=j, x_fin=x_fin, d0=d0):
-            p = piece(r, interpolate_color(ManimColor(CONTRIB), ManimColor(NEG),
-                                           float(np.clip((u - d0 - 0.34) / 0.10, 0, 1))))
+            # Bleue en vol, NEG des qu'elle touche le sol : jamais de melange
+            # des deux (un mauve passait, vu sur EP003 S10, 13/12/2026).
+            p = piece(r, ManimColor(NEG) if u - d0 >= 0.38 else ManimColor(CONTRIB))
             w = float(np.clip((u - d0) / 0.38, 0.0, 1.0))
             if u <= d0:
                 return _alpha(p.move_to(fente), 0.0)
@@ -1340,6 +1456,16 @@ def fautes_scene(seg, cues):
                                   f"lisible, remplissage trop proche de l'eclairage ou du fond "
                                   f"- un autre `remplissage`")
                     break
+    # On eclaire, on ne repeint pas (decision d'Alexandre du 13/12/2026) :
+    # allume, un objet garde la couleur de chacune de ses surfaces ; seuls le
+    # halo, le contour et le cerne prennent la couleur de l'eclairage.
+    for o in infos.get("objets", []):
+        for e in o.etats:
+            if e.get("lum", 0) > 1e-3 and _surfaces_repeintes(o, e):
+                fautes.append(f"objet_{o.k} allume : {_surfaces_repeintes(o, e)} surface(s) "
+                              f"repeinte(s) de la couleur de l'eclairage - un objet allume "
+                              f"garde ses couleurs, seuls le halo et le contour s'eclairent")
+                break
     cam = cues.meta.get("camera")
     if cam:
         # Decision du 11/12/2026 : la camera agit sur les objets et leur

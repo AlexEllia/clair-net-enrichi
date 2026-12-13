@@ -2154,21 +2154,30 @@ overlay.
 
 | Action | Type | Pour | Paramètres | Effet |
 |---|---|---|---|---|
-| `apparaitre` | entrée (0,7 s) | tout objet | — | L'objet surgit à sa place. |
-| `tomber` | entrée (0,9 s) | tout objet | — | L'objet tombe d'en haut et rebondit légèrement sur sa place. |
-| `s_empiler` | entrée (1,5 s) | `pieces` | — | Les pièces arrivent une à une et forment la pile. |
-| `se_remplir` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0,85), `pieces` | Le niveau monte jusqu'à `niveau` ; avec `pieces`, autant de pièces tombent dans la fente pendant ce temps. |
-| `se_vider` | continue (6 s au plus) | `piggy-bank`, `wallet`, `house` | `niveau` (0) | Le niveau descend. |
-| `grandir`, `retrecir` | ponctuelle (0,9 s) | tout objet | `facteur` (1,25 ; 0,75) | L'objet change de taille, posé sur sa base. |
-| `fondre` | ponctuelle (2,4 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. Les pièces tombent à droite, ou **à gauche si la place manque à droite** (flaques dans l'image à 0,15 du bord, loin des autres objets, halos compris). `make check` refuse des flaques à moins de 0,15 du bord, comme un objet, et au zoom de la caméra. |
-| `glisser_vers` | ponctuelle (1,2 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. Vers un objet, il s'arrête à 0,6 de lui et **à plus de 0,15 halos compris** ; une action écrite après (l'un grandit) peut encore les rapprocher : `make check` le refuse. |
-| `s_ecouler` | continue (6 s au plus) | `hourglass` | `jusqu_a` : part du sable passée en bas, de 0 à 1 | Le sable coule, avec son filet, jusqu'à `jusqu_a`. Sur trois phrases : trois actions, 0,33, 0,7, 1. |
-| `s_effeuiller` | continue (6 s au plus) | `calendar` | `pages` (3) | Les feuilles se détachent une à une et s'envolent. |
-| `s_allumer` | ponctuelle (0,8 s) | tout objet | — | Un halo doux, et le contour (le cerne, pour des pièces) dans la couleur de sa `nature` : **vert d'eau** pour `"neutre"` (défaut), **ambre seulement pour un `"gain"` déclaré**, `NEG` pour une perte. **Le remplissage et le niveau gardent leur couleur** : l'éclairage ne recolore pas l'objet. `make check` refuse un objet allumé dont le niveau n'est plus lisible (remplissage trop proche de la couleur de l'éclairage ou du fond). |
+| `apparaitre` | entrée (0,4 s) | tout objet | — | L'objet surgit à sa place. |
+| `tomber` | entrée (0,5 s) | tout objet | — | L'objet tombe d'en haut et rebondit légèrement sur sa place. |
+| `s_empiler` | entrée (0,8 s) | `pieces` | — | Les pièces arrivent une à une et forment la pile. |
+| `se_remplir` | continue (1 s) | `piggy-bank`, `wallet`, `house` | `niveau` (0,85), `pieces` | Le niveau monte jusqu'à `niveau` ; avec `pieces`, autant de pièces tombent dans la fente pendant ce temps. |
+| `se_vider` | continue (1 s) | `piggy-bank`, `wallet`, `house` | `niveau` (0) | Le niveau descend. |
+| `grandir`, `retrecir` | ponctuelle (0,4 s) | tout objet | `facteur` (1,25 ; 0,75) | L'objet change de taille, posé sur sa base. |
+| `fondre` | ponctuelle (0,9 s) | tout objet | `pieces`, `niveau` | **Toujours une perte.** Sans `pieces`, l'objet vire au `NEG`, s'affaisse et s'efface. Avec `pieces` (une tirelire) : autant de pièces sortent par la fente, retombent à côté, virent au `NEG` en touchant le sol (sans couleur de passage) et fondent en flaques qui **restent visibles** ; le niveau baisse jusqu'à `niveau`. Les pièces tombent à droite, ou **à gauche si la place manque à droite** (flaques dans l'image à 0,15 du bord, loin des autres objets, halos compris). `make check` refuse des flaques à moins de 0,15 du bord, comme un objet, et au zoom de la caméra. |
+| `glisser_vers` | ponctuelle (0,4 s) | tout objet | `vers` : un objet ou [x, y] | L'objet glisse jusqu'à côté de l'autre, ou jusqu'au point. Vers un objet, il s'arrête à 0,6 de lui et **à plus de 0,15 halos compris** ; une action écrite après (l'un grandit) peut encore les rapprocher : `make check` le refuse. |
+| `s_ecouler` | continue (1 s) | `hourglass` | `jusqu_a` : part du sable passée en bas, de 0 à 1 | Le sable coule, avec son filet, jusqu'à `jusqu_a`. Sur trois phrases : trois actions, 0,33, 0,7, 1. |
+| `s_effeuiller` | continue (1 s) | `calendar` | `pages` (3) | Les feuilles se détachent une à une et s'envolent. |
+| `s_allumer` | ponctuelle (0,4 s) | tout objet | — | Un halo doux, et le contour (le cerne, pour des pièces) dans la couleur de sa `nature` : **vert d'eau** pour `"neutre"` (défaut), **ambre seulement pour un `"gain"` déclaré**, `NEG` pour une perte. **On éclaire, on ne repeint pas** : le remplissage, le niveau et toute surface pleine gardent leur couleur ; le `personnage`, silhouette pleine, ne s'éclaire que par son halo. `make check` refuse un objet allumé dont une surface prend la couleur de l'éclairage, et un objet allumé dont le niveau n'est plus lisible (remplissage trop proche de la couleur de l'éclairage ou du fond). |
+| `barrer` | ponctuelle (0,4 s) | tout objet | — | Une croix franche se trace sur l'objet, une branche puis l'autre, sur son mot : faire faillite, fermer, supprimer. L'objet reste visible dessous, et la croix reste jusqu'à la fin du plan. **Neutre par défaut** (blanc adouci) : une faillite n'est pas forcément une perte pour le spectateur ; `"nature": "perte"` la trace en `NEG`. Pas de gain : une croix ne dit pas un gain, le build s'arrête. Un objet ne se barre qu'une fois. |
 | `pencher` | — | `balance` | — | **Indisponible** (voir plus bas). |
 
-Une action continue remplit son intervalle jusqu'à la révélation suivante,
-6 s au plus ; une action ponctuelle prend sa durée propre. Un objet entre par
+**Des gestes brefs.** Chaque action prend sa durée propre (ci-dessus), sur
+une courbe franche (départ vif, arrêt net) ; elle ne s'étire jamais jusqu'au
+mot suivant. Quand le sens demande un geste plus long (le sable qui
+s'écoule, une tirelire qui se remplit « lentement »), écris `"duree": s`
+sur l'action : de 0,2 à 1,5 s pour une action ponctuelle ou une entrée,
+jusqu'à 6 s pour une action continue ; hors de ces bornes, le build
+s'arrête. La durée reste bornée par la révélation suivante. Des gestes
+brefs laissent l'écran immobile plus longtemps entre deux mots : R6 (4 s au
+plus sans élément nouveau) se tient par le nombre d'actions, ou par une
+`duree` quand le sens la justifie. Un objet entre par
 `apparaitre`, `tomber` ou `s_empiler` : toute autre action avant son entrée
 **arrête le build**.
 
@@ -2189,7 +2198,7 @@ une `Grille`.
 |---|---|---|
 | `action_k` | selon l'action | La k-ième action de `actions`, sur son mot. Première donnée du plan (R5) : `action_1`. |
 | `plafond` | décor | Le tracé du plafond, s'il n'est pas `present` (1 s). |
-| `camera` | décor | Le départ du zoom. Ce n'est pas un élément nouveau (R6) et il ne borne aucune action : une action continue court jusqu'à la révélation suivante sans tenir compte de la caméra. Il part après le titre et la source. |
+| `camera` | décor | Le départ du zoom. Ce n'est pas un élément nouveau (R6) et il ne borne aucune action : une action ne s'arrête pas sur elle. Il part après le titre et la source. |
 
 **Ancres d'overlay** (R7) : `objet_k`, sous l'objet k (d'abord dessous, puis
 au-dessus, à droite, à gauche, à la première place libre) ; `action_k`, là
@@ -2211,7 +2220,8 @@ geste toute la place qu'il balaie (départ et arrivée d'un glissement, d'une
 croissance). Deux états qui ne sont jamais à l'écran ensemble ne se jugent
 pas l'un contre l'autre (un personnage qui s'allume après le départ de la
 main ne touche pas la place qu'elle a quittée) ; un objet allumé garde un
-niveau lisible ;
+niveau lisible et la couleur de ses surfaces ; la `duree` de chaque action
+dans ses bornes ;
 l'étiquette ne recouvre aucune partie d'un objet, ni rien de ce qui bouge
 pendant qu'elle est là ; avec la caméra, au zoom atteint, objets et
 étiquette restent dans l'image et à 0,15 du titre et de la source ; le code
@@ -2241,6 +2251,7 @@ mêmes objets **là où le plan a les a laissés**, et la coupe ne se voit pas.
   | `allume` | `true` (neutre), `"neutre"`, `"gain"`, `"perte"` | tout objet |
   | `facteur` | de 0,3 à 2,5 (la taille, relative à `taille`) | tout objet |
   | `sable` | de 0 à 1 (part passée en bas) | `hourglass` |
+  | `barre` | `true` (neutre), `"neutre"`, `"perte"` | tout objet (barré à la fin du plan précédent) |
 
   Une autre clé arrête le build. Allumé en gain ou en perte, l'objet entre
   dans le code de sens dès 0 s.
@@ -2252,7 +2263,8 @@ mêmes objets **là où le plan a les a laissés**, et la coupe ne se voit pas.
   **commence exactement où le précédent s'arrête**. Chaque objet visible à
   la fin du précédent est `present`, sous le **même numéro**, de même
   forme, à la même place et à la même taille (à 0,02 près, halo exclu),
-  avec le même niveau, le même éclairage et sa couleur, le même sable ; le
+  avec le même niveau, le même éclairage et sa couleur, le même sable, la
+  même croix (`barrer`) et sa couleur ; le
   plafond est à la même hauteur ; le plan précédent n'a pas de `camera`
   (la coupe sauterait). Tout écart est un refus. `suite` ne vaut que d'une
   `Scene` vers une `Scene`. Les deux plans sont jugés tels qu'ils seront
