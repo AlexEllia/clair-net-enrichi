@@ -1,6 +1,6 @@
 {
  "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
- "courante": 1,
+ "courante": 2,
  "versions": [
   {
    "version": 1,
@@ -112,6 +112,128 @@
     [
      8.2,
      2.4,
+     "Geste+GesteEphemere+GesteEphemere+GesteEphemere"
+    ],
+    [
+     8.4,
+     0.5,
+     "FadeIn"
+    ]
+   ],
+   "archivee_le": "14/12/2026",
+   "archivee_pour": "Gestes brefs, duree 4 s au remplissage, pieces sans mauve (13/12/2026)"
+  },
+  {
+   "version": 2,
+   "validee_le": "14/12/2026",
+   "motif": "Gestes brefs, duree 4 s au remplissage, pieces sans mauve (13/12/2026)",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 12.0,
+   "images": 360,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "c0fc5e8ab488e0f0f5b0c7db0bdecb41"
+   },
+   "segment": {
+    "id": "essai_scene_tirelire",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Scene",
+     "objets": [
+      {
+       "forme": "piggy-bank",
+       "position": [
+        -1.4,
+        -1.55
+       ],
+       "taille": 2.6
+      }
+     ],
+     "actions": [
+      {
+       "action": "apparaitre",
+       "objet": 1
+      },
+      {
+       "action": "se_remplir",
+       "objet": 1,
+       "niveau": 0.8,
+       "pieces": 4,
+       "duree": 4.0
+      },
+      {
+       "action": "fondre",
+       "objet": 1,
+       "pieces": 3,
+       "niveau": 0.55
+      }
+     ],
+     "camera": {
+      "zoom": 1.06,
+      "vers": 1,
+      "duree": 3.0
+     },
+     "revelations": [
+      {
+       "element": "action_1",
+       "t_rel_s": 0.4,
+       "declencheur": "Chaque mois"
+      },
+      {
+       "element": "action_2",
+       "t_rel_s": 1.6,
+       "declencheur": "glissez"
+      },
+      {
+       "element": "camera",
+       "t_rel_s": 5.0,
+       "declencheur": "lentement"
+      },
+      {
+       "element": "action_3",
+       "t_rel_s": 8.2,
+       "declencheur": "frais"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "action_3",
+      "t_rel_s": 8.4,
+      "declencheur": "frais",
+      "texte_fr": "Frais"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.6,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.4,
+     "Geste"
+    ],
+    [
+     0.6,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.6,
+     4.0,
+     "Geste+GesteEphemere+GesteEphemere+GesteEphemere+GesteEphemere"
+    ],
+    [
+     8.2,
+     0.9,
      "Geste+GesteEphemere+GesteEphemere+GesteEphemere"
     ],
     [

@@ -1062,8 +1062,10 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   Effets : les cinq essais `Scene` figés changent de calendrier (durées des
   gestes seulement), à refiger par `--nouvelle-version` ;
   `essai_scene_tirelire` porte `"duree": 4.0` sur son remplissage
-  (« lentement »), sans quoi R6 le refusait (5,6 s figées). Nouvel essai,
-  non figé : `essai_scene_barrer`. EP003 : S10, S14 et S20 passent en
+  (« lentement »), sans quoi R6 le refusait (5,6 s figées). Refigés le
+  14/12/2026 (non-régression complète passée), avec le nouvel essai
+  `essai_scene_barrer` (planche vue par Alexandre) : tous **pas encore vus
+  à l'écran**. EP003 : S10, S14 et S20 passent en
   strict (plus long intervalle 3,09 s, S20).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais

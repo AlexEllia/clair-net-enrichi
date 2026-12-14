@@ -1,0 +1,192 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "14/12/2026",
+   "motif": "Action barrer (croix neutre) et gestes brefs, planche vue le 14/12/2026",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 10.0,
+   "images": 300,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "52e19ce5420faaf038c915aad25682cc"
+   },
+   "segment": {
+    "id": "essai_scene_barrer",
+    "role": "essai",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Scene",
+     "objets": [
+      {
+       "forme": "building-2",
+       "position": [
+        -4.0,
+        -1.55
+       ],
+       "taille": 2.4
+      },
+      {
+       "forme": "vault",
+       "position": [
+        0.0,
+        -1.55
+       ],
+       "taille": 2.6
+      },
+      {
+       "forme": "piggy-bank",
+       "position": [
+        3.6,
+        -1.55
+       ],
+       "taille": 2.0,
+       "remplissage": "CONTRIB",
+       "niveau": 0.6
+      }
+     ],
+     "actions": [
+      {
+       "action": "apparaitre",
+       "objet": 1
+      },
+      {
+       "action": "apparaitre",
+       "objet": 2
+      },
+      {
+       "action": "apparaitre",
+       "objet": 3
+      },
+      {
+       "action": "barrer",
+       "objet": 1
+      },
+      {
+       "action": "s_allumer",
+       "objet": 2,
+       "nature": "neutre"
+      },
+      {
+       "action": "glisser_vers",
+       "objet": 3,
+       "vers": [
+        4.6,
+        -1.55
+       ],
+       "duree": 1.2
+      },
+      {
+       "action": "se_remplir",
+       "objet": 3,
+       "niveau": 0.8
+      }
+     ],
+     "revelations": [
+      {
+       "element": "action_1",
+       "t_rel_s": 0.4,
+       "declencheur": "La societe"
+      },
+      {
+       "element": "action_2",
+       "t_rel_s": 1.3,
+       "declencheur": "de gestion"
+      },
+      {
+       "element": "action_3",
+       "t_rel_s": 2.1,
+       "declencheur": "fait"
+      },
+      {
+       "element": "action_4",
+       "t_rel_s": 2.6,
+       "declencheur": "faillite"
+      },
+      {
+       "element": "action_5",
+       "t_rel_s": 4.6,
+       "declencheur": "reste ferme"
+      },
+      {
+       "element": "action_6",
+       "t_rel_s": 6.2,
+       "declencheur": "vous est rendue"
+      },
+      {
+       "element": "action_7",
+       "t_rel_s": 8.0,
+       "declencheur": "continue"
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "action_4",
+      "t_rel_s": 2.7,
+      "declencheur": "faillite",
+      "texte_fr": "Faillite"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.4,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.4,
+     0.4,
+     "Geste"
+    ],
+    [
+     0.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     1.3,
+     0.4,
+     "Geste"
+    ],
+    [
+     2.1,
+     0.3,
+     "Geste"
+    ],
+    [
+     2.6,
+     0.4,
+     "Geste"
+    ],
+    [
+     2.7,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     4.6,
+     0.4,
+     "Geste"
+    ],
+    [
+     6.2,
+     1.2,
+     "Geste"
+    ],
+    [
+     8.0,
+     1.0,
+     "Geste"
+    ]
+   ]
+  }
+ ]
+}
