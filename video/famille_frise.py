@@ -32,6 +32,12 @@ EFFACE_RT = 0.4           # le libelle precedent s'efface
 LIBELLE_APRES = 0.5        # sans `libelle_k` dans les revelations
 MARGE = 0.15
 ANCRES = ("titre_haut", "bas")
+# Ecart entre deux evenements (15/12/2026, EP003 S23 b) : une accolade sous
+# les dates, d'un point a l'autre, et son etiquette facultative dessous.
+ECART_Y = Y_LIGNE - ECART_DATE - 0.58     # le trait de l'accolade
+ECART_PATTE = 0.14
+ECART_ETIQ = 0.42                         # entre le trait et le centre de l'etiquette
+GAP_APRES = 0.8                           # sans `gap` dans les revelations
 
 
 def _faute(sid, msg):
@@ -72,7 +78,22 @@ def lire(seg):
     unite = mb.get("unite")
     if unite is not None and unite not in UNITES:
         _faute(sid, f"unite {unite!r} : {', '.join(UNITES)}, ou rien pour des annees")
-    return sortie, b, unite
+    ecart = mb.get("ecart")
+    if ecart is not None:
+        entre = ecart.get("entre") if isinstance(ecart, dict) else None
+        if not (isinstance(entre, list) and len(entre) == 2
+                and all(isinstance(i, int) and not isinstance(i, bool) for i in entre)
+                and 1 <= entre[0] < entre[1] <= len(sortie)):
+            _faute(sid, "`ecart` attend {\"entre\": [i, j]} : deux evenements, i avant j "
+                        f"(de 1 a {len(sortie)})")
+        nat = ecart.get("nature", "neutre")
+        if nat not in NATURES:
+            _faute(sid, f"ecart : nature {nat!r} ({', '.join(NATURES)})")
+        etiq = ecart.get("etiquette")
+        if etiq is not None and not str(etiq).strip():
+            etiq = None
+        ecart = {"entre": entre, "nature": nat, "etiquette": etiq}
+    return sortie, b, unite, ecart
 
 
 # Durees (demande d'Alexandre du 15/12/2026, EP003 S13) : "unite" ecrit
@@ -98,6 +119,13 @@ def Frise(seg, cues):
       unite       (facultatif) "ans", "mois", "semaines" ou "jours" : les
                   temps sont des durees, ecrites « 0 an », « 5 ans » ;
                   sans unite, des annees (« 2008 »).
+      ecart       (facultatif) {"entre": [i, j], "etiquette": "34 ans",
+                  "nature": n} : une accolade sous les dates, de l'evenement
+                  i a l'evenement j, revelee par `gap` ; son etiquette
+                  (trois mots au plus, facultative) compte dans le budget et
+                  suit la regle d'un seul libelle a la fois. Neutre par defaut.
+      accents     l'accent commun : `evt_k` (le point, sa date, son libelle),
+                  `axe` (la ligne), `gap` (l'accolade et son etiquette).
       bornes      (facultatif) [debut, fin] : les dates aux bouts de la
                   ligne ; sans elles, le premier et le dernier evenement
                   sont a 2,2 du bord, les autres a leur distance reelle.
@@ -111,7 +139,7 @@ def Frise(seg, cues):
     """
     from components import Reveal
     sid = seg.get("id", "?")
-    evts, bornes, unite = lire(seg)
+    evts, bornes, unite, ecart = lire(seg)
     n = len(evts)
     t_a, t_b = bornes or (evts[0]["temps"], evts[-1]["temps"])
     xa, xb = (-X_LIGNE, X_LIGNE) if bornes else (-X_EVTS, X_EVTS)
@@ -122,6 +150,8 @@ def Frise(seg, cues):
 
     keys = ["axe"] + [f"evt_{k}" for k in range(1, n + 1)]
     extras = [f"libelle_{k}" for k in range(1, n + 1) if evts[k - 1]["etiquette"]]
+    if ecart:
+        extras.append("gap")
     rev = Reveal(seg, cues, keys, extras=extras, t0=0.4, rt=EVT_RT, margin=0.8)
     cues.meta["frame_end"] = 0.0
     cues.meta["first_data"] = rev.t("axe")
@@ -143,6 +173,7 @@ def Frise(seg, cues):
             rate_functions.ease_out_sine if j == len(bouts) - 2 else rate_functions.linear)
         cues.at(instants[j], Create(morceau, rate_func=f), rt=rt)
         out.add(morceau)
+    cues.partie("axe", *[m for m in out])
     boites = {"date": [], "libelle": []}
     libelles = []
     for k, e in enumerate(evts, 1):
@@ -154,6 +185,7 @@ def Frise(seg, cues):
         out.add(point, date)
         boites["date"].append((f"evt_{k}", date))
         rev.at(f"evt_{k}", FadeIn(point, scale=0.4), fade_up(date, 0.18), rt=EVT_RT)
+        cues.partie(f"evt_{k}", point, date)
         if not e["etiquette"]:
             continue
         lib = txt(str(e["etiquette"]), SZ_BODY, c, weight=SEMIBOLD).move_to(
@@ -165,7 +197,7 @@ def Frise(seg, cues):
         lib.nom = f"libelle_{k} « {e['etiquette']} »"   # compte dans le budget R11
         rev.at(f"libelle_{k}", FadeIn(point_c, scale=1.8), fade_up(lib, 0.18), rt=EVT_RT)
         libelles.append((k, lib))
-        cues.partie(f"evt_{k}", point_c, lib)
+        cues.partie(f"evt_{k}", point, date, point_c, lib)
         if e["nature"] != "neutre":
             cues.sens.append({"nom": f"evt_{k}", "nature": e["nature"],
                               "objets": [point_c, lib], "montant": None})
@@ -175,19 +207,58 @@ def Frise(seg, cues):
     from scenes import Efface
     arrivees = [(k, rev.t(f"evt_{k}")) for k in range(1, n + 1)] + \
                [(k, rev.t(f"libelle_{k}")) for k, _ in libelles]
+    etiq_gap, t_gap = None, None
+    if ecart:
+        i, j_ = ecart["entre"]
+        xi, xj = x_de(evts[i - 1]["temps"]), x_de(evts[j_ - 1]["temps"])
+        cg = COULEURS[ecart["nature"]]
+        kw = dict(stroke_color=INK_SOFT if ecart["nature"] == "neutre" else cg,
+                  stroke_width=2.4)
+        accolade = VGroup(Line([xi, ECART_Y, 0], [xj, ECART_Y, 0], **kw),
+                          Line([xi, ECART_Y, 0], [xi, ECART_Y + ECART_PATTE, 0], **kw),
+                          Line([xj, ECART_Y, 0], [xj, ECART_Y + ECART_PATTE, 0], **kw),
+                          Line([(xi + xj) / 2, ECART_Y, 0],
+                               [(xi + xj) / 2, ECART_Y - ECART_PATTE, 0], **kw))
+        rev.default("gap", max(rev.t(f"evt_{i}"), rev.t(f"evt_{j_}")) + GAP_APRES)
+        t_gap = rev.t("gap")
+        anims = [Create(accolade)]
+        membres = [accolade]
+        if ecart["etiquette"]:
+            etiq_gap = txt(str(ecart["etiquette"]), SZ_BODY, cg, weight=SEMIBOLD).move_to(
+                [(xi + xj) / 2, ECART_Y - ECART_ETIQ, 0])
+            etiq_gap.nom = f"ecart « {ecart['etiquette']} »"   # compte dans le budget R11
+            anims.append(fade_up(etiq_gap, 0.18))
+            membres.append(etiq_gap)
+            boites["ecart"] = [("gap", etiq_gap)]
+        rev.at("gap", *anims, rt=EVT_RT)
+        out.add(*membres)
+        cues.partie("gap", *membres)
+        if ecart["nature"] != "neutre":
+            cues.sens.append({"nom": "gap", "nature": ecart["nature"],
+                              "objets": membres, "montant": None})
     for j, lib in libelles:
         tj = rev.t(f"libelle_{j}")
         apres = [t for k, t in arrivees if k > j and t > tj + 1e-6]
+        if etiq_gap is not None and t_gap > tj + 1e-6:
+            apres.append(t_gap)
         if apres:
             # Le fondu finit a l'arrivee du suivant : deux libelles ne sont
             # jamais a l'ecran ensemble (s'il arrive trop tot, le budget le dit).
             t_eff = max(min(apres) - EFFACE_RT, tj + EVT_RT)
             cues.at(t_eff, Efface(lib), rt=EFFACE_RT)
+    if etiq_gap is not None:
+        # L'etiquette de l'ecart est un libelle comme les autres : elle
+        # s'efface quand un libelle ou un evenement arrive apres elle.
+        apres = [t for _, t in arrivees if t > t_gap + 1e-6]
+        if apres:
+            cues.at(max(min(apres) - EFFACE_RT, t_gap + EVT_RT), Efface(etiq_gap),
+                    rt=EFFACE_RT)
     cues.meta["frise"] = {
         "boites": {g: [(nom, (m.get_left()[0], m.get_right()[0], m.get_bottom()[1],
                               m.get_top()[1])) for nom, m in v] for g, v in boites.items()},
         "libelles": [(f"libelle_{k}", e["etiquette"]) for k, e in enumerate(evts, 1)
-                     if e["etiquette"]],
+                     if e["etiquette"]] + ([("ecart", ecart["etiquette"])]
+                                           if ecart and ecart["etiquette"] else []),
     }
     return out
 

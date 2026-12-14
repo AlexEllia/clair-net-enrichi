@@ -4934,7 +4934,7 @@ def _accents(seg, cues):
     for r in mb.get("revelations") or []:
         if str(r.get("element", "")).startswith("accent_"):
             tops.setdefault(r["element"], float(r["t_rel_s"]))
-    from build_objets import objets_avant
+    from build_objets import objets_avant, _deplier as _deplier_
     deja = []                      # pieces des elements deja accentues
     origines = {}
     fins = _revelations(cues)
@@ -4960,6 +4960,14 @@ def _accents(seg, cues):
         # refuse l'accent pose avant la revelation complete de son element ;
         # le moteur, lui, ne montre alors que ce qui est deja la.
         avant = objets_avant(cues, t)
+        from scenes import Efface
+        effaces = set()
+        for t0, anims_, _ in cues.items:
+            if t0 < t:
+                for x in anims_:
+                    for y in _deplier_(x):
+                        if isinstance(y, Efface):
+                            effaces |= _feuilles(y.mobject)
         presentes = set()
         for m in avant:
             presentes |= _feuilles(m)
@@ -4976,7 +4984,8 @@ def _accents(seg, cues):
         fin_el = max((fins.get(f, float("inf")) for f in pieces - a_part), default=0.0)
         if fin_el > t + 1e-6:
             cues.accents_avant.append((nom, cle, t, fin_el))
-        visibles = [m for m in membres if _feuilles(m) and _feuilles(m) <= presentes]
+        visibles = [m for m in membres if _feuilles(m) and _feuilles(m) <= presentes
+                    and not _feuilles(m) <= effaces]
         nature = next((e["nature"] for e in cues.sens if e["nom"] == cle), "neutre")
         cadre = SurroundingRectangle(VGroup(*(visibles or membres)),
                                      color=ACCENT_COULEURS[nature], buff=0.16,
@@ -4988,7 +4997,9 @@ def _accents(seg, cues):
 
         def estomper(m):
             f = _feuilles(m)
-            if not f or f <= garde:
+            if not f or f <= garde or f <= effaces:
+                # Un objet deja efface (le libelle d'une Frise) ne revient pas
+                # a l'ecran par l'estompe (15/12/2026).
                 return
             if f & garde:
                 for sm in m.submobjects:
@@ -5110,4 +5121,5 @@ COMPONENTS["Compteur"] = _Compteur
 # Frise : une ligne du temps qui se trace, des evenements sur leurs mots
 # (video/famille_frise.py), validee a l'ecran le 12/12/2026, au catalogue.
 from famille_frise import Frise as _Frise  # noqa: E402
-COMPONENTS["Frise"] = _Frise
+# Accent commun branche (15/12/2026) : evt_k, axe, gap.
+COMPONENTS["Frise"] = _avec_accents(_Frise, "Frise")

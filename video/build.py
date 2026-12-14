@@ -824,7 +824,7 @@ def fautes_budget_texte(seg, cues, objets, dur):
     legendes, les noms des elements du graphique (options, noeuds, liens,
     colonnes) ; la source (`bas`, `source_g`) ne compte nulle part. Comptent
     donc : le titre, les encarts et l'etiquette (Compteur) d'un graphique,
-    les libelles d'une Frise ;
+    les libelles et l'etiquette d'ecart d'une Frise ;
     tout texte d'une typographie, d'un fond anime, d'un b-roll, d'une Scene,
     d'une Image.
     Juge au calendrier : un texte compte de son arrivee a la fin de sa sortie
@@ -840,7 +840,8 @@ def fautes_budget_texte(seg, cues, objets, dur):
             return False
         # Les libelles d'une Frise comptent (reglage d'Alexandre, 12/12/2026).
         return (not graphe or ancre in ("titre_haut", "centre", "etiquette")
-                or (comp == "Frise" and re.fullmatch(r"libelle_\d+", ancre) is not None))
+                or (comp == "Frise" and (re.fullmatch(r"libelle_\d+", ancre) is not None
+                                         or ancre == "ecart")))
 
     fins = {}
     for t, anims, rt in cues.items:

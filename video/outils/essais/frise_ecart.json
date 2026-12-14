@@ -1,0 +1,74 @@
+{
+ "_role": "Plan d'essai, hors episode : Frise avec ecart et accent (15/12/2026), sur le modele d'EP003 S23 b. 1989 puis 2024 ; l'accolade « 34 ans » arrive sur son mot et efface le libelle precedent ; l'accent met en avant 1989 pour la phrase de fin. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 9.0,
+ "segment": {
+  "id": "essai_frise_ecart",
+  "role": "essai",
+  "vo_fr": "Le sommet, fin mille neuf cent quatre-vingt-neuf. Retrouve en deux mille vingt-quatre. Trente-quatre ans plus tard : un bebe ne au sommet etait devenu adulte.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Frise",
+   "evenements": [
+    {
+     "temps": 1989,
+     "etiquette": "Le sommet",
+     "nature": "neutre"
+    },
+    {
+     "temps": 2024,
+     "etiquette": "Retrouvé",
+     "nature": "neutre"
+    }
+   ],
+   "ecart": {
+    "entre": [
+     1,
+     2
+    ],
+    "etiquette": "34 ans"
+   },
+   "accents": [
+    {
+     "element": "evt_1"
+    }
+   ],
+   "revelations": [
+    {
+     "element": "axe",
+     "t_rel_s": 0.3
+    },
+    {
+     "element": "evt_1",
+     "t_rel_s": 0.6
+    },
+    {
+     "element": "libelle_1",
+     "t_rel_s": 1.2
+    },
+    {
+     "element": "evt_2",
+     "t_rel_s": 2.8
+    },
+    {
+     "element": "libelle_2",
+     "t_rel_s": 3.4
+    },
+    {
+     "element": "gap",
+     "t_rel_s": 4.9
+    },
+    {
+     "element": "accent_1",
+     "t_rel_s": 6.6
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.5,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

@@ -1077,6 +1077,25 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   de l'image par la gauche, et « Avant : fermeture » est encore à l'écran
   quand « ETF monde admis » arrive (libelle_1 révélé après libelle_2 :
   5 mots).
+- **Frise : écart et accent** (15/12/2026, demande d'Alexandre : EP003 S23 b
+  restait figé 5,9 s après son dernier libellé ; `famille_frise.py`,
+  `components.py`, `build.py`) :
+  - `"ecart": {"entre": [i, j], "etiquette": e, "nature": n}`, révélé par
+    `gap` : une accolade sous les dates, d'un point à l'autre ; l'étiquette
+    (facultative, trois mots au plus) compte dans le budget (ancre
+    `ecart`) et suit la règle d'un seul libellé à la fois. Neutre par
+    défaut ; perte ou gain colorent l'accolade et l'étiquette, jugées par
+    le code de sens. Un `entre` invalide arrête le build.
+  - L'accent commun est branché sur la `Frise` (elle était enregistrée
+    après l'enrobage des familles) : `evt_k` (point, date, libellé), `axe`,
+    `gap`. **Correction de l'accent** : un objet déjà effacé (`Efface`, le
+    libellé d'une frise) n'est plus estompé à 45 % (l'estompe le faisait
+    revenir) ni compté dans le cadre. Seule la `Frise` efface des objets
+    avant l'accent : rien d'autre ne change (non-régression sans rendu
+    identique).
+  Essai `essai_frise_ecart`, non figé. Vérifié sur une copie d'EP003 S23 b
+  avec écart « 34 ans » et accent sur `evt_1` : aucune faute ; étiquette de
+  4 mots refusée ; `entre: [2, 1]` et accent inconnu arrêtent le build.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

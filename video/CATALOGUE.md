@@ -266,6 +266,8 @@ souligne au même mot. Chaque famille a les siennes :
 | `Distribution` | `zone` | `"part_negative": {"valeur": v, "format": "pct"}` | limite du seuil et part sous le seuil |
 | | `mediane`, `cas` | `"mediane": {"valeur": v}`, `"cas": {"valeur": v}` | trait et valeur |
 | | `accent_k` | `"accents": [{"element": "zone"}]`, `"mediane"` ou `"cas"` | la zone, ou un repère et sa valeur |
+| `Frise` | `gap` | `"ecart": {"entre": [1, 2], "etiquette": "34 ans", "nature": n}` | accolade sous les dates, d'un événement à l'autre |
+| | `accent_k` | `"accents": [{"element": "evt_1"}]`, `"axe"` ou `"gap"` | un événement (point, date), la ligne, ou l'écart |
 
 **L'accent, commun à toutes les familles** (`accents`, règle du 17/11/2026).
 
@@ -2680,6 +2682,8 @@ finit à cette arrivée) et ne laisse que son point coloré.
 | Paramètre | Obligatoire | Valeurs admises | Effet |
 |---|---|---|---|
 | `evenements` | **oui** | `[{"temps": 2008, "etiquette": "La chute", "nature": n}]`, 2 à 5 | Dans l'ordre du temps (sourcés, R3). `etiquette` : **trois mots au plus**, facultative (une date seule). `nature` : `"perte"`, `"gain"`, `"neutre"` (défaut). Pas de manque à gagner (c'est un écart : `Comparaison`). |
+| `ecart` | non | `{"entre": [i, j], "etiquette": "34 ans", "nature": n}` | Une **accolade** sous les dates, de l'événement i à l'événement j (i avant j), révélée par `gap`. `etiquette` : facultative, **trois mots au plus, comptée dans le budget**, et soumise à la règle d'un seul libellé à la fois (elle efface le libellé précédent ; le libellé suivant l'efface). `nature` : `"neutre"` (défaut, trait clair, étiquette blanche), `"perte"` ou `"gain"` (accolade et étiquette dans sa couleur, jugées par le code de sens). |
+| `accents` | non | `[{"element": "evt_k"}]`, `"axe"`, `"gap"` | L'accent commun (section 1) : l'élément garde sa présence, le reste s'estompe, un cadre dans la couleur de sa nature l'entoure. Un libellé déjà effacé ne revient pas : l'accent sur `evt_k` encadre alors le point et la date. |
 | `unite` | non | `"ans"`, `"mois"`, `"semaines"`, `"jours"` | Les temps sont **des durées**, pas des années : `"unite": "ans"` écrit « 0 an », « 1,5 an », « 5 ans » au lieu de « 0 », « 5 » (singulier sous 2). Sans unité, des années (« 2008 »). |
 | `bornes` | non | `[debut, fin]` | Les dates aux deux bouts de la ligne. Sans elles, le premier et le dernier événement sont à 2,2 du bord. |
 
@@ -2690,6 +2694,8 @@ finit à cette arrivée) et ne laisse que son point coloré.
 | `axe` | tracé | La ligne part du bord gauche ; elle atteint chaque date sur son mot. Première donnée (R5). |
 | `evt_k` | surgissement (0,5 s) | Le point et la date. |
 | `libelle_k` | surgissement (0,5 s) | Facultatif : le libellé et la couleur arrivent sur leur propre mot ; sans lui, 0,5 s après `evt_k`. |
+| `gap` | surgissement (0,5 s) | Avec `ecart` : l'accolade et son étiquette, sur leur mot ; sans lui, 0,8 s après le dernier des deux événements. |
+| `accent_k` | accent (0,4 s) | Avec `accents` : sur le mot de la conclusion. Ce qui tient une fin de plan. |
 
 **Le texte.** Deux ancres, aucune autre (pas d'encart) : `titre_haut`
 (**facultatif**) et `bas` (la source). **Les libellés comptent dans les
@@ -2699,9 +2705,16 @@ une autre ancre, un libellé de plus de trois mots, une date ou un libellé
 hors de l'image, deux dates ou deux libellés voisins à moins de 0,15 (des
 dates trop proches à l'échelle de la ligne).
 
+**La fin de plan** (15/12/2026). Après le dernier libellé, une frise n'a
+plus rien à révéler : la phrase de conclusion se tient par un `ecart` (la
+durée entre deux événements, « 34 ans ») ou par un accent sur l'événement
+qu'elle désigne (« un bébé né au sommet » : `evt_1`). Un accent ne
+s'invente pas : il souligne ce que la voix souligne.
+
 **Ce que vérifie `make check`** : R6 (chaque morceau de ligne, chaque
-événement compte), le code de sens (point et libellé de chaque événement non
-neutre), R11 (libellés compris), les ancres, la place.
+événement, l'écart et chaque accent comptent), le code de sens (point et
+libellé de chaque événement non neutre, écart non neutre, cadre d'accent),
+R11 (libellés et étiquette d'écart compris), les ancres, la place.
 
 Validée à l'écran le 12/12/2026 sur le plan d'essai
 `video/outils/essais/frise_crise.json`, puis réglée (titre facultatif,
@@ -2709,7 +2722,9 @@ libellés dans le budget, un seul libellé à la fois) ; figée **pas encore vue
 à l'écran** après réglage. Durées (`unite`, 15/12/2026) : plan d'essai
 `video/outils/essais/frise_duree.json` (« 0 an », « 5 ans »). Au bout
 gauche, un libellé se centre sur son point à 2,2 du bord : au-delà d'une
-dizaine de signes, il sort de l'image (`make check` le refuse).
+dizaine de signes, il sort de l'image (`make check` le refuse). Écart et
+accent (15/12/2026) : plan d'essai `video/outils/essais/frise_ecart.json`
+(1989, 2024, « 34 ans », accent sur 1989).
 
 **Exemple exemplaire** — une crise et son rebond. **C'est celui-ci qu'il
 faut imiter.** Les dates d'abord, sur leurs mots, puis chaque libellé sur
