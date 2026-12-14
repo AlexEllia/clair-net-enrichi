@@ -50,7 +50,8 @@ def lire(seg):
     for k, e in enumerate(evts, 1):
         t = e.get("temps")
         if not isinstance(t, (int, float)) or isinstance(t, bool):
-            _faute(sid, f"evenements[{k - 1}] attend `temps` (une annee, sourcee : R3)")
+            _faute(sid, f"evenements[{k - 1}] attend `temps` (une annee, ou une duree "
+                        f"avec `unite` ; sourcee : R3)")
         if prec is not None and t <= prec:
             _faute(sid, f"evt_{k} : {t:g} pas apres {prec:g} - le temps avance")
         nature = e.get("nature", "neutre")
@@ -68,12 +69,24 @@ def lire(seg):
                 and b[1] >= sortie[-1]["temps"] and b[0] < b[1]):
             _faute(sid, "`bornes` attend [debut, fin] qui encadrent les evenements")
         b = (float(b[0]), float(b[1]))
-    return sortie, b
+    unite = mb.get("unite")
+    if unite is not None and unite not in UNITES:
+        _faute(sid, f"unite {unite!r} : {', '.join(UNITES)}, ou rien pour des annees")
+    return sortie, b, unite
 
 
-def ecrire_date(t):
+# Durees (demande d'Alexandre du 15/12/2026, EP003 S13) : "unite" ecrit
+# « 0 an », « 5 ans » au lieu de « 0 », « 5 ». Singulier sous 2 (regle
+# francaise : 1,5 an), espace insecable entre le nombre et l'unite.
+UNITES = {"ans": "an", "mois": "mois", "semaines": "semaine", "jours": "jour"}
+
+
+def ecrire_date(t, unite=None):
     import nombres
-    return nombres.num(int(round(t)), 0, group=False)
+    if unite is None:
+        return nombres.num(int(round(t)), 0, group=False)
+    mot = UNITES[unite] if abs(t) < 2 else unite
+    return nombres.num(t) + "\u00a0" + mot
 
 
 def Frise(seg, cues):
@@ -82,6 +95,9 @@ def Frise(seg, cues):
                   dans l'ordre du temps. `etiquette` : trois mots au plus,
                   facultative (une date seule). `nature` : "perte" (NEG),
                   "gain" (ambre), "neutre" (defaut, blanc).
+      unite       (facultatif) "ans", "mois", "semaines" ou "jours" : les
+                  temps sont des durees, ecrites « 0 an », « 5 ans » ;
+                  sans unite, des annees (« 2008 »).
       bornes      (facultatif) [debut, fin] : les dates aux bouts de la
                   ligne ; sans elles, le premier et le dernier evenement
                   sont a 2,2 du bord, les autres a leur distance reelle.
@@ -95,7 +111,7 @@ def Frise(seg, cues):
     """
     from components import Reveal
     sid = seg.get("id", "?")
-    evts, bornes = lire(seg)
+    evts, bornes, unite = lire(seg)
     n = len(evts)
     t_a, t_b = bornes or (evts[0]["temps"], evts[-1]["temps"])
     xa, xb = (-X_LIGNE, X_LIGNE) if bornes else (-X_EVTS, X_EVTS)
@@ -133,7 +149,7 @@ def Frise(seg, cues):
         x = x_de(e["temps"])
         c = COULEURS[e["nature"]]
         point = Dot([x, Y_LIGNE, 0], radius=R_POINT, color=INK_SOFT)
-        date = txt(ecrire_date(e["temps"]), SZ_BODY, INK_SOFT).move_to(
+        date = txt(ecrire_date(e["temps"], unite), SZ_BODY, INK_SOFT).move_to(
             [x, Y_LIGNE - ECART_DATE, 0])
         out.add(point, date)
         boites["date"].append((f"evt_{k}", date))

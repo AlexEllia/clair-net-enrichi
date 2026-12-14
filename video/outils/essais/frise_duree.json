@@ -1,0 +1,55 @@
+{
+ "_role": "Plan d'essai, hors episode : Frise en durees (\"unite\": \"ans\", 15/12/2026), sur le modele d'EP003 S13 b. Le PEA : l'ouverture, puis le retrait libre a cinq ans. Les temps s'ecrivent « 0 an » et « 5 ans ». Libelles courts : « ETF monde admis » a 0 an sort de l'image par la gauche. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 6.0,
+ "segment": {
+  "id": "essai_frise_duree",
+  "role": "essai",
+  "vo_fr": "A l'ouverture, le compteur part de zero. Apres cinq ans, le retrait est libre.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Frise",
+   "unite": "ans",
+   "evenements": [
+    {
+     "temps": 0,
+     "etiquette": "Ouverture",
+     "nature": "neutre"
+    },
+    {
+     "temps": 5,
+     "etiquette": "Retrait libre",
+     "nature": "neutre"
+    }
+   ],
+   "revelations": [
+    {
+     "element": "axe",
+     "t_rel_s": 0.3
+    },
+    {
+     "element": "evt_1",
+     "t_rel_s": 0.5
+    },
+    {
+     "element": "libelle_1",
+     "t_rel_s": 1.6
+    },
+    {
+     "element": "evt_2",
+     "t_rel_s": 3.2
+    },
+    {
+     "element": "libelle_2",
+     "t_rel_s": 4.2
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "bas",
+    "t_rel_s": 0.5,
+    "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+   }
+  ]
+ }
+}

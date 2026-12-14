@@ -2680,6 +2680,7 @@ finit à cette arrivée) et ne laisse que son point coloré.
 | Paramètre | Obligatoire | Valeurs admises | Effet |
 |---|---|---|---|
 | `evenements` | **oui** | `[{"temps": 2008, "etiquette": "La chute", "nature": n}]`, 2 à 5 | Dans l'ordre du temps (sourcés, R3). `etiquette` : **trois mots au plus**, facultative (une date seule). `nature` : `"perte"`, `"gain"`, `"neutre"` (défaut). Pas de manque à gagner (c'est un écart : `Comparaison`). |
+| `unite` | non | `"ans"`, `"mois"`, `"semaines"`, `"jours"` | Les temps sont **des durées**, pas des années : `"unite": "ans"` écrit « 0 an », « 1,5 an », « 5 ans » au lieu de « 0 », « 5 » (singulier sous 2). Sans unité, des années (« 2008 »). |
 | `bornes` | non | `[debut, fin]` | Les dates aux deux bouts de la ligne. Sans elles, le premier et le dernier événement sont à 2,2 du bord. |
 
 **Éléments adressables dans `revelations`** :
@@ -2705,7 +2706,10 @@ neutre), R11 (libellés compris), les ancres, la place.
 Validée à l'écran le 12/12/2026 sur le plan d'essai
 `video/outils/essais/frise_crise.json`, puis réglée (titre facultatif,
 libellés dans le budget, un seul libellé à la fois) ; figée **pas encore vue
-à l'écran** après réglage.
+à l'écran** après réglage. Durées (`unite`, 15/12/2026) : plan d'essai
+`video/outils/essais/frise_duree.json` (« 0 an », « 5 ans »). Au bout
+gauche, un libellé se centre sur son point à 2,2 du bord : au-delà d'une
+dizaine de signes, il sort de l'image (`make check` le refuse).
 
 **Exemple exemplaire** — une crise et son rebond. **C'est celui-ci qu'il
 faut imiter.** Les dates d'abord, sur leurs mots, puis chaque libellé sur

@@ -1067,6 +1067,16 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   `essai_scene_barrer` (planche vue par Alexandre) : tous **pas encore vus
   à l'écran**. EP003 : S10, S14 et S20 passent en
   strict (plus long intervalle 3,09 s, S20).
+- **Frise : des durées** (15/12/2026, demande d'Alexandre pour l'EP003
+  S13 b, « avant 5 ans » ; `famille_frise.py`) : `"unite"` (`ans`, `mois`,
+  `semaines`, `jours`) écrit les temps comme des durées, « 0 an », « 5 ans »,
+  singulier sous 2 (« 1,5 an »), espace insécable avant l'unité ; une unité
+  inconnue arrête le build. Sans unité, rien ne change (non-régression sans
+  rendu identique). Essai `essai_frise_duree`, non figé. S13 b reste refusé
+  pour deux fautes qui ne tiennent pas à l'unité : « ETF monde admis » sort
+  de l'image par la gauche, et « Avant : fermeture » est encore à l'écran
+  quand « ETF monde admis » arrive (libelle_1 révélé après libelle_2 :
+  5 mots).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne
