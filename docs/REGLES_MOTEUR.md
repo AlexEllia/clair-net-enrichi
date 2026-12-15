@@ -1176,6 +1176,12 @@ couverts par le check. Une entrée se retire quand elle est traitée.
   moteur : à l'assemblage de la voix, couper chaque segment peu après la fin
   de sa voix selon l'alignement, avec un court fondu, et le signaler. Le
   bloc B1 finit lui aussi au-dessus du silence (−42 dB).
+- **Sigles dans la voix de l'EP003** (16/12/2026, relevés par Cowork, à
+  traiter plus tard, sans régénérer la voix de l'EP003) : PEA dans S27,
+  MSCI dans S14 (« MSCI World »), BNP dans S14 (« BNP Paribas »), EUR et
+  USD dans S14 et S15 (« EUR ou USD »). La préparation TTS les épelle
+  (`tts_manifest.json` : P.E.A., M.S.C.I., B.N.P., E.U.R./U.S.D.). Revoir
+  la règle de normalisation des sigles pour les épisodes suivants.
 
 ## Règles git
 
