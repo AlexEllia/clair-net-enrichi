@@ -1167,6 +1167,15 @@ couverts par le check. Une entrée se retire quand elle est traitée.
   restante a la largeur de la barre ; « 422 $ », plus large, est traversé
   par ses bords verticaux (le « 4 » et le « $ »). À englober la valeur,
   comme le cadre d'un nœud de `Flux` englobe son nom.
+- **Voix coupée en plein son à la fin d'un bloc** (16/12/2026, après la
+  sortie de l'EP003 ; EP003 S20, sous-titre 129) : le bloc B2 d'ElevenLabs
+  s'arrête 75 ms après le début d'un souffle parasite (2 à 15 kHz, environ
+  −16 dB), sans fondu : « tss » puis clic, déjà dans la v1. Corrigé à la
+  main pour l'EP003 (S20 coupé à 24,865 s, fondu de 10 ms, silence porté à
+  1,433 s ; original `audio/S20_original_ElevenLabs.wav`). À faire dans le
+  moteur : à l'assemblage de la voix, couper chaque segment peu après la fin
+  de sa voix selon l'alignement, avec un court fondu, et le signaler. Le
+  bloc B1 finit lui aussi au-dessus du silence (−42 dB).
 
 ## Règles git
 
