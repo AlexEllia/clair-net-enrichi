@@ -82,7 +82,7 @@
    "couleurs": [
     "INTEREST",
     "CONTRIB"
-   ],
+   ], "natures": ["gain", "neutre"],
    "ecart": {
     "x": 12,
     "valeur": 4,

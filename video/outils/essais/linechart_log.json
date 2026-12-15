@@ -629,7 +629,7 @@
    "interpolation": "lineaire",
    "couleurs": [
     "INTEREST"
-   ],
+   ], "natures": ["gain"],
    "revelations": [
     {
      "element": "series_1_point_1",

@@ -182,7 +182,7 @@
    "couleurs": [
     "INTEREST",
     "CONTRIB"
-   ],
+   ], "natures": ["gain", "neutre"],
    "revelations": [
     {
      "element": "series_1",

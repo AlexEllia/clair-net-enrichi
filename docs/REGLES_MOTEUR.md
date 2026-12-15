@@ -1096,6 +1096,27 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   Essai `essai_frise_ecart`, non figé. Vérifié sur une copie d'EP003 S23 b
   avec écart « 34 ans » et accent sur `evt_1` : aucune faute ; étiquette de
   4 mots refusée ; `entre: [2, 1]` et accent inconnu arrêtent le build.
+- **Après le rendu de l'EP003 v2** (16/12/2026, décisions d'Alexandre) :
+  - **Cadre d'accent et nom** : le cadre d'un accent sur un nœud de `Flux`
+    englobe son nom (overlay `noeud_k`) sans le couper ; il s'agrandit une
+    fois les overlays posés (`components.englober_noms`, appelé par
+    `scenes.add_overlays`). Vu sur S01 « Un ETF » et S09 « Dépositaire ».
+  - **Défilement** : dans `Erosion`, la valeur qui monte ou descend s'écrit
+    avec les décimales de la valeur où elle arrive (S22 : « 34,50 » en
+    montant vers « 1 000 »). `Compteur` le faisait déjà.
+  - **Dollar dans `Erosion`** : `"format": "dollar"` écrivait déjà
+    « 1 000 $ » ; il est désormais au catalogue (S22 : 1 000 $ → 422 $).
+  - **L'ambre est réservé au gain** : `make check` refuse une série
+    (`LineChart`, `Areas`), une barre (`Bars`) ou une jauge (`Comparaison`)
+    en ambre qui n'est pas déclarée `"gain"`, couleur par défaut comprise ;
+    remarque seulement pour un script antérieur. `LineChart` et `Areas`
+    gagnent `natures` (une par série, la nature l'emporte sur `couleurs`).
+    Sur l'EP003 (f1971d6a) : S05 b, S08 b, S14 b, S21 refusés. Les essais
+    `linechart_log`, `linechart_sans_etiquettes`, `linechart_y_min`
+    déclarent leur série ambre en gain (rendu inchangé) ; ils restent
+    refusés pour le budget de mots, comme avant.
+  Non-régression sans rendu : calendriers inchangés ; seul
+  `essai_linechart_log` diffère (son fichier d'essai), à refiger.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

@@ -1679,6 +1679,24 @@ def fautes_sens(seg, dur, ep_dir=None, strict=True):
         if vues != {voulu}:
             fautes.append(f"{nom} ({cle}, {nature}) : cadre en {', '.join(sorted(vues))} au "
                           f"lieu de {voulu}")
+    # L'ambre dit un gain (decision d'Alexandre du 16/12/2026, EP003 S08 b et
+    # S14) : une serie, une barre ou une jauge en ambre doit etre declaree en
+    # gain (`natures`). Juge sur ce que le moteur pose vraiment, couleur par
+    # defaut comprise.
+    motifs_ambre = {"LineChart": r"series_\d+", "Areas": r"area_\d+",
+                    "Bars": r"bar_\d+(_\d+)?", "Comparaison": r"value_\d+"}
+    if comp in motifs_ambre:
+        import re
+        gains = {e["nom"] for e in cues.sens if e["nature"] == "gain"}
+        ambre = INTEREST.upper()
+        for cle, objs in sorted(cues.parties.items()):
+            if not re.fullmatch(motifs_ambre[comp], cle) or cle in gains or not objs:
+                continue
+            if ambre in _teintes(objs[0]):
+                (fautes if strict else remarques).append(
+                    f"{cle} en ambre sans etre declare en gain - l'ambre (INTEREST) dit un "
+                    f"gain : ecris \"gain\" a son rang dans `natures`, ou une autre couleur "
+                    f"dans `couleurs` (CONTRIB, TEAL, WHITE_DIM)")
     for e in cues.sens:
         nature, nom = e["nature"], e["nom"]
         voulu = COULEUR_SENS[nature].upper()

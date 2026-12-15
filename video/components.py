@@ -95,6 +95,10 @@ class Cues:
         # et les accents poses, pour make check : [(nom, cle, cadre, nature)].
         self.parties = {}
         self.accents = []
+        # Le nom (overlay) d'un element accentuable, {cle: ancre} : le cadre
+        # d'accent l'englobe une fois les overlays poses (Flux : node_k ->
+        # noeud_k, 16/12/2026).
+        self.noms = {}
         # Objets d'une partie qui sont a eux seuls un autre element du
         # catalogue, avec sa propre revelation (Grille : la valeur exacte,
         # `valeur_k`, dans `groupe_k`), {cle: [objets]}.
@@ -1371,6 +1375,17 @@ def _line_points(seg, cues, prefix="series", fill=False, family="LineChart"):
     cols += _LINE_COLORS[len(cols):]
     n = len(series)
     keys = [f"{prefix}_{i + 1}" for i in range(n)]
+    # Le sens de chaque serie (16/12/2026) : l'ambre est reserve a une serie
+    # declaree en gain ; la nature l'emporte sur `couleurs`.
+    natures = mb.get("natures")
+    if natures is not None:
+        if (not isinstance(natures, list) or len(natures) != n
+                or any(x not in ("gain", "perte", "neutre") for x in natures)):
+            raise SystemExit(f"{sid} : {family}, `natures` : {n} valeur(s) parmi gain, "
+                             f"perte, neutre (une par serie)")
+        cols = [COULEUR_SENS[x] if x != "neutre" else c for x, c in zip(natures, cols)]
+    else:
+        natures = ["neutre"] * n
 
     x0 = min(p[0] for s in series for p in s)
     x1 = max(p[0] for s in series for p in s)
@@ -1595,6 +1610,9 @@ def _line_points(seg, cues, prefix="series", fill=False, family="LineChart"):
             marks.append((mk, x, grp))
         curves.append((ys, ln, marks))
         cues.partie(f"{prefix}_{i + 1}", ln, *[g for _, _, g in marks])
+        if natures[i] != "neutre":
+            cues.sens.append({"nom": f"{prefix}_{i + 1}", "nature": natures[i],
+                              "objets": [ln], "montant": None})
         cues.point(f"{prefix}_{i + 1}_fin", fr.pt(*s[-1]))
         if fill:
             # L'aire va de zero a la courbe ; elle se balaie de gauche a droite
@@ -3581,6 +3599,7 @@ def Flux(seg, cues):
         key = f"node_{i + 1}"
         nodes[key] = (VGroup(ring, icon), np.array([x, y, 0.0]))
         cues.partie(key, nodes[key][0])
+        cues.noms[key] = f"noeud_{i + 1}"
         order.append(key)
         cues.point(f"noeud_{i + 1}", (x, y - R - 0.36))
         cues.anchor_widths[f"noeud_{i + 1}"] = 3.2
@@ -3880,6 +3899,13 @@ def Erosion(seg, cues):
                     NEG, weight=SEMIBOLD)
     w_lab = max(l.width for l in labels)
     ecrire = lambda v: nombres.fmt(v, kind, 0 if kind == "euro" else None)
+
+    def ecrire_vers(fin):
+        """Une valeur qui defile s'ecrit avec les decimales de la valeur ou
+        elle arrive (decision d'Alexandre du 16/12/2026, EP003 S22 : pas de
+        « 34,50 » en montant vers « 1 000 »)."""
+        d = 0 if kind == "euro" else nombres._auto(float(fin))
+        return lambda v: nombres.fmt(round(float(v), d), kind, d)
     dessiner = lambda s: txt(s, SZ_TITLE, INK, weight=SEMIBOLD)
     # La valeur restante s'ecrit au-dessus de la colonne, a hauteur des
     # tranches perdues : celles-ci se posent assez loin pour ne pas la toucher,
@@ -4029,8 +4055,8 @@ def Erosion(seg, cues):
     monte = lambda t: capital * rate_functions.smooth(float(np.clip((t - debut) / (t_cap - debut),
                                                                      0, 1)))
     cues.at(debut, Niveau(colonne, lambda t: haut(monte(t)), debut),
-            Compteur(valeur, monte, lambda t: centre_valeur(monte(t)), ecrire, dessiner,
-                     debut),
+            Compteur(valeur, monte, lambda t: centre_valeur(monte(t)), ecrire_vers(capital),
+                     dessiner, debut),
             rt=t_cap - debut)
     cues.meta["frame_end"] = 0.0
     cues.meta["first_data"] = debut
@@ -4073,8 +4099,8 @@ def Erosion(seg, cues):
             return a * (b / a) ** u if (n > 1 and b > 0) else a + (b - a) * u
 
         cues.at(t0, Niveau(colonne, niveau, t0),
-                Compteur(valeur, reste_a, lambda t, f=reste_a: centre_valeur(f(t)), ecrire,
-                         dessiner, t0),
+                Compteur(valeur, reste_a, lambda t, f=reste_a: centre_valeur(f(t)),
+                         ecrire_vers(bornes[-1]), dessiner, t0),
                 rt=rt)
         libre = t0 + rt
 
@@ -5036,6 +5062,36 @@ def _accents(seg, cues):
                 for m in cues.parties.get(c2, []):
                     if m is not None:
                         origines[id(m)] = m.copy()
+
+
+def englober_noms(cues):
+    """Le cadre d'un accent englobe le nom de son element, sans jamais le
+    couper (decision d'Alexandre du 16/12/2026, EP003 S01 « Un ETF », S09
+    « Depositaire »). Le nom est un overlay pose apres le composant : le
+    cadre s'agrandit une fois les overlays poses (scenes.add_overlays)."""
+    if not getattr(cues, "accents", None) or not cues.noms:
+        return
+    mobs = list(cues.static) + [getattr(a, "mobject", None) for _, anims, _ in cues.items
+                                for a in anims]
+    for nom, cle, cadre, nature in cues.accents:
+        ancre = cues.noms.get(cle)
+        if not ancre:
+            continue
+        noms = [m for m in mobs if m is not None
+                and str(getattr(m, "nom", "")).startswith(f"{ancre} « ")]
+        if not noms:
+            continue
+        lab = noms[0]
+        b = 0.16
+        x0 = min(cadre.get_left()[0], lab.get_left()[0] - b)
+        x1 = max(cadre.get_right()[0], lab.get_right()[0] + b)
+        y0 = min(cadre.get_bottom()[1], lab.get_bottom()[1] - b)
+        y1 = max(cadre.get_top()[1], lab.get_top()[1] + b)
+        neuf = RoundedRectangle(width=x1 - x0, height=y1 - y0, corner_radius=0.08,
+                                stroke_color=ACCENT_COULEURS[nature], stroke_width=2.2,
+                                fill_opacity=0).move_to([(x0 + x1) / 2, (y0 + y1) / 2, 0])
+        cadre.become(neuf)
+        cadre.nom = f"cadre de {nom} ({cle}, son nom compris)"
 
 
 def _lignes_base(cues):

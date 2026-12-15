@@ -413,6 +413,9 @@ def add_overlays(seg, cues, visual):
     coupe ne se voit pas."""
     from briefs import FONDU_PLANS
     out = _add_overlays(seg, cues, visual)
+    # Un cadre d'accent englobe le nom de son element (16/12/2026).
+    from components import englober_noms
+    englober_noms(cues)
     if (seg.get("manim_brief") or {}).get("suite"):
         garder = []
         for t, anims, rt in cues.items:

@@ -148,6 +148,14 @@ en tire la couleur, le motif et le signe. Quatre natures :
 | `"manque_a_gagner"` | un **écart défavorable avec une autre option**, sans perte réelle de capital | `MANQUE` (#BD6700, orange brûlé) | **pointillés** (trait) ou **hachures** (barre, case, zone), toujours | tel qu'il est dit : « −2 % » si la voix dit le moins, sans signe sinon | « étaler rapporte 2 % de moins que tout placer d'un coup » |
 | `"neutre"` | ni l'un ni l'autre : un versement, un transfert, l'autre option qui l'emporte | celle de l'élément (bleu `CONTRIB` = ce que l'on verse, vert d'eau `TEAL` sinon) | plein | tel quel | « vous versez 200 € par mois » |
 
+**L'ambre est réservé au gain** (règle du 16/12/2026). Une série
+(`LineChart`, `Areas`), une barre (`Bars`) ou une jauge (`Comparaison`) qui
+s'affiche en ambre doit être déclarée `"gain"` dans `natures` ; sinon `make
+check` la refuse, **couleur par défaut comprise** (la deuxième série d'un
+`LineChart` ou d'une `Comparaison` est ambre si rien n'est écrit). Pour un
+élément neutre, écris sa couleur dans `couleurs` : `CONTRIB`, `TEAL`,
+`WHITE_DIM`.
+
 **Une perte n'apparaît jamais en ambre ni en bleu.** Ne confonds pas perte et
 manque à gagner : il y a perte quand le capital du spectateur diminue ; il y a
 manque à gagner quand il augmente moins qu'avec l'autre option. Dans le doute,
@@ -715,7 +723,8 @@ l'écran (`34,8 %` ou `34.8%`) dépend de la langue du rendu, pas du script.
 | `axes.unite_y` | **oui** | `"percent_growth"`, `"percent"`, `"EUR"`, `"EUR_per_year"`, ou autre | Format des chiffres de l'axe vertical et des étiquettes : `%` pour `percent*`, `€` pour `EUR*`, nombre nu sinon. `percent_growth` signale un gain en %. |
 | `axes.unite_x` | non | libre (`"years"`…) | Documentaire ; l'axe horizontal porte des nombres nus. |
 | `origine` | non | `[x, y]` | Point commun ajouté en tête de chaque série (ex. `[0, 0]` : gain nul au départ). Il ne porte pas d'étiquette. |
-| `couleurs` | non | liste parmi `"INTEREST"` (ambre), `"CONTRIB"` (bleu), `"TEAL"`, `"NEG"`, `"WHITE_DIM"` | Une par série. Convention de la chaîne : bleu = ce que vous versez, ambre = ce que le capital verse. |
+| `couleurs` | non | liste parmi `"INTEREST"` (ambre), `"CONTRIB"` (bleu), `"TEAL"`, `"NEG"`, `"WHITE_DIM"` | Une par série. Convention de la chaîne : bleu = ce que vous versez, ambre = ce que le capital verse. **L'ambre exige `"gain"` dans `natures`.** |
+| `natures` | non | une par série : `"gain"`, `"perte"`, `"neutre"` (défaut) | Le sens de chaque série (R10, 16/12/2026) : ambre pour un gain, `NEG` pour une perte ; il l'emporte sur `couleurs`. Une série ambre non déclarée en gain est refusée. Vaut aussi pour `Areas`. |
 | `echelle_y` | non | `"lineaire"` (défaut), `"log"` | Échelle de l'axe vertical. `"log"` : axe **logarithmique** — une même hauteur vaut un même facteur (de 1 à 10 comme de 1 000 à 10 000). Voir « Axe logarithmique » ci-dessous. |
 | `etiquettes` | non | `false` | **Courbes seules** : aucun point, aucune valeur écrite sur les courbes (graduations, légendes, encarts restent). Quand la voix ne dit aucune valeur. Aucun `series_k_point_j` alors (refusé) ; le tracé se cale sur `series_k` et `series_k_fin`. `LineChart` seulement. Voir « Courbes sans étiquettes » ci-dessous. |
 | `y_min` | non | un nombre, au plus la plus petite valeur | L'axe vertical **part de cette valeur** au lieu de 0, avec une **marque de coupure** en bas de l'axe. Pour lire un écart petit devant les valeurs (110 contre 106). `LineChart` seulement. Voir « Axe qui ne part pas de 0 » ci-dessous. |
@@ -1458,7 +1467,9 @@ Des nœuds reliés par des flèches, où l'argent circule en particules : du
 versement vers l'enveloppe, de l'enveloppe vers les intérêts, des intérêts
 vers l'enveloppe. Pour montrer un mécanisme : d'où vient l'argent, où il
 s'accumule, ce qu'il produit. Un nœud est un pictogramme dans un cercle ; son
-nom passe en overlay sur `noeud_k`, celui d'un flux sur `lien_k` (R7). Les
+nom passe en overlay sur `noeud_k`, celui d'un flux sur `lien_k` (R7) ; le
+cadre d'un accent sur `node_k` englobe son nom, sans jamais le couper
+(16/12/2026). Les
 montants, eux, sont écrits dans la scène, sur leur lien.
 
 **Pas de `donnees`** : la structure est dans `noeuds` et `liens`.
@@ -1680,7 +1691,7 @@ reste.
 |---|---|---|---|
 | `capital` | **oui** | nombre positif, sourcé | La somme de départ : la hauteur entière de la colonne. |
 | `pertes` | **oui** | `[{"montant": v, "format": f, "reste": r, "annees": n}]`, 1 à 6 | Une entrée par perte que la voix nomme (R9), dans l'ordre. `montant` : ce que la voix énonce, en valeur positive ; le moteur l'écrit en `NEG` avec le signe moins. `format` : `"euro"`, `"pct"`, `"nombre"` (par défaut, celui de `capital`) ; un pourcentage **doit** écrire `"format": "pct"`. `reste` : **ce qu'il reste après cette perte**, dans l'unité de `capital` — obligatoire et sourcé (R3 : le moteur ne calcule rien) ; il règle la hauteur de la tranche et la valeur où le compteur s'arrête. `annees` (défaut 1) : voir la variante temporelle. |
-| `format` | non | `"euro"` (défaut), `"nombre"`, `"pct"` | Écriture de la valeur de la colonne. |
+| `format` | non | `"euro"` (défaut), `"dollar"`, `"nombre"`, `"pct"` | Écriture de la valeur de la colonne : `"dollar"` écrit « 1 000 $ », « 422 $ » (un capital en dollars, 16/12/2026). Pendant qu'elle défile, la valeur garde les décimales de celle où elle arrive : pas de « 34,50 » en montant vers « 1 000 ». |
 | `couleur` | non | `"CONTRIB"` (défaut), `"INTEREST"`, `"TEAL"` | Couleur de la colonne : bleu pour ce que l'on a versé, ambre pour des gains. Jamais `NEG`, réservé à ce qui est perdu : le moteur le refuse. |
 | `cumul` | non | `{"montant": v, "format": f}` | Le total perdu, sourcé, écrit en grand à côté d'une accolade `NEG` qui embrasse toutes les tranches perdues. |
 
