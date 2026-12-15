@@ -1117,6 +1117,22 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
     refusés pour le budget de mots, comme avant.
   Non-régression sans rendu : calendriers inchangés ; seul
   `essai_linechart_log` diffère (son fichier d'essai), à refiger.
+- **Bars : noms de catégories** (16/12/2026, EP003 S17 et S19 : barres
+  numérotées et légende « 1 banque · 2 courtier en ligne · 3 application ») :
+  `"noms"`, un par catégorie, s'écrit sous chaque barre à la place du
+  numéro, centré, sur deux lignes au plus (le cadre remonte d'autant) ; un
+  nom trop long ou un compte faux arrête le build. Hors budget de mots
+  (noms d'éléments). Les lignes d'un même nom ne se jugent pas entre elles
+  au placement (`bloc`). Sans `noms`, rien ne change. Essai
+  `essai_bars_noms`, non figé ; copie d'EP003 S19 avec `noms` et sans
+  `axe_x` : aucune faute.
+- **Références refigées** (16/12/2026, après la non-régression complète
+  `build/nr_ambre_complete2.log`) : `essai_linechart_log` v6 (natures gain ;
+  titre « Essais mensuels » et encart « 1871-2003 », trois mots au plus,
+  données et calendrier inchangés) ; `essai_mise_en_page_erosion_encarts`
+  v3 par `--images-seules` (défilement sans décimales parasites ; plan
+  refusé depuis la règle des deux encarts, fichier et calendrier
+  inchangés). Toutes deux pas encore vues à l'écran.
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne

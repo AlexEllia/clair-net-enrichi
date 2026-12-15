@@ -1002,6 +1002,7 @@ ligne = barres simples. Les valeurs négatives descendent sous zéro.
 | `axes.unite_x` | non | `"percent…"`, `"EUR…"`, ou autre | Format des catégories : `1,7 %` pour `percent…`, nombre nu sinon. |
 | `couleurs` | non | comme `LineChart` | Une par série. |
 | `natures` | non | une par catégorie en `simple`, une par série sinon : `"gain"`, `"perte"`, `"manque_a_gagner"`, `"neutre"` | Le sens de chaque barre (R10) : ambre, `NEG`, `MANQUE` **hachurée**, ou la couleur de la série. La valeur reste la donnée ; négative, elle s'écrit avec le vrai signe moins. |
+| `noms` | non | `["Banque", "Courtier en ligne", "Application"]`, un par catégorie | **Un nom court sous chaque barre**, à la place de son numéro (16/12/2026) : plus de légende « 1 … · 2 … » sur `axe_x`. Centré sous la catégorie, sur une ligne, ou deux si sa largeur l'exige ; au-delà, le build s'arrête (un nom plus court). Ce sont des noms d'éléments : **hors du budget de trois mots**. Plan d'essai `video/outils/essais/bars_noms.json`. |
 | `mise_en_avant` | non | `{"barre": g}` ou `{"barre": g, "serie": s}` | Encadre une barre et estompe les autres. |
 | `repere` | non | `{"valeur": 50}` | Ligne horizontale pointillée à cette hauteur, avec sa valeur. La valeur vient des sources (R3). |
 | `annotation` | non | `{"barre": g, "valeur": 3, "format": "facteur"}` | Un chiffre écrit au-dessus d'une catégorie (« ×3 »). La valeur vient des sources (R3). |

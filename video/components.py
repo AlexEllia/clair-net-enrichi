@@ -2220,6 +2220,28 @@ def _x_format(mb):
 BAR_MODES = ("simple", "groupees", "empilees")
 
 
+def _nom_categorie(nom, largeur, sid, g):
+    """Le nom d'une categorie de Bars, sous sa barre (16/12/2026) : une ligne,
+    ou deux equilibrees si la largeur de la categorie l'exige ; au-dela, le
+    build s'arrete (un nom court)."""
+    from scenes import _wrap_equilibre
+    lab = txt(nom, SZ_LABEL, INK_SOFT)
+    if lab.width <= largeur:
+        return lab
+    for n in range(len(nom), 0, -1):
+        lignes = _wrap_equilibre(nom, n).splitlines()
+        if len(lignes) > 2:
+            break
+        # Chaque ligne centree sous la barre.
+        lab = VGroup(*[txt(l, SZ_LABEL, INK_SOFT) for l in lignes]).arrange(DOWN, buff=0.08)
+        if lab.width <= largeur:
+            for ligne in lab:
+                ligne.bloc = f"nom de la categorie {g}"   # un seul texte pour make check
+            return lab
+    raise SystemExit(f"{sid} : Bars, noms[{g - 1}] « {nom} » ne tient pas sous sa barre en "
+                     f"deux lignes ({largeur:.2f} de large) : un nom plus court")
+
+
 def Bars(seg, cues):
     """Barres verticales, une categorie par ligne de `donnees`.
 
@@ -2238,6 +2260,10 @@ def Bars(seg, cues):
                      simple, une par serie sinon - "gain", "perte",
                      "manque_a_gagner", "neutre" (la couleur de la serie). Un
                      manque a gagner est hachure.
+      noms           ["Banque", "Courtier en ligne", ...] : un nom court sous
+                     chaque categorie, a la place de son numero (16/12/2026) ;
+                     deux lignes au plus dans la largeur de la categorie.
+                     Noms d'elements : hors du budget de trois mots.
     Parties : bar_g (serie 1) et bar_g_s ; highlight, reference, annotation.
 
     Une barre qui monte vers sa hauteur ne revele pas sa valeur tant qu'elle
@@ -2306,6 +2332,19 @@ def Bars(seg, cues):
         bottom = -1.95 + sup_src
     right = 1.30 if mb.get("annotation") else 0.0
     enc = (PLOT_W / 2 - GRAPHE_DROITE) if reserve_encarts(cues) else 0.0
+    # Noms des categories (16/12/2026) : poses avant le cadre, qui remonte de
+    # ce qu'un nom sur deux lignes prend en plus d'un numero.
+    noms_cat = None
+    if mb.get("noms") is not None:
+        noms = mb["noms"]
+        if (not isinstance(noms, list) or len(noms) != n_g
+                or any(not str(x).strip() for x in noms)):
+            raise SystemExit(f"{sid} : Bars, `noms` : {n_g} noms courts, un par categorie")
+        largeur = 0.95 * (PLOT_W - right - enc) / (n_g + 0.2)
+        noms_cat = [_nom_categorie(str(x).strip(), largeur, sid, g + 1)
+                    for g, x in enumerate(noms)]
+        un = txt("1", SZ_SOURCE, MUTED).height
+        bottom += max(m.height for m in noms_cat) - un
     fr = Frame(0.4, n_g + 0.6, ylo, yhi, w=PLOT_W - right - enc, h=top - bottom,
                center=[-(right + enc) / 2, (top + bottom) / 2, 0])
     cues.legend_colors = cols[:n_s]
@@ -2313,7 +2352,10 @@ def Bars(seg, cues):
     yvals = list(np.arange(ylo, yhi + ystep / 2, ystep))
     ydec = decimales_exactes(yvals)
     ygrid = fr.gridlines(yvals, fmt=lambda v: nombres.fmt(v, yfmt, ydec))
-    xlabels = [txt(nombres.fmt(r[0], xfmt), SZ_SOURCE, MUTED) for r in rows]
+    if noms_cat is not None:
+        xlabels = noms_cat
+    else:
+        xlabels = [txt(nombres.fmt(r[0], xfmt), SZ_SOURCE, MUTED) for r in rows]
     for g, lab in enumerate(xlabels):
         lab.move_to(fr.pt(g + 1, ylo)).shift(DOWN * (0.24 + lab.height / 2))
     widest = max((m.width for m in ygrid if isinstance(m, Text)), default=0.0)

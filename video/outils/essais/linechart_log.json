@@ -650,7 +650,7 @@
    {
     "ancre": "titre_haut",
     "t_rel_s": 0.51,
-    "texte_fr": "Un essai lancé chaque mois, 20 ans chacun"
+    "texte_fr": "Essais mensuels"
    },
    {
     "ancre": "axe_x",
@@ -670,7 +670,7 @@
    {
     "ancre": "centre",
     "t_rel_s": 3.91,
-    "texte_fr": "Départs : janv. 1871 à juin 2003"
+    "texte_fr": "1871-2003"
    }
   ]
  }

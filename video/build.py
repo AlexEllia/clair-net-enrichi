@@ -1196,6 +1196,11 @@ def collisions(seg, dur, ep_dir=None, strict=True):
     for i, x in enumerate(textes):
         b = _boite(x)
         for y in textes[i + 1:]:
+            # Les lignes d'un meme texte sur deux lignes (nom d'une categorie
+            # de Bars, 16/12/2026) ne se jugent pas entre elles.
+            if getattr(x, "bloc", None) is not None and getattr(x, "bloc", None) == \
+                    getattr(y, "bloc", None):
+                continue
             v = verbe_t(b, _boite(y))
             if v:
                 noter_t(f"{nom_t(x)} {v} {nom_t(y)}")
