@@ -412,6 +412,11 @@ def add_overlays(seg, cues, visual):
     l'ecran dans le plan qui precede) y sont deja, sans fondu d'entree - la
     coupe ne se voit pas."""
     from briefs import FONDU_PLANS
+    # Noms des objets d'une Scene (16/12/2026) : des libelles sur objet_k,
+    # poses comme ceux que le script ecrit.
+    noms = cues.meta.get("noms_objets") if hasattr(cues, "meta") else None
+    if noms:
+        seg = dict(seg, overlay_texte=list(seg.get("overlay_texte") or []) + list(noms))
     out = _add_overlays(seg, cues, visual)
     # Un cadre d'accent englobe le nom de son element (16/12/2026).
     from components import englober_noms

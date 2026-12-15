@@ -2162,6 +2162,7 @@ overlay.
 | `actions` | **oui** | `[{"action": a, "objet": k, …}]` | Une action par mot déclencheur, dans l'ordre de la voix (tableau ci-dessous). `nature` : `"neutre"` (défaut), `"gain"` (ambre) ou `"perte"` (`NEG`). |
 | `plafond` | non | `{"y": h, "present": true, "couleur": c}` | Une ligne horizontale en tirets d'un bord à l'autre, à la hauteur `y` (de −1,2 à 2,4). `present` : à l'écran dès 0 s (défaut), ou `false` : tracée de gauche à droite sur la révélation `plafond`. `couleur` : blanc adouci par défaut. Voir « Une scène qui continue ». |
 | `suite` | non | `true` | Ce plan continue la scène du plan précédent : voir « Une scène qui continue ». |
+| `nom` (par objet) | non | `"CTO"`, `"PEA"` : trois mots au plus | **Le nom de l'objet, posé sous lui** (16/12/2026). Il arrive avec l'objet, ou sur sa propre révélation `nom_k`, jamais avant l'objet. C'est un nom d'élément : **hors du budget de trois mots**, comme le nom d'une barre. Il ne recouvre ni un objet ni un autre libellé (`make check`). Un objet nommé n'a pas d'encart `objet_k` (le build s'arrête). Plan d'essai `video/outils/essais/scene_noms.json`. |
 | `camera` | non | `{"zoom": z, "vers": k ou [x, y], "duree": s}` | Un zoom léger, de 1 à **1,12** au plus, vers l'objet k ou un point, en `duree` secondes (3 par défaut). Il agit sur les objets et leur étiquette ; **le titre et la source restent fixes à l'écran**. |
 
 **Les actions** :
@@ -2211,6 +2212,7 @@ une `Grille`.
 | Élément | Type | Remarque |
 |---|---|---|
 | `action_k` | selon l'action | La k-ième action de `actions`, sur son mot. Première donnée du plan (R5) : `action_1`. |
+| `nom_k` | libellé | Le nom de l'objet k (`nom`), sur son mot ; sans elle, il arrive avec l'objet. |
 | `plafond` | décor | Le tracé du plafond, s'il n'est pas `present` (1 s). |
 | `camera` | décor | Le départ du zoom. Ce n'est pas un élément nouveau (R6) et il ne borne aucune action : une action ne s'arrête pas sur elle. Il part après le titre et la source. |
 
@@ -2220,8 +2222,8 @@ où l'action k a lieu (pour `fondre` avec des pièces, sous les flaques), dans
 la couleur de sa nature ; `plafond`, au-dessus du bout droit du plafond.
 
 **Trois mots au plus.** Une seule étiquette, et **trois mots au plus à
-l'écran, titre compris**, source non comprise ; `make check` refuse
-au-delà. Le titre n'est **pas obligatoire** dans une scène : il prendrait
+l'écran, titre compris**, source et noms d'objets (`nom`) non compris ;
+`make check` refuse au-delà. Le titre n'est **pas obligatoire** dans une scène : il prendrait
 la place de l'étiquette. Pas d'encart `centre`, pas de légende, pas de bulle.
 
 **Ce que vérifie `make check`** : 1 à 3 objets ; chaque objet dans l'image

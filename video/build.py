@@ -851,6 +851,7 @@ def fautes_budget_texte(seg, cues, objets, dur):
                     k = id(y.mobject)
                     fins[k] = min(fins.get(k, float("inf")), t + rt)
     textes, vus, trouves = [], set(), []
+    noms_objets = {(o["ancre"], o["texte_fr"]) for o in cues.meta.get("noms_objets") or []}
     for m, t, a in objets:
         if id(m) in vus or isinstance(a, Efface):
             continue
@@ -859,6 +860,10 @@ def fautes_budget_texte(seg, cues, objets, dur):
             continue
         vus.add(id(m))
         trouves.append(at)
+        # Le nom d'un objet de Scene (`nom`, 16/12/2026) est un nom
+        # d'element : hors du budget, comme le nom d'une barre.
+        if at in noms_objets:
+            continue
         if compte(at[0]) and mots_ecran(at[1]):
             textes.append((t, fins.get(id(m), dur), at[1]))
     # Textes que le moteur pose sans les marquer (centre d'un fond anime ou

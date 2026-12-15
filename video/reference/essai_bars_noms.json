@@ -1,0 +1,183 @@
+{
+ "statut": "PLAN D'ESSAI VALIDE A L'ECRAN - ne jamais regenerer sans accord explicite ; une modification approuvee ajoute une version, n'en ecrase aucune.",
+ "courante": 1,
+ "versions": [
+  {
+   "version": 1,
+   "validee_le": "16/12/2026",
+   "motif": "noms de categories sous les barres (EP003 S19), planche vue par Alexandre le 16/12/2026",
+   "regle_cadre": "v2",
+   "regle_comparaison": "v2",
+   "regle_barres": "v3-phrase",
+   "vue_a_l_ecran": false,
+   "duree_s": 8.0,
+   "images": 240,
+   "pixels": {
+    "largeur": 960,
+    "hauteur": 540,
+    "md5": "183425ce23967f57357e1ddd18c94eb8"
+   },
+   "segment": {
+    "id": "essai_bars_noms",
+    "role": "essai",
+    "vo_fr": "Pour acheter cent euros : cinq euros soixante a la banque, deux euros soixante chez un courtier en ligne, un euro trente sur une application.",
+    "type_visuel": "manim",
+    "manim_brief": {
+     "composant": "Bars",
+     "mode": "simple",
+     "donnees": [
+      [
+       1,
+       5.6
+      ],
+      [
+       2,
+       2.6
+      ],
+      [
+       3,
+       1.3
+      ]
+     ],
+     "noms": [
+      "Banque",
+      "Courtier en ligne",
+      "Application"
+     ],
+     "axes": {
+      "unite_x": "rank",
+      "unite_y": "EUR"
+     },
+     "natures": [
+      "perte",
+      "perte",
+      "perte"
+     ],
+     "revelations": [
+      {
+       "element": "bar_1",
+       "t_rel_s": 2.2
+      },
+      {
+       "element": "bar_2",
+       "t_rel_s": 4.3
+      },
+      {
+       "element": "bar_3",
+       "t_rel_s": 6.4
+      }
+     ]
+    },
+    "overlay_texte": [
+     {
+      "ancre": "titre_haut",
+      "t_rel_s": 0.4,
+      "texte_fr": "Acheter 100 €"
+     },
+     {
+      "ancre": "axe_y",
+      "t_rel_s": 0.4,
+      "texte_fr": "Euros"
+     },
+     {
+      "ancre": "bas",
+      "t_rel_s": 0.4,
+      "texte_fr": "Plan d'essai du moteur, sans donnée ni source"
+     }
+    ]
+   },
+   "calendrier": [
+    [
+     0.0,
+     0.178,
+     "Create"
+    ],
+    [
+     0.111,
+     0.178,
+     "AnimationGroup"
+    ],
+    [
+     0.222,
+     0.178,
+     "AnimationGroup"
+    ],
+    [
+     0.333,
+     0.178,
+     "AnimationGroup"
+    ],
+    [
+     0.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.4,
+     0.5,
+     "FadeIn"
+    ],
+    [
+     0.4,
+     0.6,
+     "FadeIn"
+    ],
+    [
+     0.444,
+     0.178,
+     "AnimationGroup"
+    ],
+    [
+     0.556,
+     0.178,
+     "AnimationGroup"
+    ],
+    [
+     0.667,
+     0.178,
+     "FadeIn"
+    ],
+    [
+     0.778,
+     0.178,
+     "FadeIn"
+    ],
+    [
+     0.889,
+     0.111,
+     "FadeIn"
+    ],
+    [
+     1.2,
+     1.0,
+     "GrowBar"
+    ],
+    [
+     2.2,
+     0.3,
+     "FadeIn"
+    ],
+    [
+     2.7,
+     1.6,
+     "GrowBar"
+    ],
+    [
+     4.3,
+     0.3,
+     "FadeIn"
+    ],
+    [
+     4.8,
+     1.6,
+     "GrowBar"
+    ],
+    [
+     6.4,
+     0.3,
+     "FadeIn"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "_role": "Plan d'essai de la famille Scene (16/12/2026) : noms d'objets (`nom`, sous l'objet, hors du budget de trois mots), sur le modele d'EP003 S11. Le nom « CTO » arrive sur sa propre revelation `nom_1` ; « PEA » arrive avec son objet (action_5), sans revelation. Rendu par video/outils/planche.py, controle par video/outils/controle.py.",
+ "duree_s": 20.985,
+ "segment": {
+  "id": "essai_scene_noms",
+  "role": "essai",
+  "vo_fr": "Première étape : choisir la boîte. Comme un vêtement va dans une armoire, un ETF va dans un compte, qu'on appelle une enveloppe. Les deux plus courantes : le compte-titres ordinaire, le compte de Bourse classique. Et le PEA, le plan d'épargne en actions, un compte où l'on paie moins d'impôts.",
+  "type_visuel": "manim",
+  "manim_brief": {
+   "composant": "Scene",
+   "objets": [
+    {
+     "forme": "house",
+     "position": [
+      -2.6,
+      -1.55
+     ],
+     "taille": 2.2,
+     "nom": "CTO"
+    },
+    {
+     "forme": "piece",
+     "position": [
+      0.6,
+      -1.55
+     ],
+     "taille": 0.8
+    },
+    {
+     "forme": "house",
+     "position": [
+      2.6,
+      -1.55
+     ],
+     "taille": 2.2,
+     "nom": "PEA"
+    }
+   ],
+   "actions": [
+    {
+     "action": "apparaitre",
+     "objet": 1
+    },
+    {
+     "action": "apparaitre",
+     "objet": 2
+    },
+    {
+     "action": "glisser_vers",
+     "objet": 2,
+     "vers": [
+      -0.4,
+      -1.55
+     ]
+    },
+    {
+     "action": "s_allumer",
+     "objet": 1,
+     "nature": "neutre"
+    },
+    {
+     "action": "apparaitre",
+     "objet": 3
+    },
+    {
+     "action": "s_allumer",
+     "objet": 3,
+     "nature": "neutre"
+    },
+    {
+     "action": "glisser_vers",
+     "objet": 2,
+     "vers": [
+      0.5,
+      -1.55
+     ]
+    },
+    {
+     "action": "grandir",
+     "objet": 3,
+     "facteur": 1.1,
+     "nature": "neutre"
+    }
+   ],
+   "camera": {
+    "zoom": 1.06,
+    "vers": 3,
+    "duree": 3.0
+   },
+   "revelations": [
+    {
+     "element": "action_1",
+     "t_rel_s": 1.02,
+     "declencheur": "choisir la boîte"
+    },
+    {
+     "element": "action_2",
+     "t_rel_s": 2.99,
+     "declencheur": "un vêtement"
+    },
+    {
+     "element": "action_3",
+     "t_rel_s": 5.97,
+     "declencheur": "va dans un compte"
+    },
+    {
+     "element": "nom_1",
+     "t_rel_s": 8.5,
+     "declencheur": "une enveloppe"
+    },
+    {
+     "element": "action_4",
+     "t_rel_s": 10.75,
+     "declencheur": "le compte-titres ordinaire"
+    },
+    {
+     "element": "action_5",
+     "t_rel_s": 14.59,
+     "declencheur": "Et le PEA"
+    },
+    {
+     "element": "camera",
+     "t_rel_s": 15.17,
+     "declencheur": "le PEA,"
+    },
+    {
+     "element": "action_6",
+     "t_rel_s": 16.24,
+     "declencheur": "le plan d'épargne"
+    },
+    {
+     "element": "action_7",
+     "t_rel_s": 17.49,
+     "declencheur": "en actions"
+    },
+    {
+     "element": "action_8",
+     "t_rel_s": 19.8,
+     "declencheur": "moins d'impôts"
+    }
+   ]
+  },
+  "overlay_texte": [
+   {
+    "ancre": "titre_haut",
+    "t_rel_s": 0.4,
+    "texte_fr": "Deux enveloppes"
+   }
+  ]
+ }
+}

@@ -22,6 +22,7 @@ celle du rendu : le titre, la source et l'etiquette la suivent comme le reste,
 et elle n'est pas un element nouveau (R6).
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +40,7 @@ from style import (BG, BG_LIFT, INK, INK_SOFT, MUTED, RULE, CONTRIB, INTEREST, T
 PICTOS = Path(__file__).resolve().parent / "pictos" / "lucide"
 
 OBJETS_MAX = 3
+NOM_MOTS_MAX = 3          # un nom d'objet court (16/12/2026)
 MOTS_MAX = 3            # mots a l'ecran dans un plan Scene, titre compris, source non comprise
 ZOOM_MAX = 1.12         # mouvement de camera leger
 HAUTEUR = 2.2           # hauteur par defaut d'un objet
@@ -558,7 +560,12 @@ def Scene(seg, cues):
                de l'ordre de 0,4 s).
       camera   {"zoom": 1.06, "vers": k ou [x, y]} : zoom leger (1,12 au
                plus), sur la revelation `camera`.
-    Revelations : action_k (dans l'ordre de `actions`), camera.
+      nom      (par objet) "CTO", "PEA" : un nom court (3 mots au plus), pose
+               sous l'objet (16/12/2026). Il arrive avec l'objet, ou sur sa
+               propre revelation `nom_k` ; c'est un nom d'element, hors du
+               budget de trois mots ; il ne recouvre ni un objet ni un autre
+               libelle. Un objet nomme n'a pas d'encart `objet_k`.
+    Revelations : action_k (dans l'ordre de `actions`), camera, nom_k.
     Ancres d'overlay : objet_k (sous l'objet), action_k (la ou l'action a
     lieu ; pour fondre avec des pieces, la ou elles fondent).
     """
@@ -658,6 +665,27 @@ def Scene(seg, cues):
     keys = [f"action_{i}" for i in range(1, len(acts) + 1)]
     cam = mb.get("camera")
     extras = ["plafond"] if plafond and not plafond["present"] else []
+    # Noms des objets (16/12/2026).
+    noms = {}
+    ancres_ecrites = {o.get("ancre") for o in seg.get("overlay_texte") or []}
+    for o in objets:
+        nom_o = o.spec.get("nom")
+        if nom_o is None:
+            continue
+        if not isinstance(nom_o, str) or not nom_o.strip():
+            _faute(sid, f"objet_{o.k} : `nom` attend un texte court (\"CTO\", \"PEA\")")
+        if len(nom_o.split()) > NOM_MOTS_MAX:
+            _faute(sid, f"objet_{o.k} : nom « {nom_o} » de {len(nom_o.split())} mots ; "
+                        f"un nom court, {NOM_MOTS_MAX} mots au plus")
+        if f"objet_{o.k}" in ancres_ecrites:
+            _faute(sid, f"objet_{o.k} a un `nom` et un encart `objet_{o.k}` : garde l'un "
+                        f"des deux (le `nom`, hors du budget de mots)")
+        noms[o.k] = nom_o.strip()
+        extras.append(f"nom_{o.k}")
+    for r in mb.get("revelations") or []:
+        m_ = re.fullmatch(r"nom_(\d+)", str(r.get("element", "")))
+        if m_ and int(m_.group(1)) not in noms:
+            _faute(sid, f"{r['element']} : objet_{m_.group(1)} n'a pas de `nom`")
     rev = Reveal(seg, cues, keys, extras=extras, t0=0.6, rt=PUNCTUAL_MAX, margin=0.6)
     cues.meta["frame_end"] = 0.0
     cues.meta["first_data"] = rev.t(keys[0])
@@ -907,6 +935,21 @@ def Scene(seg, cues):
                  2: ("droite", "bas", "haut", "gauche")}.get(o.sur[1] if o.sur else 0,
                                                              ("bas", "haut", "droite", "gauche"))
         _ancre(cues, f"objet_{o.k}", c, t_entree, INK_SOFT, ordre)
+        if o.k in noms:
+            cle = f"nom_{o.k}"
+            if cle in rev.fixed:
+                t_nom = rev.times[cle]
+                if t_nom < t_entree - 1e-6:
+                    _faute(sid, f"{cle} a {t_nom:.2f} s, avant l'entree de objet_{o.k} "
+                                f"({t_entree:.2f} s) : un nom ne precede pas ce qu'il nomme")
+                cues.meta.setdefault("noms_objets", []).append(
+                    {"ancre": f"objet_{o.k}", "texte_fr": noms[o.k], "t_rel_s": t_nom,
+                     "declencheur": cle, "_nom_objet": True})
+            else:
+                # Sans revelation, il arrive avec l'objet (cues.anchor_times).
+                cues.meta.setdefault("noms_objets", []).append(
+                    {"ancre": f"objet_{o.k}", "texte_fr": noms[o.k], "t_rel_s": t_entree,
+                     "_nom_objet": True})
     for x in infos.get("flaques", []):
         cues.obstacles.append(x)
     infos["enveloppes"] = env

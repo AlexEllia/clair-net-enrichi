@@ -1133,6 +1133,15 @@ mémoire de session de Claude et à la machine. Le détail fait foi dans
   v3 par `--images-seules` (défilement sans décimales parasites ; plan
   refusé depuis la règle des deux encarts, fichier et calendrier
   inchangés). Toutes deux pas encore vues à l'écran.
+- **Scene : noms d'objets** (16/12/2026, EP003 S11 : « CTO », « PEA ») :
+  `"nom"` par objet, trois mots au plus, posé sous l'objet par la même
+  mécanique que les libellés `objet_k` (placement, évitement des objets et
+  des autres libellés, zoom compris). Il arrive avec l'objet, ou sur sa
+  révélation `nom_k`, jamais avant l'objet ; hors du budget de trois mots.
+  Le build s'arrête pour un nom trop long, un `nom` doublé d'un encart
+  `objet_k`, un `nom_k` sans `nom`, un `nom_k` avant l'objet. Essai
+  `essai_scene_noms` (S11, non figé). `essai_bars_noms` figé v1 (pas encore
+  vu à l'écran).
 
 **Application** : relire le catalogue avant de toucher une famille ; ne jamais
 réintroduire l'anticipation des barres ni une dérogation R6 sans accord ; ne
@@ -1153,6 +1162,11 @@ couverts par le check. Une entrée se retire quand elle est traitée.
   chacun sur sa propre largeur — bords gauches à 2,65 et 3,31. Encore le cas
   après le passage de S24 en Comparaison. À aligner sur un même bord gauche
   (ou une même largeur) dans la colonne des encarts.
+- **Cadre d'accent d'`Erosion` plus étroit que la valeur** (16/12/2026,
+  EP003 S22, `EP003_v2.mp4` md5 5c81ac27…) : le cadre sur la colonne
+  restante a la largeur de la barre ; « 422 $ », plus large, est traversé
+  par ses bords verticaux (le « 4 » et le « $ »). À englober la valeur,
+  comme le cadre d'un nœud de `Flux` englobe son nom.
 
 ## Règles git
 
