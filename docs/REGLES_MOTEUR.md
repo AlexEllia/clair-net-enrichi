@@ -1176,6 +1176,14 @@ couverts par le check. Une entrée se retire quand elle est traitée.
   moteur : à l'assemblage de la voix, couper chaque segment peu après la fin
   de sa voix selon l'alignement, avec un court fondu, et le signaler. Le
   bloc B1 finit lui aussi au-dessus du silence (−42 dB).
+  **Jamais sur la fin d'alignement d'un mot qui finit par une occlusive**
+  (t, p, k, d, b, g ; 18/12/2026) : l'alignement s'arrête à la voyelle et
+  ignore l'occlusion et l'explosion. Le correctif manuel de S20, coupé à
+  24,865 s, tombait dans l'occlusion du « t » de « chute » (de 24,780 à
+  24,873 s) et supprimait l'explosion (24,873 à 24,881 s) : on entendait
+  « chu- ». La coupe automatique doit chercher dans le signal la fin réelle
+  de l'explosion (bouffée d'aigus brève après le silence d'occlusion) et
+  ajouter une marge (de l'ordre de 30 ms) avant le fondu.
 - **Sigles dans la voix de l'EP003** (16/12/2026, relevés par Cowork, à
   traiter plus tard, sans régénérer la voix de l'EP003) : PEA dans S27,
   MSCI dans S14 (« MSCI World »), BNP dans S14 (« BNP Paribas »), EUR et
